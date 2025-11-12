@@ -14,24 +14,6 @@ export default defineNuxtConfig({
   ],
   css: [],
   i18n: {
-    locales: [
-      {
-        code: 'en',
-        name: 'English',
-        file: 'en.json'
-      },
-      {
-        code: 'es',
-        name: 'Español',
-        file: 'es.json'
-      },
-      {
-        code: 'zh',
-        name: '中文',
-        file: 'zh.json'
-      }
-    ],
-    defaultLocale: 'es',
-    langDir: './locales'
+    vueI18n: './i18n.config.ts'
   }
 })

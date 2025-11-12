@@ -1,12 +1,11 @@
 
 <template>
-  <ProductManagementView />
+  <!-- Redirecting page: user will be redirected to /landing -->
 </template>
 
 <script setup>
-import ProductManagementView from '../../src/views/ProductManagementView.vue';
-definePageMeta({
-  layout: 'main'
-})
+// Redirect root to /landing
+// Using navigateTo during setup returns a redirect response handled by Nuxt
+navigateTo('/landing')
 </script>
 
