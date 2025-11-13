@@ -16,7 +16,7 @@
           @keydown.enter.prevent="onSearch"
           class="search-input"
           type="search"
-          placeholder="Search products, SKU or category"
+          :placeholder="$t('search.placeholder')"
           aria-label="Search products"
         />
         <button class="search-action" @click="onSearch" aria-label="Search">
@@ -29,6 +29,7 @@
     </div>
     
     <div class="header-right">
+      <LanguageToggle />
       <ThemeToggle />
     </div>
   </header>
