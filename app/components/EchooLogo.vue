@@ -1,11 +1,11 @@
 <template>
   <div class="echoo-logo" :class="{ 'large': size === 'large', 'small': size === 'small' }">
     <NuxtImg 
-      src="/icon.png" 
+      src="/logo.png" 
       :alt="ariaLabel"
       class="logo-image"
-      width="64"
-      height="64"
+      :width="size === 'large' ? 96 : size === 'small' ? 24 : 32"
+      :height="size === 'large' ? 96 : size === 'small' ? 24 : 32"
       quality="80"
       format="webp"
       loading="lazy"
@@ -27,36 +27,32 @@ withDefaults(defineProps<Props>(), {
 
 <style scoped>
 .echoo-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.2s ease;
-  width: 100%;
-  height: 100%;
 }
 
 .logo-image {
-  max-width: 100%;
-  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
 }
 
-.echoo-logo.small {
+.echoo-logo.small .logo-image {
   width: 24px;
   height: 24px;
 }
 
-.echoo-logo.medium {
+.echoo-logo.medium .logo-image {
   width: 32px;
   height: 32px;
 }
 
-.echoo-logo.large {
-  width: 64px;
-  height: 64px;
+.echoo-logo.large .logo-image {
+  width: 96px;
+  height: 96px;
 }
 
 .echoo-logo:hover {

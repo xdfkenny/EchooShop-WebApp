@@ -2,14 +2,14 @@
   <header class="global-header">
     <div class="header-left">
       <NuxtLink to="/home" class="logo-link" aria-label="Inicio">
-        <EchooLogo size="medium" />
+        <IconLogo size="medium" />
       </NuxtLink>
     </div>
     
     <div class="header-center" v-if="showSearch">
       <div class="search-wrapper">
         <span class="search-logo" aria-hidden>
-          <EchooLogo size="small" />
+          <IconLogo size="small" />
         </span>
         <input
           v-model="searchQuery"
