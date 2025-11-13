@@ -2,7 +2,7 @@
   <div class="collection-page">
     <!-- Header with Search -->
     <div class="collection-header">
-      <h1 class="page-title">Collection</h1>
+      <h1 class="page-title">Colección</h1>
       <div class="search-container">
         <div class="search-box">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="search-icon">
@@ -12,7 +12,7 @@
           <input 
             v-model="searchQuery" 
             type="text" 
-            placeholder="Search products, SKU or category"
+            placeholder="Buscar productos, SKU o categoría"
             class="search-input"
           />
         </div>
@@ -33,9 +33,9 @@
       </div>
       <div class="sort-options">
         <select v-model="sortBy" class="sort-select">
-          <option value="name">Name</option>
-          <option value="price-low">Price: Low to High</option>
-          <option value="price-high">Price: High to Low</option>
+          <option value="name">Nombre</option>
+          <option value="price-low">Precio: menor a mayor</option>
+          <option value="price-high">Precio: mayor a menor</option>
         </select>
       </div>
     </div>
@@ -49,8 +49,8 @@
             <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
-        <h3>No products matched your filters</h3>
-        <p>Try a different search or category</p>
+        <h3>No se encontraron productos con estos filtros</h3>
+        <p>Prueba otra búsqueda o categoría</p>
       </div>
 
       <!-- Products Grid -->
@@ -66,7 +66,7 @@
           </div>
           <div class="product-info">
             <h3 class="product-name">{{ product.name }}</h3>
-            <p class="product-category">{{ product.category || 'Uncategorized' }}</p>
+            <p class="product-category">{{ product.category || 'Sin categoría' }}</p>
             <div class="product-price">{{ formatPrice(product.prices?.retail || product.price) }}</div>
           </div>
           <button class="add-to-cart" @click.stop="addToCartHandler(product)">
@@ -96,7 +96,7 @@ const selectedCategory = ref<string | null>(null)
 const sortBy = ref('name')
 
 // Mock categories
-const categories = ref(['All', 'Electronics', 'Clothing', 'Home', 'Sports', 'Books'])
+const categories = ref(['Todas', 'Electrónica', 'Moda', 'Hogar', 'Deportes', 'Libros'])
 
 onMounted(() => {
   loadProducts()
@@ -115,7 +115,7 @@ const filteredProducts = computed(() => {
   }
 
   // Category filter
-  if (selectedCategory.value && selectedCategory.value !== 'All') {
+  if (selectedCategory.value && selectedCategory.value !== 'Todas') {
     filtered = filtered.filter(product => 
       product.category === selectedCategory.value
     )
