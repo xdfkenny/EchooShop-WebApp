@@ -1,14 +1,10 @@
 <template>
   <div class="icon-logo" :class="{ 'large': size === 'large', 'small': size === 'small' }">
-    <NuxtImg 
-      src="/icon.png" 
-      :alt="ariaLabel"
+    <!-- Usamos un contenedor con background-image para evitar que NuxtImg genere una etiqueta <img> con icon.png -->
+    <div
       class="icon-image"
-      width="32"
-      height="32"
-      quality="80"
-      format="webp"
-      loading="lazy"
+      role="img"
+      :aria-label="ariaLabel"
     />
   </div>
 </template>
@@ -36,11 +32,13 @@ withDefaults(defineProps<Props>(), {
 }
 
 .icon-image {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  /* Usar la imagen como fondo para evitar producir <img src="/icon.png"> en el DOM */
+  background-image: url('/icon.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 100%;
+  height: 100%;
   display: block;
 }
 

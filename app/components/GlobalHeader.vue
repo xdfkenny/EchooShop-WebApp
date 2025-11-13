@@ -3,16 +3,14 @@
     <div class="header-left">
       <NuxtLink to="/home" class="logo-link" aria-label="Inicio">
         <div class="logo-box" aria-hidden>
-          <IconLogo size="medium" />
+          <!-- No mostrar el icono cuando estamos en la ruta /home (evita que aparezca <img> en esa página) -->
+          <IconLogo v-if="route.path !== '/home'" size="medium" />
         </div>
       </NuxtLink>
     </div>
     
     <div class="header-center" v-if="showSearch">
       <div class="search-wrapper">
-        <span class="search-logo" aria-hidden>
-          <IconLogo size="small" />
-        </span>
         <input
           v-model="searchQuery"
           @keydown.enter.prevent="onSearch"
@@ -123,9 +121,10 @@ const onSearch = () => {
   align-items: center;
 }
 
-.search-input {
+  .search-input {
   width: 100%;
-  padding: 10px 44px 10px 40px;
+  /* Eliminado el icono a la izquierda: reducimos padding-left */
+  padding: 10px 44px 10px 12px;
   border-radius: 999px;
   border: 1px solid var(--border-primary);
   background: var(--bg-secondary);
@@ -182,7 +181,8 @@ const onSearch = () => {
   }
   
   .search-input {
-    padding: 8px 36px 8px 32px;
+    /* móvil/tablet: ajustar padding-left ahora que no hay icono */
+    padding: 8px 36px 8px 12px;
     font-size: 14px;
   }
   
@@ -205,7 +205,7 @@ const onSearch = () => {
   }
   
   .search-input {
-    padding: 6px 32px 6px 28px;
+    padding: 6px 32px 6px 10px;
     font-size: 13px;
   }
 }
