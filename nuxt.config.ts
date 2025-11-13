@@ -9,28 +9,7 @@ export default defineNuxtConfig({
     'vuetify-nuxt-module',
     '@vueuse/nuxt',
     '@nuxtjs/device',
-    '@nuxt/image',
-    '@nuxtjs/i18n'
+    '@nuxt/image'
   ],
-  css: [],
-  i18n: {
-    defaultLocale: 'es',
-    locales: [
-      {
-        code: 'en',
-        name: 'English',
-        file: 'en.ts'
-      },
-      {
-        code: 'es',
-        name: 'Español',
-        file: 'es.ts'
-      },
-      {
-        code: 'zh',
-        name: '中文',
-        file: 'zh.ts'
-      }
-    ],
-  }
+  css: []
 })

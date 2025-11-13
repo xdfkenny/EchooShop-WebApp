@@ -5,19 +5,19 @@
       <h4 class="title">{{ product.name }}</h4>
       <div class="sku">{{ product.sku }}</div>
       <div class="prices">
-        <span class="price retail">零售价 ¥{{ product.prices.retail }}</span>
-        <span class="price member">会员 ¥{{ product.prices.member }}</span>
+        <span class="price retail">Precio público ¥{{ product.prices.retail }}</span>
+        <span class="price member">Membresía ¥{{ product.prices.member }}</span>
       </div>
-      <div class="inventory">库存: {{ product.inventory }}</div>
+      <div class="inventory">Inventario: {{ product.inventory }}</div>
     </div>
     <div class="row-bottom">
       <div class="status" :class="product.status === 'active' ? 'active' : 'inactive'">
-        {{ product.status === 'active' ? '激活' : '未激活' }}
+        {{ product.status === 'active' ? 'Activo' : 'Inactivo' }}
       </div>
       <div class="actions">
-        <button class="btn" @click="onView">查看</button>
-        <button class="btn" @click="onEdit">编辑</button>
-        <button class="btn btn-danger" @click="onDelete">删除</button>
+        <button class="btn" @click="onView">Ver</button>
+        <button class="btn" @click="onEdit">Editar</button>
+        <button class="btn btn-danger" @click="onDelete">Eliminar</button>
       </div>
     </div>
   </article>

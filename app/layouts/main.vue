@@ -7,19 +7,19 @@
     <v-bottom-navigation>
       <v-btn to="/home">
         <v-icon>mdi-home</v-icon>
-        <span>Home</span>
+        <span>Inicio</span>
       </v-btn>
       <v-btn to="/cart">
         <v-icon>mdi-cart</v-icon>
-        <span>Cart</span>
+        <span>Carrito</span>
       </v-btn>
       <v-btn to="/collection">
         <v-icon>mdi-heart</v-icon>
-        <span>Collection</span>
+        <span>Colección</span>
       </v-btn>
       <v-btn to="/setting">
         <v-icon>mdi-cog</v-icon>
-        <span>Settings</span>
+        <span>Configuración</span>
       </v-btn>
     </v-bottom-navigation>
   </v-app>

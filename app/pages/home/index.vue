@@ -1,15 +1,15 @@
 <template>
   <div class="home-root">
     <!-- Category strip -->
-    <section class="category-strip" aria-label="Categories">
+    <section class="category-strip" aria-label="Categorías">
       <div class="categories" ref="catScroll">
-        <div v-for="n in 10" :key="n" class="category-tile">Category {{ n }}</div>
+        <div v-for="n in 10" :key="n" class="category-tile">Categoría {{ n }}</div>
       </div>
     </section>
 
     <!-- Products grid (2x2) -->
     <main class="home-main">
-      <h2 class="section-title">{{ $t('home.featured') }}</h2>
+      <h2 class="section-title">Destacados</h2>
       <div class="products-grid">
         <article
           v-for="product in visibleProducts"
@@ -24,7 +24,7 @@
           </div>
           <div class="product-info">
             <div class="product-name">{{ product.name }}</div>
-            <div class="product-desc">{{ product.category || $t('product.noDescription') }}</div>
+            <div class="product-desc">{{ product.category || 'Sin descripción' }}</div>
             <div class="product-price">{{ formatPrice(product.prices?.retail) }}</div>
           </div>
         </article>

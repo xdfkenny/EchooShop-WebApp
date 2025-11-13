@@ -1,7 +1,7 @@
 <template>
   <header class="global-header">
     <div class="header-left">
-      <NuxtLink to="/home" class="logo-link" aria-label="Home">
+      <NuxtLink to="/home" class="logo-link" aria-label="Inicio">
         <EchooLogo size="medium" />
       </NuxtLink>
     </div>
@@ -16,10 +16,10 @@
           @keydown.enter.prevent="onSearch"
           class="search-input"
           type="search"
-          :placeholder="$t('search.placeholder')"
-          aria-label="Search products"
+          placeholder="Buscar productos, SKU o categoría"
+          aria-label="Buscar productos"
         />
-        <button class="search-action" @click="onSearch" aria-label="Search">
+        <button class="search-action" @click="onSearch" aria-label="Buscar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.4" fill="none"/>
@@ -29,7 +29,6 @@
     </div>
     
     <div class="header-right">
-      <LanguageToggle />
       <ThemeToggle />
     </div>
   </header>
