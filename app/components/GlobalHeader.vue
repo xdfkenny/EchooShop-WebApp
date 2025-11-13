@@ -2,7 +2,9 @@
   <header class="global-header">
     <div class="header-left">
       <NuxtLink to="/home" class="logo-link" aria-label="Inicio">
-        <IconLogo size="medium" />
+        <div class="logo-box" aria-hidden>
+          <IconLogo size="medium" />
+        </div>
       </NuxtLink>
     </div>
     
@@ -98,6 +100,16 @@ const onSearch = () => {
   border-radius: 8px;
   transition: background-color 0.3s ease;
   color: inherit;
+}
+
+/* Contenedor fijo para el icono del header para evitar que se escale desproporcionadamente */
+.logo-box {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .logo-link:hover {
