@@ -4,8 +4,8 @@
       src="/logo.png" 
       :alt="ariaLabel"
       class="logo-image"
-      :width="size === 'large' ? 96 : size === 'small' ? 24 : 32"
-      :height="size === 'large' ? 96 : size === 'small' ? 24 : 32"
+  :width="size === 'large' ? 160 : size === 'small' ? 24 : 32"
+  :height="size === 'large' ? 96 : size === 'small' ? 24 : 32"
       quality="80"
       format="webp"
       loading="lazy"
@@ -51,7 +51,8 @@ withDefaults(defineProps<Props>(), {
 }
 
 .echoo-logo.large .logo-image {
-  width: 96px;
+  /* Hacemos el logo horizontalmente más ancho que alto */
+  width: 160px;
   height: 96px;
 }
 
