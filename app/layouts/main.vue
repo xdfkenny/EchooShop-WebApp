@@ -7,19 +7,19 @@
     <v-bottom-navigation>
       <v-btn to="/home">
         <v-icon>mdi-home</v-icon>
-        <span>{{ $t('navigation.home') }}</span>
+        <span>Home</span>
       </v-btn>
       <v-btn to="/cart">
         <v-icon>mdi-cart</v-icon>
-        <span>{{ $t('navigation.cart') }}</span>
+        <span>Cart</span>
       </v-btn>
       <v-btn to="/collection">
         <v-icon>mdi-heart</v-icon>
-        <span>{{ $t('navigation.collection') }}</span>
+        <span>Collection</span>
       </v-btn>
       <v-btn to="/setting">
         <v-icon>mdi-cog</v-icon>
-        <span>{{ $t('navigation.settings') }}</span>
+        <span>Settings</span>
       </v-btn>
     </v-bottom-navigation>
   </v-app>

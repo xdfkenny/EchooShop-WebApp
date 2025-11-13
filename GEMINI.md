@@ -6,7 +6,6 @@ This is a Nuxt.js project, a framework for building modern web applications with
 
 *   **UI Framework:** Vuetify for building a rich user interface.
 *   **State Management:** Pinia for managing application state, with `pinia-plugin-persistedstate` to persist state across sessions.
-*   **Internationalization:** `@nuxtjs/i18n` for supporting multiple languages.
 *   **Icons:** `@nuxt/icon` for using icons.
 *   **Image Optimization:** `@nuxt/image` for optimizing images.
 *   **Device Detection:** `@nuxtjs/device` for detecting the user's device type.
