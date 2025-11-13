@@ -9,7 +9,7 @@
 
     <!-- Products grid (2x2) -->
     <main class="home-main">
-      <h2 class="section-title">Featured</h2>
+      <h2 class="section-title">{{ $t('home.featured') }}</h2>
       <div class="products-grid">
         <article
           v-for="product in visibleProducts"
@@ -24,7 +24,7 @@
           </div>
           <div class="product-info">
             <div class="product-name">{{ product.name }}</div>
-            <div class="product-desc">{{ product.category || 'No description' }}</div>
+            <div class="product-desc">{{ product.category || $t('product.noDescription') }}</div>
             <div class="product-price">{{ formatPrice(product.prices?.retail) }}</div>
           </div>
         </article>

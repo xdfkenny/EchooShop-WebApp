@@ -13,5 +13,24 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n'
   ],
   css: [],
-  i18n: {}
+  i18n: {
+    defaultLocale: 'es',
+    locales: [
+      {
+        code: 'en',
+        name: 'English',
+        file: 'en.ts'
+      },
+      {
+        code: 'es',
+        name: 'Español',
+        file: 'es.ts'
+      },
+      {
+        code: 'zh',
+        name: '中文',
+        file: 'zh.ts'
+      }
+    ],
+  }
 })
