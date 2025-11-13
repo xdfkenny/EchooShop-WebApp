@@ -2,7 +2,7 @@
   <div class="collection-page">
     <!-- Header with Search -->
     <div class="collection-header">
-      <h1 class="page-title">{{ $t('collection.title') }}</h1>
+      <h1 class="page-title">Collection</h1>
       <div class="search-container">
         <div class="search-box">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="search-icon">
@@ -12,7 +12,7 @@
           <input 
             v-model="searchQuery" 
             type="text" 
-            :placeholder="$t('search.placeholder')"
+            placeholder="Search products, SKU or category"
             class="search-input"
           />
         </div>
@@ -33,9 +33,9 @@
       </div>
       <div class="sort-options">
         <select v-model="sortBy" class="sort-select">
-          <option value="name">{{ $t('sort.name') }}</option>
-          <option value="price-low">{{ $t('sort.priceLow') }}</option>
-          <option value="price-high">{{ $t('sort.priceHigh') }}</option>
+          <option value="name">Name</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
         </select>
       </div>
     </div>
@@ -49,8 +49,8 @@
             <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
-        <h3>{{ $t('collection.noProducts') }}</h3>
-        <p>{{ $t('collection.tryDifferent') }}</p>
+        <h3>No products matched your filters</h3>
+        <p>Try a different search or category</p>
       </div>
 
       <!-- Products Grid -->
@@ -66,7 +66,7 @@
           </div>
           <div class="product-info">
             <h3 class="product-name">{{ product.name }}</h3>
-            <p class="product-category">{{ product.category || $t('product.noCategory') }}</p>
+            <p class="product-category">{{ product.category || 'Uncategorized' }}</p>
             <div class="product-price">{{ formatPrice(product.prices?.retail || product.price) }}</div>
           </div>
           <button class="add-to-cart" @click.stop="addToCartHandler(product)">

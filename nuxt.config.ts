@@ -7,13 +7,11 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
     'vuetify-nuxt-module',
-    '@nuxtjs/i18n',
     '@vueuse/nuxt',
     '@nuxtjs/device',
-    '@nuxt/image'
+    '@nuxt/image',
+    '@nuxtjs/i18n'
   ],
   css: [],
-  i18n: {
-    vueI18n: './i18n.config.ts'
-  }
+  i18n: {}
 })
