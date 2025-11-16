@@ -3,8 +3,8 @@
     <div class="header-left">
       <NuxtLink to="/home" class="logo-link" aria-label="Inicio">
         <div class="logo-box" aria-hidden>
-          <!-- No mostrar el icono cuando estamos en la ruta /home (evita que aparezca <img> en esa página) -->
-          <IconLogo v-if="route.path !== '/home'" size="medium" />
+          <!-- Show the icon on all pages including home -->
+          <IconLogo size="medium" />
         </div>
       </NuxtLink>
     </div>

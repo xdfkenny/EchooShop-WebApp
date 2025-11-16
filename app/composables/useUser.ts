@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 
 // User type definition
 export interface User {
-  id: number
+  id: number | string
   firstName: string
   lastName: string
   email: string
@@ -11,6 +11,8 @@ export interface User {
   avatar?: string
   createdAt: string
   lastLogin?: string
+  provider?: string // OAuth provider (google, github, facebook)
+  providerId?: string // Provider-specific user ID
 }
 
 // Auth state interface
@@ -147,19 +149,41 @@ export const useUserStore = defineStore('user', {
     },
 
     // Check authentication status on app load
-    checkAuthStatus() {
+    async checkAuthStatus() {
       const token = localStorage.getItem('auth_token') || sessionStorage.getItem('auth_token')
       const userData = localStorage.getItem('user_data') || sessionStorage.getItem('user_data')
 
       if (token && userData) {
         try {
-          const user = JSON.parse(userData)
-          this.user = user
-          this.token = token
-          this.isAuthenticated = true
+          // Try to validate session with API
+          const sessionData = await $fetch('/api/auth/session', {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'x-user-data': encodeURIComponent(userData)
+            }
+          }).catch(() => null)
+
+          if (sessionData?.user) {
+            const user = JSON.parse(userData)
+            this.user = user
+            this.token = token
+            this.isAuthenticated = true
+          } else {
+            // Session invalid, clear stored data
+            this.logout()
+          }
         } catch (error) {
-          console.error('Failed to parse user data:', error)
-          this.logout()
+          console.error('Failed to validate session:', error)
+          // Fallback to local validation for mock
+          try {
+            const user = JSON.parse(userData)
+            this.user = user
+            this.token = token
+            this.isAuthenticated = true
+          } catch (parseError) {
+            console.error('Failed to parse user data:', parseError)
+            this.logout()
+          }
         }
       }
     },
@@ -211,6 +235,137 @@ export const useUserStore = defineStore('user', {
       }
     },
 
+    // OAuth Login with provider
+    async loginWithProvider(provider: string) {
+      this.isLoading = true
+      this.error = null
+
+      try {
+        // Use Nuxt Auth to sign in with provider
+        const { data, error } = await $fetch(`/api/auth/signin/${provider}`, {
+          method: 'POST'
+        }).catch((err) => {
+          throw new Error(`Failed to sign in with ${provider}: ${err.message}`)
+        })
+
+        if (error) {
+          throw new Error(error)
+        }
+
+        // The OAuth flow will redirect, so we handle the callback in the session check
+        return { success: true, redirectUrl: data?.url }
+      } catch (error: any) {
+        this.error = error.message || `${provider} login failed`
+        return { success: false, error: error.message }
+      } finally {
+        this.isLoading = false
+      }
+    },
+
+    // Handle OAuth callback
+    async handleOAuthCallback() {
+      this.isLoading = true
+      this.error = null
+
+      try {
+        // Get session data after OAuth callback
+        const sessionData = await $fetch('/api/auth/session').catch(() => null)
+
+        if (sessionData?.user) {
+          // Transform OAuth user data to our User interface
+          const oauthUser: User = {
+            id: sessionData.user.id,
+            firstName: sessionData.user.firstName || sessionData.user.name?.split(' ')[0] || '',
+            lastName: sessionData.user.lastName || sessionData.user.name?.split(' ').slice(1).join(' ') || '',
+            email: sessionData.user.email,
+            avatar: sessionData.user.image || '/placeholder.png',
+            createdAt: new Date().toISOString(),
+            lastLogin: new Date().toISOString(),
+            provider: sessionData.user.provider,
+            providerId: sessionData.user.id
+          }
+
+          this.user = oauthUser
+          this.token = 'oauth-token-' + Date.now() // Mock token for OAuth
+          this.isAuthenticated = true
+
+          // Store OAuth user data
+          localStorage.setItem('auth_token', this.token)
+          localStorage.setItem('user_data', JSON.stringify(oauthUser))
+
+          return { success: true, user: oauthUser }
+        } else {
+          throw new Error('Failed to retrieve user data from OAuth provider')
+        }
+      } catch (error: any) {
+        this.error = error.message || 'OAuth authentication failed'
+        return { success: false, error: error.message }
+      } finally {
+        this.isLoading = false
+      }
+    },
+
+    // Link OAuth provider to existing account
+    async linkProvider(provider: string) {
+      this.isLoading = true
+      this.error = null
+
+      try {
+        if (!this.isAuthenticated) {
+          throw new Error('Must be logged in to link a provider')
+        }
+
+        // This would typically call an API to link the provider
+        console.log(`Linking ${provider} to user ${this.user?.email}`)
+        
+        // Update user with provider info
+        if (this.user) {
+          this.user.provider = provider
+          // Update stored user data
+          const storage = localStorage.getItem('auth_token') ? localStorage : sessionStorage
+          storage.setItem('user_data', JSON.stringify(this.user))
+        }
+
+        return { success: true }
+      } catch (error: any) {
+        this.error = error.message || `Failed to link ${provider}`
+        return { success: false, error: error.message }
+      } finally {
+        this.isLoading = false
+      }
+    },
+
+    // Unlink OAuth provider
+    async unlinkProvider() {
+      this.isLoading = true
+      this.error = null
+
+      try {
+        if (!this.isAuthenticated || !this.user?.provider) {
+          throw new Error('No provider linked to unlink')
+        }
+
+        // This would typically call an API to unlink the provider
+        console.log(`Unlinking ${this.user.provider} from user ${this.user.email}`)
+        
+        // Remove provider info from user
+        if (this.user) {
+          this.user.provider = undefined
+          this.user.providerId = undefined
+          // Update stored user data
+          const storage = localStorage.getItem('auth_token') ? localStorage : sessionStorage
+          storage.setItem('user_data', JSON.stringify(this.user))
+        }
+
+        return { success: true }
+      } catch (error: any) {
+        this.error = error.message || 'Failed to unlink provider'
+        return { success: false, error: error.message }
+      } finally {
+        this.isLoading = false
+      }
+    },
+
     // Clear error
     clearError() {
       this.error = null
@@ -238,6 +393,10 @@ export function useUser() {
     checkAuthStatus: userStore.checkAuthStatus,
     updateProfile: userStore.updateProfile,
     changePassword: userStore.changePassword,
+    loginWithProvider: userStore.loginWithProvider,
+    handleOAuthCallback: userStore.handleOAuthCallback,
+    linkProvider: userStore.linkProvider,
+    unlinkProvider: userStore.unlinkProvider,
     clearError: userStore.clearError
   }
 }

@@ -4,7 +4,7 @@
     <v-main>
       <slot />
     </v-main>
-    <v-bottom-navigation>
+    <v-bottom-navigation v-if="route.path !== '/landing'">
       <v-btn to="/home">
         <v-icon>mdi-home</v-icon>
         <span>Inicio</span>
