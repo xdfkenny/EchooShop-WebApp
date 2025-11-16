@@ -18,8 +18,24 @@
       </header>
 
       <div class="checkout-content">
+        <!-- Authentication Check -->
+        <div v-if="!isAuthenticated" class="auth-required">
+          <div class="auth-card">
+            <h2>Sign In Required</h2>
+            <p>Please sign in to continue with checkout</p>
+            <div class="auth-actions">
+              <BaseButton @click="showLoginModal = true">
+                Sign In
+              </BaseButton>
+              <BaseButton variant="outline" @click="showRegisterModal = true">
+                Create Account
+              </BaseButton>
+            </div>
+          </div>
+        </div>
+
         <!-- Step 1: Shipping Information -->
-        <div v-if="currentStep === 0" class="checkout-step">
+        <div v-else-if="currentStep === 0" class="checkout-step">
           <h2 class="step-title">Shipping Information</h2>
           
           <form @submit.prevent="nextStep" class="shipping-form">
@@ -32,7 +48,9 @@
                   type="text" 
                   required
                   class="form-input"
+                  :class="{ 'error': errors.firstName }"
                 />
+                <span v-if="errors.firstName" class="error-message">{{ errors.firstName }}</span>
               </div>
               <div class="form-group">
                 <label for="lastName">Last Name *</label>
@@ -42,7 +60,9 @@
                   type="text" 
                   required
                   class="form-input"
+                  :class="{ 'error': errors.lastName }"
                 />
+                <span v-if="errors.lastName" class="error-message">{{ errors.lastName }}</span>
               </div>
             </div>
 
@@ -54,7 +74,9 @@
                 type="email" 
                 required
                 class="form-input"
+                :class="{ 'error': errors.email }"
               />
+              <span v-if="errors.email" class="error-message">{{ errors.email }}</span>
             </div>
 
             <div class="form-group">
@@ -65,7 +87,10 @@
                 type="tel" 
                 required
                 class="form-input"
+                :class="{ 'error': errors.phone }"
+                placeholder="+1 (555) 123-4567"
               />
+              <span v-if="errors.phone" class="error-message">{{ errors.phone }}</span>
             </div>
 
             <div class="form-group">
@@ -76,7 +101,9 @@
                 type="text" 
                 required
                 class="form-input"
+                :class="{ 'error': errors.address }"
               />
+              <span v-if="errors.address" class="error-message">{{ errors.address }}</span>
             </div>
 
             <div class="form-row">
@@ -88,7 +115,9 @@
                   type="text" 
                   required
                   class="form-input"
+                  :class="{ 'error': errors.city }"
                 />
+                <span v-if="errors.city" class="error-message">{{ errors.city }}</span>
               </div>
               <div class="form-group">
                 <label for="state">State/Province *</label>
@@ -98,7 +127,9 @@
                   type="text" 
                   required
                   class="form-input"
+                  :class="{ 'error': errors.state }"
                 />
+                <span v-if="errors.state" class="error-message">{{ errors.state }}</span>
               </div>
             </div>
 
@@ -111,7 +142,10 @@
                   type="text" 
                   required
                   class="form-input"
+                  :class="{ 'error': errors.zipCode }"
+                  placeholder="12345"
                 />
+                <span v-if="errors.zipCode" class="error-message">{{ errors.zipCode }}</span>
               </div>
               <div class="form-group">
                 <label for="country">Country *</label>
@@ -120,6 +154,7 @@
                   v-model="shippingInfo.country" 
                   required
                   class="form-select"
+                  :class="{ 'error': errors.country }"
                 >
                   <option value="">Select Country</option>
                   <option value="US">United States</option>
@@ -127,6 +162,7 @@
                   <option value="UK">United Kingdom</option>
                   <option value="AU">Australia</option>
                 </select>
+                <span v-if="errors.country" class="error-message">{{ errors.country }}</span>
               </div>
             </div>
 
@@ -145,7 +181,7 @@
               <BaseButton variant="outline" @click="$router.push('/cart')">
                 Back to Cart
               </BaseButton>
-              <BaseButton type="submit">
+              <BaseButton type="submit" :loading="isProcessing">
                 Continue to Payment
               </BaseButton>
             </div>
@@ -153,10 +189,10 @@
         </div>
 
         <!-- Step 2: Payment Information -->
-        <div v-if="currentStep === 1" class="checkout-step">
+        <div v-else-if="currentStep === 1" class="checkout-step">
           <h2 class="step-title">Payment Information</h2>
           
-          <form @submit.prevent="nextStep" class="payment-form">
+          <form @submit.prevent="validateAndNextStep" class="payment-form">
             <div class="payment-methods">
               <div class="payment-method">
                 <label class="radio-label">
@@ -217,7 +253,10 @@
                   maxlength="19"
                   required
                   class="form-input"
+                  :class="{ 'error': errors.cardNumber }"
+                  @input="formatCardNumber"
                 />
+                <span v-if="errors.cardNumber" class="error-message">{{ errors.cardNumber }}</span>
               </div>
 
               <div class="form-group">
@@ -228,7 +267,9 @@
                   type="text" 
                   required
                   class="form-input"
+                  :class="{ 'error': errors.cardName }"
                 />
+                <span v-if="errors.cardName" class="error-message">{{ errors.cardName }}</span>
               </div>
 
               <div class="form-row">
@@ -242,7 +283,10 @@
                     maxlength="5"
                     required
                     class="form-input"
+                    :class="{ 'error': errors.expiry }"
+                    @input="formatExpiry"
                   />
+                  <span v-if="errors.expiry" class="error-message">{{ errors.expiry }}</span>
                 </div>
                 <div class="form-group">
                   <label for="cvv">CVV *</label>
@@ -254,7 +298,10 @@
                     maxlength="4"
                     required
                     class="form-input"
+                    :class="{ 'error': errors.cvv }"
+                    @input="formatCVV"
                   />
+                  <span v-if="errors.cvv" class="error-message">{{ errors.cvv }}</span>
                 </div>
               </div>
 
@@ -287,7 +334,7 @@
               <BaseButton variant="outline" @click="previousStep">
                 Back
               </BaseButton>
-              <BaseButton type="submit">
+              <BaseButton type="submit" :loading="isProcessing">
                 Review Order
               </BaseButton>
             </div>
@@ -295,7 +342,7 @@
         </div>
 
         <!-- Step 3: Order Review -->
-        <div v-if="currentStep === 2" class="checkout-step">
+        <div v-else-if="currentStep === 2" class="checkout-step">
           <h2 class="step-title">Order Review</h2>
           
           <div class="review-content">
@@ -377,7 +424,7 @@
         </div>
 
         <!-- Order Confirmation -->
-        <div v-if="currentStep === 3" class="order-confirmation">
+        <div v-else-if="currentStep === 3" class="order-confirmation">
           <div class="confirmation-content">
             <div class="success-icon">
               <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
@@ -407,7 +454,7 @@
       </div>
 
       <!-- Order Summary Sidebar -->
-      <aside v-if="currentStep < 3" class="order-summary-sidebar">
+      <aside v-if="currentStep < 3 && isAuthenticated" class="order-summary-sidebar">
         <h3>Order Summary</h3>
         <div class="summary-row">
           <span>Subtotal ({{ cartItems.length }} items)</span>
@@ -428,17 +475,73 @@
         </div>
       </aside>
     </div>
+
+    <!-- Login Modal -->
+    <div v-if="showLoginModal" class="modal-overlay" @click="showLoginModal = false">
+      <div class="modal-content" @click.stop>
+        <h3>Sign In</h3>
+        <form @submit.prevent="handleLogin">
+          <div class="form-group">
+            <label>Email</label>
+            <input v-model="loginForm.email" type="email" required class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input v-model="loginForm.password" type="password" required class="form-input" />
+          </div>
+          <div class="modal-actions">
+            <BaseButton type="submit" :loading="isProcessing">Sign In</BaseButton>
+            <BaseButton variant="outline" @click="showLoginModal = false">Cancel</BaseButton>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div v-if="showRegisterModal" class="modal-overlay" @click="showRegisterModal = false">
+      <div class="modal-content" @click.stop>
+        <h3>Create Account</h3>
+        <form @submit.prevent="handleRegister">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input v-model="registerForm.firstName" type="text" required class="form-input" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input v-model="registerForm.lastName" type="text" required class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input v-model="registerForm.email" type="email" required class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input v-model="registerForm.password" type="password" required class="form-input" />
+          </div>
+          <div class="modal-actions">
+            <BaseButton type="submit" :loading="isProcessing">Create Account</BaseButton>
+            <BaseButton variant="outline" @click="showRegisterModal = false">Cancel</BaseButton>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { navigateTo } from '#app'
 import { useCart } from '~/composables/useCart'
+import { useUser } from '~/composables/useUser'
 
-definePageMeta({ layout: 'main' })
+definePageMeta({
+  layout: 'main'
+})
 
 const { cartItems, clearCart } = useCart()
+const { isAuthenticated, user, login, register } = useUser()
 
 // Steps configuration
 const steps = [
@@ -451,12 +554,30 @@ const steps = [
 const currentStep = ref(0)
 const isProcessing = ref(false)
 const orderNumber = ref('')
+const showLoginModal = ref(false)
+const showRegisterModal = ref(false)
 
-// Form data
-const shippingInfo = ref({
+// Form validation errors
+const errors = ref<Record<string, string>>({})
+
+// Login/Register forms
+const loginForm = ref({
+  email: '',
+  password: ''
+})
+
+const registerForm = ref({
   firstName: '',
   lastName: '',
   email: '',
+  password: ''
+})
+
+// Form data
+const shippingInfo = ref({
+  firstName: user.value?.firstName || '',
+  lastName: user.value?.lastName || '',
+  email: user.value?.email || '',
   phone: '',
   address: '',
   city: '',
@@ -490,8 +611,151 @@ function formatPrice(price: number) {
   return `$${price.toFixed(2)}`
 }
 
+// Validation functions
+function validateShippingInfo(): boolean {
+  errors.value = {}
+  
+  if (!shippingInfo.value.firstName.trim()) {
+    errors.value.firstName = 'First name is required'
+  }
+  
+  if (!shippingInfo.value.lastName.trim()) {
+    errors.value.lastName = 'Last name is required'
+  }
+  
+  if (!shippingInfo.value.email.trim()) {
+    errors.value.email = 'Email is required'
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(shippingInfo.value.email)) {
+    errors.value.email = 'Please enter a valid email'
+  }
+  
+  if (!shippingInfo.value.phone.trim()) {
+    errors.value.phone = 'Phone number is required'
+  } else if (!/^[\d\s\-\+\(\)]+$/.test(shippingInfo.value.phone)) {
+    errors.value.phone = 'Please enter a valid phone number'
+  }
+  
+  if (!shippingInfo.value.address.trim()) {
+    errors.value.address = 'Address is required'
+  }
+  
+  if (!shippingInfo.value.city.trim()) {
+    errors.value.city = 'City is required'
+  }
+  
+  if (!shippingInfo.value.state.trim()) {
+    errors.value.state = 'State is required'
+  }
+  
+  if (!shippingInfo.value.zipCode.trim()) {
+    errors.value.zipCode = 'ZIP code is required'
+  } else if (!/^\d{5}(-\d{4})?$/.test(shippingInfo.value.zipCode)) {
+    errors.value.zipCode = 'Please enter a valid ZIP code'
+  }
+  
+  if (!shippingInfo.value.country) {
+    errors.value.country = 'Country is required'
+  }
+  
+  return Object.keys(errors.value).length === 0
+}
+
+function validatePaymentInfo(): boolean {
+  errors.value = {}
+  
+  if (paymentInfo.value.method === 'card') {
+    if (!paymentInfo.value.cardNumber.trim()) {
+      errors.value.cardNumber = 'Card number is required'
+    } else if (!/^\d{4}\s\d{4}\s\d{4}\s\d{4}$/.test(paymentInfo.value.cardNumber)) {
+      errors.value.cardNumber = 'Please enter a valid card number'
+    }
+    
+    if (!paymentInfo.value.cardName.trim()) {
+      errors.value.cardName = 'Name on card is required'
+    }
+    
+    if (!paymentInfo.value.expiry.trim()) {
+      errors.value.expiry = 'Expiry date is required'
+    } else if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(paymentInfo.value.expiry)) {
+      errors.value.expiry = 'Please enter a valid expiry date (MM/YY)'
+    }
+    
+    if (!paymentInfo.value.cvv.trim()) {
+      errors.value.cvv = 'CVV is required'
+    } else if (!/^\d{3,4}$/.test(paymentInfo.value.cvv)) {
+      errors.value.cvv = 'Please enter a valid CVV'
+    }
+  }
+  
+  return Object.keys(errors.value).length === 0
+}
+
+// Payment formatting functions
+function formatCardNumber(event: Event) {
+  const input = event.target as HTMLInputElement
+  let value = input.value.replace(/\s/g, '')
+  let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value
+  paymentInfo.value.cardNumber = formattedValue
+}
+
+function formatExpiry(event: Event) {
+  const input = event.target as HTMLInputElement
+  let value = input.value.replace(/\D/g, '')
+  if (value.length >= 2) {
+    value = value.slice(0, 2) + '/' + value.slice(2, 4)
+  }
+  paymentInfo.value.expiry = value
+}
+
+function formatCVV(event: Event) {
+  const input = event.target as HTMLInputElement
+  paymentInfo.value.cvv = input.value.replace(/\D/g, '')
+}
+
+async function handleLogin() {
+  isProcessing.value = true
+  try {
+    await login(loginForm.value.email, loginForm.value.password, true)
+    showLoginModal.value = false
+    // Pre-fill shipping info with user data
+    if (user.value) {
+      shippingInfo.value.firstName = user.value.firstName || ''
+      shippingInfo.value.lastName = user.value.lastName || ''
+      shippingInfo.value.email = user.value.email || ''
+    }
+  } catch (error) {
+    console.error('Login failed:', error)
+  } finally {
+    isProcessing.value = false
+  }
+}
+
+async function handleRegister() {
+  isProcessing.value = true
+  try {
+    await register(registerForm.value)
+    showRegisterModal.value = false
+    // Pre-fill shipping info with user data
+    if (user.value) {
+      shippingInfo.value.firstName = user.value.firstName || ''
+      shippingInfo.value.lastName = user.value.lastName || ''
+      shippingInfo.value.email = user.value.email || ''
+    }
+  } catch (error) {
+    console.error('Registration failed:', error)
+  } finally {
+    isProcessing.value = false
+  }
+}
+
 function nextStep() {
-  if (currentStep.value < steps.length - 1) {
+  if (validateShippingInfo()) {
+    currentStep.value++
+  }
+}
+
+function validateAndNextStep() {
+  if (validatePaymentInfo()) {
     currentStep.value++
   }
 }
@@ -532,6 +796,15 @@ function viewOrderDetails() {
   // Navigate to order details page (to be implemented)
   navigateTo('/account')
 }
+
+onMounted(() => {
+  // Pre-fill shipping info if user is authenticated
+  if (user.value) {
+    shippingInfo.value.firstName = user.value.firstName || ''
+    shippingInfo.value.lastName = user.value.lastName || ''
+    shippingInfo.value.email = user.value.email || ''
+  }
+})
 </script>
 
 <style scoped>
@@ -640,6 +913,40 @@ function viewOrderDetails() {
   margin: 0 0 24px 0;
 }
 
+/* Auth Required */
+.auth-required {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.auth-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.auth-card h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000;
+  margin: 0 0 12px 0;
+}
+
+.auth-card p {
+  font-size: 16px;
+  color: #666;
+  margin: 0 0 24px 0;
+}
+
+.auth-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
 /* Forms */
 .shipping-form,
 .payment-form {
@@ -679,6 +986,17 @@ function viewOrderDetails() {
 .form-select:focus {
   outline: none;
   border-color: #000;
+}
+
+.form-input.error,
+.form-select.error {
+  border-color: #ef4444;
+}
+
+.error-message {
+  font-size: 12px;
+  color: #ef4444;
+  margin-top: 4px;
 }
 
 .checkbox-label,
@@ -860,6 +1178,9 @@ function viewOrderDetails() {
 
 .success-icon {
   margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .order-confirmation h2 {
@@ -911,6 +1232,43 @@ function viewOrderDetails() {
   margin: 0 0 16px 0;
 }
 
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  margin: 0 0 24px 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 /* Responsive */
 @media (max-width: 968px) {
   .checkout-container {
@@ -937,16 +1295,25 @@ function viewOrderDetails() {
   }
   
   .progress-steps {
-    flex-direction: column;
-    gap: 16px;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    justify-content: flex-start;
   }
   
-  .progress-steps::before {
-    display: none;
+  .progress-step {
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+  
+  .step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
   }
   
   .step-label {
-    font-size: 12px;
+    font-size: 11px;
   }
   
   .checkout-step {
@@ -958,6 +1325,10 @@ function viewOrderDetails() {
   }
   
   .confirmation-actions {
+    flex-direction: column;
+  }
+  
+  .auth-actions {
     flex-direction: column;
   }
 }
@@ -976,7 +1347,9 @@ function viewOrderDetails() {
   }
   
   .dark .checkout-step,
-  .dark .payment-method {
+  .dark .payment-method,
+  .dark .auth-card,
+  .dark .modal-content {
     background: #1e1e1e;
     border-color: #333;
   }
