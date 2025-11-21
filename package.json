@@ -17,6 +17,7 @@
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@pinia/nuxt": "^0.11.3",
     "@sidebase/nuxt-auth": "^1.1.0",
+    "@vercel/speed-insights": "^1.2.0",
     "@vueuse/nuxt": "^14.0.0",
     "nuxt": "^4.2.1",
     "pinia": "^3.0.4",

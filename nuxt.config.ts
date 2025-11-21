@@ -23,11 +23,11 @@ export default defineNuxtConfig({
     githubClientSecret: process.env.GITHUB_CLIENT_SECRET || '',
     facebookClientId: process.env.FACEBOOK_CLIENT_ID || '',
     facebookClientSecret: process.env.FACEBOOK_CLIENT_SECRET || '',
-    
+
     public: {
       // Public keys (exposed to client-side)
       authUrl: process.env.AUTH_URL || 'http://localhost:3000/api/auth',
-      authOrigin: process.env.AUTH_ORIGIN || 'http://localhost:3000',
+      authOrigin: process.env.AUTH_ORIGIN || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
       googleClientId: process.env.GOOGLE_CLIENT_ID || '',
       githubClientId: process.env.GITHUB_CLIENT_ID || '',
       facebookClientId: process.env.FACEBOOK_CLIENT_ID || ''
