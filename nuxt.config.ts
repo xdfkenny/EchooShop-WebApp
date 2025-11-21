@@ -1,3 +1,5 @@
+import { defineNuxtConfig } from 'nuxt/config'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -13,6 +15,16 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@sidebase/nuxt-auth'
   ],
+  auth: {
+    origin: process.env.NUXT_AUTH_ORIGIN || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
+    isEnabled: true,
+    disableServerSideAuth: false,
+    originEnvKey: 'NUXT_AUTH_ORIGIN',
+    baseURL: process.env.AUTH_ORIGIN || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}/api/auth` : 'http://localhost:3000/api/auth'),
+    provider: {
+      type: 'authjs'
+    }
+  },
   css: [],
   runtimeConfig: {
     // Private keys (only available on server-side)
