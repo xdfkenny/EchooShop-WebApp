@@ -224,13 +224,11 @@ echoo-customer-portal-main/
 │   │   └── apiService.ts   # Main API client
 │   ├── stores/             # Pinia state stores
 │   │   ├── currencyStore.ts # Currency management
-│   │   ├── erpAuthStore.ts # ERP authentication
 │   │   └── serverStore.ts  # Server state
 │   └── types/              # TypeScript type definitions
 │       └── api.ts          # API response types
 ├── middleware/             # Nuxt middleware
-│   ├── auth.ts            # Authentication middleware
-│   └── erpAuth.ts        # ERP auth middleware
+│   └── auth.ts            # Authentication middleware
 ├── server/                 # Server-side code
 │   └── api/              # API routes
 │       ├── auth/          # Authentication endpoints
@@ -294,8 +292,8 @@ echoo-customer-portal-main/
           ▼                      ▼                      ▼
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │ Currency Store  │    │ Product Service│    │ Products       │
-│ ERP Auth Store  │    │ Order Service  │    │ Orders          │
-│ Server Store   │    │ User Service   │    │ Users           │
+│ Server Store   │    │ Order Service  │    │ Orders          │
+│ User Store     │    │ User Service   │    │ Users           │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
