@@ -10,409 +10,911 @@
 
 ---
 
-**📖 Idioma**: [Español](README.es.md) | [English](README.en.md) | [中文](README.zh.md)
+**📖 Idioma**: [English](README.en.md) | [Español](README.es.md) | [中文](README.zh.md)**
 
 ---
 
 ## 📋 Tabla de Contenidos
 
-- [Descripción General](#descripción-general)
-- [Características Principales](#características-principales)
-- [Tecnologías Utilizadas](#tecnologías-utilizadas)
+- [Resumen del Proyecto](#resumen-del-proyecto)
+- [Características Clave](#características-clave)
+- [Stack Tecnológico](#stack-tecnológico)
 - [Arquitectura del Sistema](#arquitectura-del-sistema)
-- [Guía Rápida](#guía-rápida)
+- [Inicio Rápido](#inicio-rápido)
 - [Configuración](#configuración)
 - [Estructura del Proyecto](#estructura-del-proyecto)
 - [Guía de Desarrollo](#guía-de-desarrollo)
 - [Despliegue](#despliegue)
+- [Roadmap](#roadmap)
 - [Contribuyendo](#contribuyendo)
 
-## 🎯 Descripción General
+## 🎯 Resumen del Proyecto
 
-El Portal de Clientes Echoo es una aplicación web moderna que sirve como interfaz de cliente para el sistema ERP UName. Proporciona una experiencia de usuario fluida para la gestión de productos, pedidos, cuentas y más, con soporte multi-monedas y un diseño responsivo.
+El Portal de Clientes Echoo es una aplicación web integral que sirve como la interfaz para clientes del sistema ERP UName. Proporciona una experiencia de usuario moderna y fluida para operaciones de e-commerce, gestión de clientes y funciones administrativas, con soporte robusto de múltiples monedas y diseño responsivo.
 
-### Características Clave
+### Propuesta de Valor Central
 
-- 🛒 **Portal de Compras** - Catálogo de productos con carrito de compras integrado
-- 💱 **Soporte Multi-monedas** - Conversión en tiempo real con selector intuitivo
-- 📱 **Diseño Responsivo** - Experiencia optimizada para móviles y escritorio
-- 🔐 **Autenticación Segura** - Sistema de login con múltiples proveedores OAuth
-- 📊 **Panel de Control** - Estadísticas en tiempo real y actividad reciente
-- 🛍️ **Gestión de Categorías** - Navegación intuitiva por categorías de productos
-- 👤 **Gestión de Cuentas** - Perfil de usuario y configuración personalizada
-- 🌙 **Modo Oscuro** - Soporte completo para temas claro y oscuro
+- **Experiencia de Cliente Unificada**: Plataforma única para todas las interacciones con clientes
+- **Operaciones de Múltiples Monedas**: Conversión de moneda en tiempo real con selector intuitivo
+- **Diseño Responsivo**: Optimizado para todos los dispositivos desde móvil hasta escritorio
+- **Autenticación Segura**: Seguridad de nivel empresarial con múltiples proveedores OAuth
+- **Dashboard en Tiempo Real**: Métricas de negocio y monitoreo del sistema en vivo
+- **Arquitectura Escalable**: Construida con tecnologías web modernas para crecimiento
+- **Sistema de Encabezado Consistente**: Encabezado global unificado en todas las páginas con controles integrados de búsqueda y moneda
 
-## 🛠️ Tecnologías Utilizadas
+## 🏗️ Características Clave
 
-### Framework Frontend
-- **Nuxt.js 4** - Framework de aplicación web Vue.js full-stack
-- **Vue 3** - Framework progresivo de JavaScript
-- **TypeScript** - Tipado estático para JavaScript
+### 🛍️ Características del Portal de Clientes
 
-### UI y Estilos
-- **Vuetify** - Framework de componentes UI para Vue.js
-- **Tailwind CSS** - Framework de CSS utilitario
-- **@nuxt/icon** - Sistema de iconos optimizado
-
-### Estado y Datos
-- **Pinia** - Gestión de estado para Vue.js
-- **@vueuse/nuxt** - Utilidades de composición Vue.js
-
-### Autenticación
-- **@sidebase/nuxt-auth** - Integración de autenticación para Nuxt
-- **@auth/core** - Biblioteca de autenticación principal
-
-### Herramientas de Desarrollo
-- **@nuxtjs/device** - Detección de dispositivos
-- **@nuxt/image** - Optimización de imágenes
-- **Vercel Speed Insights** - Monitorización de rendimiento
-
-## 🏗️ Características Principales
-
-### Portal de Clientes
+#### Experiencia de Compra
 - **Catálogo de Productos**
   - Visualización de productos con imágenes y descripciones
-  - Filtrado por categorías
-  - Búsqueda de productos
-  - Soporte para múltiples precios (minorista, mayorista, miembro, caja)
+  - Filtrado y navegación por categorías
+  - Funcionalidad de búsqueda de productos
+  - Soporte para múltiples niveles de precios (minorista, mayorista, miembro, caja)
   - Indicadores de stock y productos nuevos
 
 - **Carrito de Compras**
-  - Añadir/eliminar productos del carrito
+  - Agregar/eliminar artículos del carrito
   - Actualización de cantidades
-  - Cálculo automático de totales
-  - Soporte multi-monedas
+  - Cálculo automático del total
+  - Soporte de múltiples monedas
+  - Persistencia del carrito entre sesiones
 
-- **Gestión de Cuentas**
-  - Perfil de usuario
-  - Configuración de cuenta
-  - Historial de pedidos
-  - Direcciones de envío
-
-### Características de E-commerce
 - **Descubrimiento de Productos**
-  - Búsqueda avanzada de productos
+  - Funcionalidad de búsqueda avanzada
   - Navegación y filtrado por categorías
   - Recomendaciones de productos
-  - Mostrario de productos trending
-  - Sección de nuevos productos
+  - Showcase de productos trending
+  - Sección de nuevos llegados
 
-### Funciones Técnicas
-- **Sistema Multi-monedas**
-  - Conversión en tiempo real
-  - Selector de moneda con indicadores visuales
-  - Formato de precios localizado
+#### Gestión de Cuentas
+- **Perfiles de Usuario**
+  - Configuración de cuenta y preferencias
+  - Autenticación de usuario con OAuth
+  - Gestión de sesiones
+  - Dashboard personalizado
+  - Historial y seguimiento de pedidos
 
-- **Autenticación OAuth**
-  - Google OAuth
-  - GitHub OAuth
-  - Facebook OAuth
-  - Autenticación local
+#### Soporte al Cliente
+- **Integración de Chat en Vivo**
+  - Soporte al cliente en tiempo real
+  - Centro de ayuda y FAQs
+  - Formularios de contacto
+  - Seguimiento y soporte de pedidos
 
-- **Diseño Responsivo**
-  - Mobile-first approach
-  - Navegación adaptativa
-  - Componentes optimizados para táctil
+### 🛒 Características de E-commerce
+
+#### Experiencia de Compra
+- **Descubrimiento de Productos**
+  - Funcionalidad de búsqueda avanzada
+  - Navegación y filtrado por categorías
+  - Recomendaciones de productos
+  - Showcase de productos trending
+  - Sección de nuevos llegados
+
+- **Soporte al Cliente**
+  - Integración de chat en vivo
+  - Centro de ayuda y FAQs
+  - Formulario de contacto
+  - Seguimiento de pedidos
+  - Solicitudes de devolución y cambio
+
+### 🔧 Características Técnicas
+
+#### Sistema de Múltiples Monedas
+- **Gestión de Monedas**
+  - Actualizaciones de tasas de cambio en tiempo real (datos de prueba para desarrollo)
+  - Precios en múltiples monedas
+  - Conversión automática de moneda
+  - Formato localizado
+  - Seguimiento histórico de tasas
+
+#### Autenticación y Seguridad
+- **Integración OAuth**
+  - Proveedores OAuth de Google, GitHub, Facebook configurados
+  - Gestión de sesiones
+  - Autenticación de token API
+
+- **Características de Seguridad**
+  - Aplicación forzada de HTTPS
+  - Protección CSRF
+  - Prevención de XSS
+  - Encriptación de datos
+  - Registro de auditoría
+
+#### Rendimiento y Escalabilidad
+- **Optimización**
+  - Optimización de imágenes con @nuxt/image
+  - Implementación de lazy loading
+  - Estrategias de caché
+  - Características de aplicación web progresiva
+
+- **Monitoreo**
+  - Métricas de rendimiento con Vercel Speed Insights
+  - Seguimiento de errores
+  - Analíticas de comportamiento de usuario
+  - Monitoreo de salud del sistema
+
+## 🛠️ Stack Tecnológico
+
+### Framework Frontend
+- **Nuxt.js 4** - Framework Vue.js full-stack con SSR/SSG
+- **Vue 3** - Framework JavaScript progresivo con Composition API
+- **TypeScript** - Tipado estático para experiencia mejorada de desarrollador
+
+### Frameworks UI/UX
+- **Vuetify** - Framework de componentes Material Design
+- **Tailwind CSS** - Framework CSS utilitario para desarrollo rápido
+- **@nuxt/icon** - Sistema de iconos optimizado con múltiples conjuntos de iconos
+
+### Gestión de Estado
+- **Pinia** - Gestión de estado intuitiva y type-safe
+- **@vueuse/nuxt** - Colección de utilidades de composición de Vue
+
+### Autenticación y Seguridad
+- **@sidebase/nuxt-auth** - Módulo de autenticación para Nuxt
+- **@auth/core** - Biblioteca de autenticación core
+- **Integración OAuth** - Soporte para múltiples proveedores
+
+### Herramientas de Desarrollo
+- **@nuxtjs/device** - Detección y adaptación de dispositivos
+- **@nuxt/image** - Manejo optimizado de imágenes
+- **Vercel Speed Insights** - Monitoreo de rendimiento
+
+### Pruebas y Calidad
+- **TypeScript** - Seguridad de tipos
+- **pinia-plugin-persistedstate** - Persistencia de estado
 
 ## 📁 Arquitectura del Sistema
 
-### Estructura de Directorios
+### Estructura del Proyecto
 
 ```
-app/
-├── components/              # Componentes Vue reutilizables
-│   ├── BaseButton.vue      # Botón base personalizado
-│   ├── CurrencySelector.vue # Selector de moneda
-│   ├── EchooLogo.vue       # Logo de la aplicación
-│   ├── GlobalHeader.vue    # Encabezado global
-│   ├── ProductCard.vue     # Tarjeta de producto
-│   ├── ProductDialog.vue   # Diálogo de producto
-│   └── ThemeToggle.vue     # Interruptor de tema
-├── composables/            # Composables de Vue.js
-│   ├── useCart.ts         # Lógica del carrito
-│   ├── useProducts.ts     # Lógica de productos
-│   ├── useTheme.ts        # Lógica del tema
-│   └── useUser.ts         # Lógica de usuario
-├── layouts/                # Layouts de la aplicación
-│   ├── admin.vue          # Layout administrativo
-│   ├── auth.vue           # Layout de autenticación
-│   ├── main.vue           # Layout principal para clientes
-│   └── worker.vue         # Layout para trabajadores
-├── pages/                  # Páginas de la aplicación
-│   ├── account.vue        # Página de cuenta
-│   ├── cart.vue           # Página del carrito
-│   ├── home.vue           # Página de inicio
-│   ├── login.vue          # Página de login
-│   ├── products.vue       # Página de productos
-│   └── worker/            # Páginas administrativas
-├── services/              # Servicios de API
-│   └── apiService.ts      # Servicio principal de API
-├── stores/                # Stores de Pinia
-│   ├── currencyStore.ts   # Store de moneda
-│   ├── erpAuthStore.ts    # Store de autenticación ERP
-│   └── serverStore.ts     # Store del servidor
-└── types/                 # Definiciones de tipos TypeScript
-    └── api.ts             # Tipos de la API
-
-middleware/                 # Middleware de Nuxt
-├── auth.ts                # Middleware de autenticación
-└── erpAuth.ts             # Middleware de autenticación ERP
-
-server/                     # Servidor Nuxt
-└── api/                   # Rutas de la API
-    ├── auth/              # Endpoints de autenticación
-    └── products/          # Endpoints de productos
+echoo-customer-portal-main/
+├── app/                      # Directorio principal de la aplicación
+│   ├── components/            # Componentes Vue reutilizables
+│   │   ├── BaseButton.vue    # Componente de botón base personalizado
+│   │   ├── CurrencySelector.vue # Selector de múltiples monedas
+│   │   ├── EchooLogo.vue     # Logo de la aplicación
+│   │   ├── GlobalHeader.vue   # Encabezado del sitio
+│   │   ├── IconLogo.vue      # Variante de logo de icono
+│   │   ├── ProductCard.vue    # Tarjeta de visualización de productos
+│   │   ├── ProductDialog.vue  # Modal de detalles de productos
+│   │   └── ThemeToggle.vue   # Interruptor de tema oscuro/claro
+│   ├── composables/          # Funciones de composición de Vue
+│   │   ├── useCart.ts       # Lógica del carrito de compras
+│   │   ├── useProducts.ts   # Lógica de gestión de productos
+│   │   ├── useTheme.ts      # Lógica de gestión de temas
+│   │   └── useUser.ts       # Lógica de gestión de usuarios
+│   ├── layouts/             # Plantillas de diseño de páginas
+│   │   ├── auth.vue         # Diseño de páginas de autenticación
+│   │   ├── blank.vue        # Diseño en blanco
+│   │   └── main.vue         # Diseño orientado al cliente
+│   ├── pages/               # Páginas de la aplicación
+│   │   ├── account.vue      # Gestión de cuentas de usuario
+│   │   ├── account-settings.vue # Página de configuración de cuenta
+│   │   ├── cart.vue         # Carrito de compras
+│   │   ├── chat.vue         # Chat de soporte al cliente
+│   │   ├── checkout.vue     # Proceso de pago
+│   │   ├── collection.vue    # Colecciones de productos
+│   │   ├── coupons.vue      # Gestión de cupones
+│   │   ├── home/            # Directorio de página de inicio
+│   │   │   └── index.vue   # Página de inicio
+│   │   ├── landing.vue      # Página de aterrizaje
+│   │   ├── login.vue       # Inicio de sesión de usuario
+│   │   ├── products.vue     # Listado de productos
+│   │   ├── register.vue     # Registro de usuario
+│   │   ├── setting.vue      # Configuración de usuario
+│   │   ├── index.vue        # Página raíz
+│   │   ├── product/         # Páginas de detalles de productos
+│   │   │   └── [id].vue   # Página dinámica de productos
+│   │   └── products/        # Páginas de categorías de productos
+│   │       └── categories.vue # Categorías de productos
+│   ├── services/            # Capa de servicio API
+│   │   └── apiService.ts   # Cliente API principal
+│   ├── stores/             # Almacenes de estado Pinia
+│   │   ├── currencyStore.ts # Gestión de monedas
+│   │   └── serverStore.ts  # Estado del servidor
+│   └── types/              # Definiciones de tipos TypeScript
+│       └── api.ts          # Tipos de respuesta API
+├── middleware/             # Middleware de Nuxt
+│   └── auth.ts            # Middleware de autenticación
+├── server/                 # Código del lado del servidor
+│   └── api/              # Rutas API
+│       ├── auth/          # Endpoints de autenticación
+│       │   ├── [...auth].ts # Handler Auth.js
+│       │   └── session.get.ts # Endpoint de sesión
+│       ├── products/      # Endpoints de productos
+│       │   └── [id].get.ts  # API de detalles de productos
+│       └── products.get.ts # API de listado de productos
+├── public/                # Activos estáticos
+│   ├── favicon.ico        # Favicon del sitio
+│   ├── icon.png          # Icono de la aplicación
+│   ├── logo.png          # Archivo de logo
+│   ├── placeholder.png    # Imagen de producto predeterminada
+│   └── robots.txt        # Archivo robots SEO
+├── .gitignore            # Reglas de ignorado de Git
+├── GEMINI.md            # Documentación de integración IA
+├── nuxt.config.ts        # Configuración de Nuxt
+├── OAUTH_SETUP.md        # Guía de configuración OAuth
+├── package-lock.json      # Archivo de bloqueo de dependencias
+├── package.json          # Dependencias del proyecto
+├── README.md             # Documentación principal
+├── README.en.md          # Documentación en inglés
+├── README.es.md          # Documentación en español
+├── README.zh.md          # Documentación en chino
+├── tailwind.config.js     # Configuración de Tailwind
+└── tsconfig.json         # Configuración de TypeScript
 ```
 
-### Flujo de Autenticación
+### Arquitectura de Autenticación
 
-1. **Autenticación de Cliente**: Los clientes usan Nuxt Auth para acceder al portal
-2. **Autenticación de Trabajadores**: Los trabajadores usan ERP Auth para el panel administrativo
-3. **OAuth Integration**: Soporte para múltiples proveedores OAuth
+```
+┌─────────────────┐
+│   Cliente       │
+│   Portal        │
+└─────────┬───────┘
+          │
+          │ Nuxt Auth
+          │
+          ▼
+┌─────────────────┐
+│ Almacén de     │
+│ Sesión         │
+└─────────┬───────┘
+          │
+          ▼
+┌─────────────────┐
+│   API Backend  │
+│   (UName ERP)  │
+└─────────────────┘
+```
 
-## 🚀 Guía Rápida
+### Arquitectura de Flujo de Datos
+
+```
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Frontend      │    │   Capa API     │    │   Base de      │
+│   (Vue/Nuxt)   │◄──►│   (Servidor    │◄──►│   Datos        │
+│                 │    │   Nuxt)        │    │  (PostgreSQL)  │
+└─────────┬───────┘    └─────────┬───────┘    └─────────┬───────┘
+          │                      │                      │
+          │ Almacenes Pinia       │ Servicios API        │ Tablas
+          │                      │                      │
+          ▼                      ▼                      ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│ Almacén de     │    │ Servicio de     │    │ Productos      │
+│ Moneda         │    │ Productos       │    │ Pedidos        │
+│ Almacén de     │    │ Servicio de     │    │ Usuarios       │
+│ Servidor       │    │ Pedidos         │    │                │
+│ Almacén de     │    │ Servicio de     │    │                │
+│ Usuario        │    │ Usuarios        │    │                │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+```
+
+## 🚀 Inicio Rápido
 
 ### Prerrequisitos
 
-- Node.js >= 18.0.0
-- npm >= 8.0.0
+- **Node.js** >= 18.0.0
+- **npm** >= 8.0.0
+- **Git** para control de versiones
+- **Navegador web moderno** (Chrome, Firefox, Safari, Edge)
 
-### Instalación
+### Instalación y Configuración
 
-1. **Clonar el proyecto**
+1. **Clonar Repositorio**
    ```bash
    git clone https://github.com/xdfkenny/echoo-customer-portal-main.git
    cd echoo-customer-portal-main
    ```
 
-2. **Instalar dependencias**
+2. **Instalar Dependencias**
    ```bash
    npm install
    ```
 
-3. **Configurar variables de entorno**
+3. **Configuración del Entorno**
    ```bash
+   # Copiar plantilla de entorno
    cp .env.example .env
-   # Editar el archivo .env con la configuración necesaria
+   
+   # Editar archivo .env con su configuración
+   nano .env
    ```
 
-4. **Iniciar el servidor de desarrollo**
+4. **Iniciar Servidor de Desarrollo**
    ```bash
    npm run dev
    ```
 
-5. **Acceder a la aplicación**
-   - Portal de clientes: http://localhost:3000
-   - Panel administrativo: http://localhost:3000/worker
+5. **Acceder a la Aplicación**
+   - **Portal de Clientes**: http://localhost:3000
+   - **Documentación API**: http://localhost:3000/api-docs
 
-### Configuración de Variables de Entorno
+### Variables de Entorno
 
 ```bash
-# Configuración de Autenticación
-AUTH_SECRET=your-secret-key
-GOOGLE_CLIENT_ID=your-google-client-id
-GOOGLE_CLIENT_SECRET=your-google-client-secret
-GITHUB_CLIENT_ID=your-github-client-id
-GITHUB_CLIENT_SECRET=your-github-client-secret
-FACEBOOK_CLIENT_ID=your-facebook-client-id
-FACEBOOK_CLIENT_SECRET=your-facebook-client-secret
-
 # Configuración de la Aplicación
+NUXT_PUBLIC_APP_NAME="Portal de Clientes Echoo"
+NUXT_PUBLIC_APP_VERSION="1.0.0"
+
+# Configuración de Autenticación
+AUTH_SECRET=su-super-secreto-jwt-key
 NUXT_AUTH_ORIGIN=http://localhost:3000
 AUTH_URL=http://localhost:3000/api/auth
-```
 
-## 📚 Documentación de la API
+# Proveedores OAuth
+GOOGLE_CLIENT_ID=su-google-oauth-client-id
+GOOGLE_CLIENT_SECRET=su-google-oauth-client-secret
+GITHUB_CLIENT_ID=su-github-oauth-client-id
+GITHUB_CLIENT_SECRET=su-github-oauth-client-secret
+FACEBOOK_CLIENT_ID=su-facebook-oauth-client-id
+FACEBOOK_CLIENT_SECRET=su-facebook-oauth-client-secret
 
-La aplicación se integra con la API del backend ERP UName:
+# Configuración Backend ERP
+ERP_API_URL=http://localhost:3001
+ERP_API_KEY=su-erp-api-key
 
-### Endpoints Principales
+# Configuración de Base de Datos (si usa base de datos local)
+DATABASE_URL=postgresql://usuario:contraseña@localhost:5432/nombrebd
 
-#### Autenticación
-- `GET /api/auth/session` - Obtener sesión actual
-- `POST /api/auth/[...auth]` - Handler de autenticación Auth.js
+# Configuración de Correo
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=su-correo@gmail.com
+SMTP_PASS=su-contraseña-de-app
 
-#### Productos
-- `GET /api/products` - Obtener lista de productos
-- `GET /api/products/[id]` - Obtener detalles de un producto
-
-#### Gestión de Estados
-
-### Stores de Pinia
-
-#### CurrencyStore
-```typescript
-// Manejo de monedas y conversión
-const currencyStore = useCurrencyStore()
-currencyStore.initialize()
-currencyStore.formatAmount(amount)
-```
-
-#### ERPAuthStore
-```typescript
-// Autenticación de trabajadores
-const erpAuth = useERPAuthStore()
-erpAuth.login(credentials)
-erpAuth.logout()
+# Configuración de Almacenamiento de Archivos
+STORAGE_PROVIDER=local # o 's3', 'cloudinary'
+AWS_ACCESS_KEY_ID=su-aws-access-key
+AWS_SECRET_ACCESS_KEY=su-aws-secret-key
+AWS_REGION=us-east-1
+AWS_S3_BUCKET=su-s3-bucket
 ```
 
 ## ⚙️ Configuración
 
 ### Configuración de Nuxt
 
-La aplicación utiliza una configuración modular de Nuxt:
+La aplicación utiliza una configuración comprensiva de Nuxt con múltiples módulos:
 
 ```typescript
 // nuxt.config.ts
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   srcDir: 'app',
+  
   modules: [
-    '@nuxtjs/tailwindcss',
-    '@nuxt/icon',
-    '@pinia/nuxt',
-    'vuetify-nuxt-module',
-    '@vueuse/nuxt',
-    '@nuxtjs/device',
-    '@nuxt/image',
-    '@sidebase/nuxt-auth'
-  ]
+    '@nuxtjs/tailwindcss',    // Integración Tailwind CSS
+    '@nuxt/icon',             // Sistema de iconos
+    '@pinia/nuxt',            // Gestión de estado
+    'vuetify-nuxt-module',    // Componentes UI
+    '@vueuse/nuxt',           // Utilidades Vue
+    '@nuxtjs/device',         // Detección de dispositivos
+    '@nuxt/image',            // Optimización de imágenes
+    '@sidebase/nuxt-auth'      // Autenticación
+  ],
+  
+  // Configuración de autenticación
+  auth: {
+    origin: process.env.NUXT_AUTH_ORIGIN,
+    isEnabled: true,
+    baseURL: process.env.AUTH_URL,
+    provider: { type: 'authjs' }
+  },
+  
+  // Configuración de runtime
+  runtimeConfig: {
+    // Secretos solo del servidor
+    authSecret: process.env.AUTH_SECRET,
+    googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    githubClientSecret: process.env.GITHUB_CLIENT_SECRET,
+    facebookClientSecret: process.env.FACEBOOK_CLIENT_SECRET,
+    
+    // Configuración pública del lado del cliente
+    public: {
+      authUrl: process.env.AUTH_URL,
+      googleClientId: process.env.GOOGLE_CLIENT_ID,
+      githubClientId: process.env.GITHUB_CLIENT_ID,
+      facebookClientId: process.env.FACEBOOK_CLIENT_ID
+    }
+  }
 })
 ```
 
 ### Configuración de Temas
 
-La aplicación soporta temas claro y oscuro:
+La aplicación soporta múltiples temas:
 
 ```typescript
-// Uso del composable useTheme
-const { isDark, toggleTheme } = useTheme()
+// Composables/useTheme.ts
+export const useTheme = () => {
+  const isDark = ref(false)
+  
+  const toggleTheme = () => {
+    isDark.value = !isDark.value
+    // Aplicar tema al documento
+    document.documentElement.classList.toggle('dark', isDark.value)
+    // Persistir preferencia
+    localStorage.setItem('theme', isDark.value ? 'dark' : 'light')
+  }
+  
+  const initTheme = () => {
+    const savedTheme = localStorage.getItem('theme')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    
+    isDark.value = savedTheme === 'dark' || (!savedTheme && prefersDark)
+    document.documentElement.classList.toggle('dark', isDark.value)
+  }
+  
+  return { isDark, toggleTheme, initTheme }
+}
 ```
 
-### Configuración de Monedas
+## 📚 Guía de Desarrollo
 
-Soporte multi-monedas con conversión en tiempo real:
+### Estándares de Código y Mejores Prácticas
 
+#### Desarrollo de Componentes
+```vue
+<template>
+  <div class="component-wrapper">
+    <h2>{{ title }}</h2>
+    <p>{{ description }}</p>
+  </div>
+</template>
+
+<script setup lang="ts">
+interface Props {
+  title: string
+  description?: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  description: 'Descripción predeterminada'
+})
+
+// Propiedades computadas
+const formattedTitle = computed(() => props.title.toUpperCase())
+
+// Métodos
+const handleClick = () => {
+  console.log('Componente clickeado')
+}
+</script>
+
+<style scoped>
+.component-wrapper {
+  @apply p-4 border rounded-lg;
+}
+</style>
+```
+
+#### Patrón de Servicio API
 ```typescript
-// Uso del CurrencyStore
-const { currentCurrency, formatAmount } = useCurrencyStore()
+// Services/apiService.ts
+export class ApiService {
+  private baseURL: string
+  
+  constructor() {
+    this.baseURL = process.env.NUXT_PUBLIC_API_URL || '/api'
+  }
+  
+  async request<T>(
+    endpoint: string,
+    options: RequestOptions = {}
+  ): Promise<ApiResponse<T>> {
+    const url = `${this.baseURL}${endpoint}`
+    
+    const defaultOptions: RequestOptions = {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${await this.getAuthToken()}`
+      }
+    }
+    
+    const response = await fetch(url, { ...defaultOptions, ...options })
+    
+    if (!response.ok) {
+      throw new Error(`Error API: ${response.statusText}`)
+    }
+    
+    return response.json()
+  }
+  
+  // Métodos API específicos
+  async getProducts(params?: ProductFilters): Promise<Product[]> {
+    return this.request<Product[]>('/products', { 
+      method: 'GET',
+      body: JSON.stringify(params) 
+    })
+  }
+}
+```
+
+#### Gestión de Estado con Pinia
+```typescript
+// Stores/productStore.ts
+export const useProductStore = defineStore('product', () => {
+  // Estado
+  const products = ref<Product[]>([])
+  const loading = ref(false)
+  const error = ref<string | null>(null)
+  
+  // Getters
+  const availableProducts = computed(() => 
+    products.value.filter(p => p.inventory.available > 0)
+  )
+  
+  const productsByCategory = computed(() => {
+    const grouped: Record<string, Product[]> = {}
+    products.value.forEach(product => {
+      const category = product.category.name
+      if (!grouped[category]) grouped[category] = []
+      grouped[category].push(product)
+    })
+    return grouped
+  })
+  
+  // Actions
+  const fetchProducts = async () => {
+    loading.value = true
+    error.value = null
+    
+    try {
+      const apiService = new ApiService()
+      products.value = await apiService.getProducts()
+    } catch (err) {
+      error.value = err instanceof Error ? err.message : 'Error desconocido'
+    } finally {
+      loading.value = false
+    }
+  }
+  
+  return {
+    // Estado
+    products: readonly(products),
+    loading: readonly(loading),
+    error: readonly(error),
+    
+    // Getters
+    availableProducts,
+    productsByCategory,
+    
+    // Actions
+    fetchProducts
+  }
+})
 ```
 
 ## 🚀 Despliegue
 
-### Construcción para Producción
+### Proceso de Construcción de Producción
 
 ```bash
+# Construir para producción
 npm run build
-```
 
-### Vista Previa de Producción
-
-```bash
+# Previsualizar construcción de producción
 npm run preview
+
+# Generar sitio estático (si aplica)
+npm run generate
 ```
 
-### Despliegue en Vercel
-
-1. Conectar el repositorio a Vercel
-2. Configurar variables de entorno
-3. Desplegar automáticamente
-
-### Docker
+### Despliegue Docker
 
 ```dockerfile
 # Dockerfile
-FROM node:18-alpine
+FROM node:18-alpine AS base
+
+# Instalar dependencias solo cuando sea necesario
+FROM base AS deps
 WORKDIR /app
-COPY package*.json ./
+COPY package.json package-lock.json* ./
 RUN npm ci --only=production
+
+# Reconstruir el código fuente solo cuando sea necesario
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
+
+# Imagen de producción, copiar todos los archivos y ejecutar nuxt
+FROM base AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nuxt
+
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nuxt:nodejs /app/.output ./.output
+COPY --from=builder --chown=nuxt:nodejs /app/package.json ./package.json
+
+USER nuxt
+
 EXPOSE 3000
-CMD ["npm", "start"]
+
+ENV PORT=3000
+ENV HOST=0.0.0.0
+
+CMD ["node", ".output/server/index.mjs"]
 ```
 
-## 👨‍💻 Guía de Desarrollo
+### Docker Compose
 
-### Estándares de Código
+```yaml
+# docker-compose.yml
+version: '3.8'
 
-- **TypeScript**: Todo el código debe estar tipado
-- **Vue 3 Composition API**: Usar syntax de composition
-- **Pinia**: Para gestión de estado
-- **Tailwind CSS**: Para estilos utilitarios
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - AUTH_SECRET=${AUTH_SECRET}
+      - NUXT_AUTH_ORIGIN=${NUXT_AUTH_ORIGIN}
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - postgres
 
-### Estructura de Componentes
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
 
-```vue
-<template>
-  <!-- Template HTML -->
-</template>
+  postgres:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
-<script setup lang="ts">
-// Lógica del componente con TypeScript
-</script>
-
-<style scoped>
-/* Estilos específicos del componente */
-</style>
+volumes:
+  redis_data:
+  postgres_data:
 ```
 
-### Mejores Prácticas
+### Despliegue Vercel
 
-1. **Composables**: Extraer lógica reutilizable en composables
-2. **Tipado**: Usar tipos TypeScript para todo
-3. **Componentes**: Mantener los componentes pequeños y enfocados
-4. **Performance**: Optimizar imágenes y usar lazy loading
-
-### Testing
-
-```bash
-# Ejecutar tests
-npm run test
-
-# Ejecutar tests con cobertura
-npm run test:coverage
+```json
+// vercel.json
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nuxt",
+  "functions": {
+    "server/api/**/*.ts": {
+      "runtime": "nodejs18.x"
+    }
+  },
+  "env": {
+    "NUXT_PUBLIC_API_URL": "@api-url",
+    "AUTH_SECRET": "@auth-secret"
+  }
+}
 ```
+
+## 🗺️ Roadmap
+
+### 🚀 Desarrollo Actual (Q4 2024)
+
+#### ✅ Características Completadas
+- [x] Portal de clientes básico con catálogo de productos
+- [x] Funcionalidad de carrito de compras
+- [x] Soporte de múltiples monedas con datos de prueba
+- [x] Autenticación de usuario con OAuth
+- [x] Dashboard administrativo con métricas básicas
+- [x] Sistema de gestión de productos
+- [x] Flujo de procesamiento de pedidos
+- [x] Gestión de clientes
+- [x] Seguimiento de inventario
+- [x] Implementación de diseño responsivo
+- [x] Sistema de encabezado global con controles integrados
+
+#### 🔄 En Progreso
+- [ ] Búsqueda y filtrado avanzados
+- [ ] Notificaciones en tiempo real
+- [ ] Desarrollo de aplicación móvil
+- [ ] Optimización de rendimiento
+- [ ] Características de seguridad mejoradas
+
+### 🎯 Características Futuras (Q1 2025)
+
+#### 🛍️ Mejoras de E-commerce
+- [ ] **Recomendaciones Avanzadas de Productos**
+  - Motor de recomendaciones impulsado por IA
+  - Filtrado colaborativo
+  - Sugerencias basadas en comportamiento
+  - Secciones de "Clientes que también compraron"
+
+- [ ] **Experiencia de Pago Mejorada**
+  - Pago con un clic para clientes recurrentes
+  - Múltiples pasarelas de pago (Stripe, PayPal, Apple Pay)
+  - Opciones de compra ahora, pagar después
+  - Optimización de pago para invitados
+  - Integración de seguimiento de pedidos
+
+#### 📱 Aplicaciones Móviles
+- [ ] **Aplicación Móvil React Native**
+  - Aplicaciones nativas para iOS y Android
+  - Notificaciones push para pedidos
+  - Soporte de modo fuera de línea
+  - Autenticación biométrica
+  - Servicios basados en ubicación
+
+- [ ] **Aplicación Web Progresiva (PWA)**
+  - Aplicación web instalable
+  - Funcionalidad fuera de línea
+  - Sincronización en segundo plano
+  - Notificaciones push
+  - Experiencia tipo aplicación
+
+#### 🤝 Características Avanzadas
+- [ ] **Marketplace de Múltiples Vendedores**
+  - Integración de vendedores terceros
+  - Dashboard de gestión de vendedores
+  - Gestión de comisiones
+  - Calificaciones y reseñas de vendedores
+  - Experiencia de envío unificada
+
+- [ ] **Analíticas Avanzadas**
+  - Analíticas de ventas en tiempo real
+  - Seguimiento de comportamiento de clientes
+  - Análisis de embudo de conversión
+  - Framework de pruebas A/B
+  - Dashboard de analíticas predictivas
+
+### 🎨 Mejoras de Experiencia de Usuario (Q2 2025)
+
+#### 🌐 Internacionalización
+- [ ] **Soporte Multiidioma**
+  - Español, chino, francés, alemán, japonés
+  - Soporte de idiomas RTL
+  - Detección automática de idioma
+  - Gestión de contenido localizado
+  - Formato de moneda y fecha
+
+#### ♿ Accesibilidad e Inclusividad
+- [ ] **Cumplimiento WCAG 2.1 AA**
+  - Optimización de lectores de pantalla
+  - Navegación por teclado
+  - Temas de alto contraste
+  - Tamaños de fuente ajustables
+  - Soporte de comandos de voz
+
+### 🔧 Mejoras Técnicas (Q3 2025)
+
+#### 🚀 Rendimiento y Escalabilidad
+- [ ] **Integración Edge Computing**
+  - Optimización CDN
+  - Renderizado del lado del edge
+  - Balanceo de carga geográfico
+  - Latencia reducida
+  - Rendimiento global mejorado
+
+- [ ] **Arquitectura de Microservicios**
+  - Descomposición de servicios
+  - Implementación de API gateway
+  - Service mesh
+  - Orquestación de contenedores
+  - Capacidades de escalado horizontal
+
+#### 🔒 Seguridad y Cumplimiento
+- [ ] **Características de Seguridad Avanzadas**
+  - Arquitectura de confianza cero
+  - Detección avanzada de amenazas
+  - Encriptación de datos en reposo y en tránsito
+  - Cumplimiento con GDPR, CCPA
+  - Auditorías de seguridad regulares
+
+### 📈 Métricas de Éxito y KPIs
+
+#### Métricas Técnicas
+- **Rendimiento**: < 2 segundos de tiempo de carga de página
+- **Disponibilidad**: 99.9% uptime
+- **Seguridad**: Cero vulnerabilidades críticas
+- **Escalabilidad**: Manejar aumento de tráfico 10x
+- **Móvil**: 95+ puntuación Google PageSpeed
+
+#### Métricas de Negocio
+- **Tasa de Conversión**: > 3% promedio de la industria
+- **Retención de Clientes**: > 80% retención anual
+- **Satisfacción de Usuario**: > 4.5/5 calificación
+- **Crecimiento de Ingresos**: 25% aumento YoY
+- **Expansión de Mercado**: 5 nuevas regiones por año
 
 ## 🤝 Contribuyendo
 
-¡Agradecemos todas las contribuciones! Por favor sigue estos pasos:
+¡Aceptamos todas las formas de contribución! Ya sea reportando un bug, sugiriendo una característica, o enviando cambios de código, valoramos tu aporte.
 
-1. **Fork** el proyecto
-2. Crear una rama de feature (`git checkout -b feature/AmazingFeature`)
-3. Commit de los cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Crear un **Pull Request**
+### Cómo Contribuir
 
-### Guías de Desarrollo
+1. **Hacer Fork del Repositorio**
+   ```bash
+   git fork https://github.com/xdfkenny/echoo-customer-portal-main.git
+   ```
 
-- Seguir el estilo de código existente
-- Escribir tests para nuevas funcionalidades
-- Actualizar la documentación relevante
-- Asegurar que todos los tests pasen
-- Seguir la especificación de Conventional Commits
+2. **Clonar tu Fork**
+   ```bash
+   git clone https://github.com/tu-usuario/echoo-customer-portal-main.git
+   cd echoo-customer-portal-main
+   ```
 
-### Reporte de Issues
+3. **Crear una Rama de Característica**
+   ```bash
+   git checkout -b feature/característica-increíble
+   ```
 
-Usa GitHub Issues para reportar problemas, por favor incluye:
+4. **Hacer tus Cambios**
+   - Seguir el estilo de código existente
+   - Escribir pruebas para nueva funcionalidad
+   - Actualizar documentación según sea necesario
 
-- Descripción detallada del problema
-- Pasos para reproducir
-- Comportamiento esperado
-- Comportamiento actual
-- Información del entorno
+5. **Hacer Commit de tus Cambios**
+   ```bash
+   git commit -m 'feat: agregar característica increíble'
+   ```
+
+6. **Hacer Push a tu Rama**
+   ```bash
+   git push origin feature/característica-increíble
+   ```
+
+7. **Crear un Pull Request**
+   - Proporcionar una descripción clara de tus cambios
+   - Enlazar problemas relevantes
+   - Incluir capturas de pantalla para cambios de UI
+
+### Directrices de Desarrollo
+
+- **Estilo de Código**: Seguir patrones existentes de TypeScript y Vue 3
+- **Pruebas**: Escribir pruebas para todas las nuevas características
+- **Documentación**: Actualizar README y documentación en línea
+- **Rendimiento**: Considerar implicaciones de rendimiento
+- **Accesibilidad**: Asegurar cumplimiento WCAG para cambios de UI
+
+### Reporte de Problemas
+
+Al reportar problemas, por favor incluir:
+
+- **Entorno**: SO, navegador, versión de Node.js
+- **Pasos para Reproducir**: Pasos de reproducción detallados
+- **Comportamiento Esperado**: Lo que esperabas que sucediera
+- **Comportamiento Real**: Lo que realmente sucedió
+- **Capturas de Pantalla**: Si aplica, incluir capturas de pantalla
 
 ## 📄 Licencia
 
-Este proyecto está licenciado bajo la licencia MIT.
+Este proyecto está licenciado bajo la [Licencia MIT](LICENSE).
 
-## 📞 Soporte
+## 📞 Soporte y Contacto
 
-Para preguntas o sugerencias, por favor contacta:
+Para preguntas, soporte, o sugerencias:
 
-- Crear un [GitHub Issue](https://github.com/xdfkenny/echoo-customer-portal-main/issues)
-- Enviar un email a los mantenedores del proyecto
+- **GitHub Issues**: [Crear un issue](https://github.com/xdfkenny/echoo-customer-portal-main/issues)
+- **Comunidad Discord**: [Únete a nuestro Discord](https://discord.gg/echoo)
+- **Correo**: support@echoo.com
+- **Documentación**: [Documentación en línea](https://docs.echoo.com)
 
 ---
 
-**Portal de Clientes Echoo** - ¡Haciendo la gestión de clientes más simple y eficiente!
+**Portal de Clientes Echoo** - ¡Empoderando negocios con soluciones modernas de e-commerce! 🚀
+
+Hecho con ❤️ por el Equipo Echoo
