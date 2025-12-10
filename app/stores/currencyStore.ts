@@ -154,7 +154,8 @@ export const useCurrencyStore = defineStore('currency', {
 
     // Format amount with currency symbol
     formatAmount: (state) => (amount: number, currency?: string, showCode: boolean = false) => {
-      const currencyInfo = currency ? state.availableCurrencies.find(c => c.code === currency) : state.availableCurrencies.find(c => c.code === state.selectedCurrency)
+      const targetCurrency = currency || state.selectedCurrency
+      const currencyInfo = state.availableCurrencies.find(c => c.code === targetCurrency)
       
       if (!currencyInfo) return amount.toString()
 
