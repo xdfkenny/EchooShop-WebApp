@@ -10,13 +10,13 @@
 
 ---
 
-**📖 Language**: [English](README.en.md) | [Español](README.es.md) | [中文](README.zh.md)
+**📖 Language**: [English](README.en.md) | [Español](README.es.md) | [中文](README.zh.md)**
 
 ---
 
 ## 📋 Table of Contents
 
-- [Overview](#overview)
+- [Project Overview](#project-overview)
 - [Key Features](#key-features)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
@@ -25,56 +25,33 @@
 - [Project Structure](#project-structure)
 - [Development Guide](#development-guide)
 - [Deployment](#deployment)
+- [Roadmap](#roadmap)
 - [Contributing](#contributing)
 
-## 🎯 Overview
+## 🎯 Project Overview
 
-Echoo Customer Portal is a modern web application that serves as the customer interface for the UName ERP system. It provides a seamless user experience for product management, order processing, account management, and more, with multi-currency support and responsive design.
+Echoo Customer Portal is a comprehensive web application that serves as the customer-facing interface for the UName ERP system. It provides a seamless, modern user experience for e-commerce operations, customer management, and administrative functions, with robust multi-currency support and responsive design.
 
-### Key Features
+### Core Value Proposition
 
-- 🛒 **Shopping Portal** - Product catalog with integrated shopping cart
-- 💱 **Multi-Currency Support** - Real-time currency conversion with intuitive selector placement
-- 📱 **Responsive Design** - Mobile and desktop optimized experience
-- 🔐 **Secure Authentication** - Login system with multiple OAuth providers
-- 📊 **Dashboard** - Real-time statistics and recent activity
-- 🛍️ **Category Management** - Intuitive product category navigation
-- 👤 **Account Management** - User profiles and personalized settings
-- 🌙 **Dark Mode** - Full support for light and dark themes
-
-## 🛠️ Technology Stack
-
-### Frontend Framework
-- **Nuxt.js 4** - Vue.js full-stack web application framework
-- **Vue 3** - Progressive JavaScript framework
-- **TypeScript** - Static typing for JavaScript
-
-### UI and Styling
-- **Vuetify** - UI component framework for Vue.js
-- **Tailwind CSS** - Utility-first CSS framework
-- **@nuxt/icon** - Optimized icon system
-
-### State and Data
-- **Pinia** - State management for Vue.js
-- **@vueuse/nuxt** - Vue.js composition utilities
-
-### Authentication
-- **@sidebase/nuxt-auth** - Nuxt authentication integration
-- **@auth/core** - Core authentication library
-
-### Development Tools
-- **@nuxtjs/device** - Device detection
-- **@nuxt/image** - Image optimization
-- **Vercel Speed Insights** - Performance monitoring
+- **Unified Customer Experience**: Single platform for all customer interactions
+- **Multi-Currency Operations**: Real-time currency conversion with intuitive selector placement
+- **Responsive Design**: Optimized for all devices from mobile to desktop
+- **Secure Authentication**: Enterprise-grade security with multiple OAuth providers
+- **Real-time Dashboard**: Live business metrics and system monitoring
+- **Scalable Architecture**: Built with modern web technologies for growth
+- **Consistent Header System**: Unified global header across all pages with integrated search and currency controls
 
 ## 🏗️ Key Features
 
-### Customer Portal
+### 🛍️ Customer Portal Features
+
+#### Shopping Experience
 - **Product Catalog**
   - Product display with images and descriptions
-  - Category filtering
-  - Product search
-  - Support for multiple prices (retail, wholesale, member, box)
+  - Category filtering and navigation
+  - Product search functionality
+  - Support for multiple pricing tiers (retail, wholesale, member, box)
   - Stock and new product indicators
 
 - **Shopping Cart**
@@ -82,367 +59,857 @@ Echoo Customer Portal is a modern web application that serves as the customer in
   - Quantity updates
   - Automatic total calculation
   - Multi-currency support
+  - Cart persistence across sessions
 
-- **Account Management**
-  - User profiles
-  - Account settings
-  - Order history
-  - Shipping addresses
+- **Product Discovery**
+  - Advanced search functionality
+  - Category browsing and filtering
+  - Product recommendations
+  - Trending products showcase
+  - New arrivals section
 
-### Administrative Panel (Worker)
-- **Main Dashboard**
-  - Real-time statistics
-  - Recent system activity
-  - Quick access to main functions
-  - System status and metrics
+#### Account Management
+- **User Profiles**
+  - Account settings and preferences
+  - User authentication with OAuth
+  - Session management
+  - Personalized dashboard
+  - Order history and tracking
 
-- **Product Management**
-  - Create and edit products
-  - Category management
-  - Inventory control
-  - Price configuration
-  - Cost management
+#### Customer Support
+- **Live Chat Integration**
+  - Real-time customer support
+  - Help center and FAQs
+  - Contact forms
+  - Order tracking and support
 
-- **Order Management**
-  - Order processing
-  - Parked order management
-  - Order settlement
-  - Order history
+### 🛒 E-commerce Features
 
-- **Customer Management**
-  - Customer registration and management
-  - Purchase history
-  - Credit limits
-  - Contact information
+#### Shopping Experience
+- **Product Discovery**
+  - Advanced search functionality
+  - Category browsing and filtering
+  - Product recommendations
+  - Trending products showcase
+  - New arrivals section
 
-- **Purchase Management**
-  - Supplier management
-  - Purchase orders
-  - Goods receipt
-  - Inbound inventory management
+- **Customer Support**
+  - Live chat integration
+  - Help center and FAQs
+  - Contact form
+  - Order tracking
+  - Return and exchange requests
 
-- **System Settings**
-  - Global configurations
-  - User and permission management
-  - Company settings
-  - Audit logs
+### 🔧 Technical Features
 
-### Technical Features
-- **Multi-Currency System**
-  - Real-time conversion
-  - Currency selector with visual indicators
-  - Localized price formatting
+#### Multi-Currency System
+- **Currency Management**
+  - Real-time exchange rate updates (mock data for development)
+  - Multi-currency pricing
+  - Automatic currency conversion
+  - Localized formatting
+  - Historical rate tracking
 
-- **OAuth Authentication**
-  - Google OAuth
-  - GitHub OAuth
-  - Facebook OAuth
-  - Local authentication
+#### Authentication & Security
+- **OAuth Integration**
+  - Google, GitHub, Facebook OAuth providers configured
+  - Session management
+  - API token authentication
 
-- **Responsive Design**
-  - Mobile-first approach
-  - Adaptive navigation
-  - Touch-optimized components
+- **Security Features**
+  - HTTPS enforcement
+  - CSRF protection
+  - XSS prevention
+  - Data encryption
+  - Audit logging
+
+#### Performance & Scalability
+- **Optimization**
+  - Image optimization with @nuxt/image
+  - Lazy loading implementation
+  - Caching strategies
+  - Progressive web app features
+
+- **Monitoring**
+  - Performance metrics with Vercel Speed Insights
+  - Error tracking
+  - User behavior analytics
+  - System health monitoring
+
+## 🛠️ Technology Stack
+
+### Frontend Framework
+- **Nuxt.js 4** - Full-stack Vue.js framework with SSR/SSG
+- **Vue 3** - Progressive JavaScript framework with Composition API
+- **TypeScript** - Static typing for enhanced developer experience
+
+### UI/UX Frameworks
+- **Vuetify** - Material Design component framework
+- **Tailwind CSS** - Utility-first CSS framework for rapid development
+- **@nuxt/icon** - Optimized icon system with multiple icon sets
+
+### State Management
+- **Pinia** - Intuitive, type-safe state management
+- **@vueuse/nuxt** - Collection of Vue composition utilities
+
+### Authentication & Security
+- **@sidebase/nuxt-auth** - Authentication module for Nuxt
+- **@auth/core** - Core authentication library
+- **OAuth Integration** - Multiple provider support
+
+### Development Tools
+- **@nuxtjs/device** - Device detection and adaptation
+- **@nuxt/image** - Optimized image handling
+- **Vercel Speed Insights** - Performance monitoring
+
+### Testing & Quality
+- **TypeScript** - Type safety
+- **pinia-plugin-persistedstate** - State persistence
 
 ## 📁 System Architecture
 
-### Directory Structure
+### Project Structure
 
 ```
-app/
-├── components/              # Reusable Vue components
-│   ├── BaseButton.vue      # Custom base button
-│   ├── CurrencySelector.vue # Currency selector
-│   ├── EchooLogo.vue       # Application logo
-│   ├── GlobalHeader.vue    # Global header
-│   ├── ProductCard.vue     # Product card
-│   ├── ProductDialog.vue   # Product dialog
-│   └── ThemeToggle.vue     # Theme toggle
-├── composables/            # Vue.js composables
-│   ├── useCart.ts         # Cart logic
-│   ├── useProducts.ts     # Product logic
-│   ├── useTheme.ts        # Theme logic
-│   └── useUser.ts         # User logic
-├── layouts/                # Application layouts
-│   ├── admin.vue          # Admin layout
-│   ├── auth.vue           # Authentication layout
-│   ├── main.vue           # Main customer layout
-│   └── worker.vue         # Worker layout
-├── pages/                  # Application pages
-│   ├── account.vue        # Account page
-│   ├── cart.vue           # Shopping cart page
-│   ├── home.vue           # Home page
-│   ├── login.vue          # Login page
-│   ├── products.vue       # Products page
-│   └── worker/            # Administrative pages
-├── services/              # API services
-│   └── apiService.ts      # Main API service
-├── stores/                # Pinia stores
-│   ├── currencyStore.ts   # Currency store
-│   ├── erpAuthStore.ts    # ERP auth store
-│   └── serverStore.ts     # Server store
-└── types/                 # TypeScript type definitions
-    └── api.ts             # API types
-
-middleware/                 # Nuxt middleware
-├── auth.ts                # Authentication middleware
-└── erpAuth.ts             # ERP authentication middleware
-
-server/                     # Nuxt server
-└── api/                   # API routes
-    ├── auth/              # Authentication endpoints
-    └── products/          # Product endpoints
+echoo-customer-portal-main/
+├── app/                      # Main application directory
+│   ├── components/            # Reusable Vue components
+│   │   ├── BaseButton.vue    # Custom base button component
+│   │   ├── CurrencySelector.vue # Multi-currency selector
+│   │   ├── EchooLogo.vue     # Application logo
+│   │   ├── GlobalHeader.vue   # Site-wide header
+│   │   ├── IconLogo.vue      # Icon logo variant
+│   │   ├── ProductCard.vue    # Product display card
+│   │   ├── ProductDialog.vue  # Product detail modal
+│   │   └── ThemeToggle.vue   # Dark/light theme switcher
+│   ├── composables/          # Vue composition functions
+│   │   ├── useCart.ts       # Shopping cart logic
+│   │   ├── useProducts.ts   # Product management logic
+│   │   ├── useTheme.ts      # Theme management logic
+│   │   └── useUser.ts       # User management logic
+│   ├── layouts/             # Page layout templates
+│   │   ├── auth.vue         # Authentication pages layout
+│   │   ├── blank.vue        # Blank layout
+│   │   └── main.vue         # Customer-facing layout
+│   ├── pages/               # Application pages
+│   │   ├── account.vue      # User account management
+│   │   ├── account-settings.vue # Account settings page
+│   │   ├── cart.vue         # Shopping cart
+│   │   ├── chat.vue         # Customer support chat
+│   │   ├── checkout.vue     # Checkout process
+│   │   ├── collection.vue    # Product collections
+│   │   ├── coupons.vue      # Coupon management
+│   │   ├── home/            # Home page directory
+│   │   │   └── index.vue   # Homepage
+│   │   ├── landing.vue      # Landing page
+│   │   ├── login.vue       # User login
+│   │   ├── products.vue     # Product listing
+│   │   ├── register.vue     # User registration
+│   │   ├── setting.vue      # User settings
+│   │   ├── index.vue        # Root page
+│   │   ├── product/         # Product detail pages
+│   │   │   └── [id].vue   # Dynamic product page
+│   │   └── products/        # Product category pages
+│   │       └── categories.vue # Product categories
+│   ├── services/            # API service layer
+│   │   └── apiService.ts   # Main API client
+│   ├── stores/             # Pinia state stores
+│   │   ├── currencyStore.ts # Currency management
+│   │   └── serverStore.ts  # Server state
+│   └── types/              # TypeScript type definitions
+│       └── api.ts          # API response types
+├── middleware/             # Nuxt middleware
+│   └── auth.ts            # Authentication middleware
+├── server/                 # Server-side code
+│   └── api/              # API routes
+│       ├── auth/          # Authentication endpoints
+│       │   ├── [...auth].ts # Auth.js handler
+│       │   └── session.get.ts # Session endpoint
+│       ├── products/      # Product endpoints
+│       │   └── [id].get.ts  # Product detail API
+│       └── products.get.ts # Product list API
+├── public/                # Static assets
+│   ├── favicon.ico        # Site favicon
+│   ├── icon.png          # Application icon
+│   ├── logo.png          # Logo file
+│   ├── placeholder.png    # Default product image
+│   └── robots.txt        # SEO robots file
+├── .gitignore            # Git ignore rules
+├── GEMINI.md            # AI integration documentation
+├── nuxt.config.ts        # Nuxt configuration
+├── OAUTH_SETUP.md        # OAuth setup guide
+├── package-lock.json      # Dependency lock file
+├── package.json          # Project dependencies
+├── README.md             # Main documentation
+├── README.en.md          # English documentation
+├── README.es.md          # Spanish documentation
+├── README.zh.md          # Chinese documentation
+├── tailwind.config.js     # Tailwind configuration
+└── tsconfig.json         # TypeScript configuration
 ```
 
-### Authentication Flow
+### Authentication Architecture
 
-1. **Customer Authentication**: Customers use Nuxt Auth to access the portal
-2. **Worker Authentication**: Workers use ERP Auth for the admin panel
-3. **OAuth Integration**: Support for multiple OAuth providers
+```
+┌─────────────────┐
+│   Customer      │
+│   Portal        │
+└─────────┬───────┘
+          │
+          │ Nuxt Auth
+          │
+          ▼
+┌─────────────────┐
+│ Session Store   │
+└─────────┬───────┘
+          │
+          ▼
+┌─────────────────┐
+│   Backend API   │
+│   (UName ERP)  │
+└─────────────────┘
+```
+
+### Data Flow Architecture
+
+```
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Frontend      │    │   API Layer    │    │   Database     │
+│   (Vue/Nuxt)   │◄──►│   (Nuxt Server)│◄──►│  (PostgreSQL)  │
+└─────────┬───────┘    └─────────┬───────┘    └─────────┬───────┘
+          │                      │                      │
+          │ Pinia Stores         │ API Services         │ Tables
+          │                      │                      │
+          ▼                      ▼                      ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│ Currency Store  │    │ Product Service│    │ Products       │
+│ Server Store   │    │ Order Service  │    │ Orders          │
+│ User Store     │    │ User Service   │    │ Users           │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+```
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- Node.js >= 18.0.0
-- npm >= 8.0.0
+- **Node.js** >= 18.0.0
+- **npm** >= 8.0.0
+- **Git** for version control
+- **Modern web browser** (Chrome, Firefox, Safari, Edge)
 
-### Installation
+### Installation & Setup
 
-1. **Clone the project**
+1. **Clone Repository**
    ```bash
    git clone https://github.com/xdfkenny/echoo-customer-portal-main.git
    cd echoo-customer-portal-main
    ```
 
-2. **Install dependencies**
+2. **Install Dependencies**
    ```bash
    npm install
    ```
 
-3. **Configure environment variables**
+3. **Environment Configuration**
    ```bash
+   # Copy environment template
    cp .env.example .env
-   # Edit .env file with necessary configuration
+   
+   # Edit .env file with your configuration
+   nano .env
    ```
 
-4. **Start development server**
+4. **Start Development Server**
    ```bash
    npm run dev
    ```
 
-5. **Access the application**
-   - Customer Portal: http://localhost:3000
-   - Admin Panel: http://localhost:3000/worker
+5. **Access the Application**
+   - **Customer Portal**: http://localhost:3000
+   - **API Documentation**: http://localhost:3000/api-docs
 
-### Environment Variables Configuration
+### Environment Variables
 
 ```bash
-# Authentication Configuration
-AUTH_SECRET=your-secret-key
-GOOGLE_CLIENT_ID=your-google-client-id
-GOOGLE_CLIENT_SECRET=your-google-client-secret
-GITHUB_CLIENT_ID=your-github-client-id
-GITHUB_CLIENT_SECRET=your-github-client-secret
-FACEBOOK_CLIENT_ID=your-facebook-client-id
-FACEBOOK_CLIENT_SECRET=your-facebook-client-secret
-
 # Application Configuration
+NUXT_PUBLIC_APP_NAME="Echoo Customer Portal"
+NUXT_PUBLIC_APP_VERSION="1.0.0"
+
+# Authentication Configuration
+AUTH_SECRET=your-super-secret-jwt-key
 NUXT_AUTH_ORIGIN=http://localhost:3000
 AUTH_URL=http://localhost:3000/api/auth
-```
 
-## 📚 API Documentation
+# OAuth Providers
+GOOGLE_CLIENT_ID=your-google-oauth-client-id
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+GITHUB_CLIENT_ID=your-github-oauth-client-id
+GITHUB_CLIENT_SECRET=your-github-oauth-client-secret
+FACEBOOK_CLIENT_ID=your-facebook-oauth-client-id
+FACEBOOK_CLIENT_SECRET=your-facebook-oauth-client-secret
 
-The application integrates with the UName ERP backend API:
+# ERP Backend Configuration
+ERP_API_URL=http://localhost:3001
+ERP_API_KEY=your-erp-api-key
 
-### Main Endpoints
+# Database Configuration (if using local database)
+DATABASE_URL=postgresql://username:password@localhost:5432/dbname
 
-#### Authentication
-- `GET /api/auth/session` - Get current session
-- `POST /api/auth/[...auth]` - Auth.js authentication handler
+# Email Configuration
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
 
-#### Products
-- `GET /api/products` - Get product list
-- `GET /api/products/[id]` - Get product details
-
-#### State Management
-
-### Pinia Stores
-
-#### CurrencyStore
-```typescript
-// Currency handling and conversion
-const currencyStore = useCurrencyStore()
-currencyStore.initialize()
-currencyStore.formatAmount(amount)
-```
-
-#### ERPAuthStore
-```typescript
-// Worker authentication
-const erpAuth = useERPAuthStore()
-erpAuth.login(credentials)
-erpAuth.logout()
+# File Storage Configuration
+STORAGE_PROVIDER=local # or 's3', 'cloudinary'
+AWS_ACCESS_KEY_ID=your-aws-access-key
+AWS_SECRET_ACCESS_KEY=your-aws-secret-key
+AWS_REGION=us-east-1
+AWS_S3_BUCKET=your-s3-bucket
 ```
 
 ## ⚙️ Configuration
 
 ### Nuxt Configuration
 
-The application uses a modular Nuxt configuration:
+The application uses a comprehensive Nuxt configuration with multiple modules:
 
 ```typescript
 // nuxt.config.ts
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   srcDir: 'app',
+  
   modules: [
-    '@nuxtjs/tailwindcss',
-    '@nuxt/icon',
-    '@pinia/nuxt',
-    'vuetify-nuxt-module',
-    '@vueuse/nuxt',
-    '@nuxtjs/device',
-    '@nuxt/image',
-    '@sidebase/nuxt-auth'
-  ]
+    '@nuxtjs/tailwindcss',    // Tailwind CSS integration
+    '@nuxt/icon',             // Icon system
+    '@pinia/nuxt',            // State management
+    'vuetify-nuxt-module',    // UI components
+    '@vueuse/nuxt',           // Vue utilities
+    '@nuxtjs/device',         // Device detection
+    '@nuxt/image',            // Image optimization
+    '@sidebase/nuxt-auth'      // Authentication
+  ],
+  
+  // Authentication configuration
+  auth: {
+    origin: process.env.NUXT_AUTH_ORIGIN,
+    isEnabled: true,
+    baseURL: process.env.AUTH_URL,
+    provider: { type: 'authjs' }
+  },
+  
+  // Runtime configuration
+  runtimeConfig: {
+    // Server-only secrets
+    authSecret: process.env.AUTH_SECRET,
+    googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    githubClientSecret: process.env.GITHUB_CLIENT_SECRET,
+    facebookClientSecret: process.env.FACEBOOK_CLIENT_SECRET,
+    
+    // Public client-side config
+    public: {
+      authUrl: process.env.AUTH_URL,
+      googleClientId: process.env.GOOGLE_CLIENT_ID,
+      githubClientId: process.env.GITHUB_CLIENT_ID,
+      facebookClientId: process.env.FACEBOOK_CLIENT_ID
+    }
+  }
 })
 ```
 
 ### Theme Configuration
 
-The application supports light and dark themes:
+The application supports multiple themes:
 
 ```typescript
-// Using useTheme composable
-const { isDark, toggleTheme } = useTheme()
+// Composables/useTheme.ts
+export const useTheme = () => {
+  const isDark = ref(false)
+  
+  const toggleTheme = () => {
+    isDark.value = !isDark.value
+    // Apply theme to document
+    document.documentElement.classList.toggle('dark', isDark.value)
+    // Persist preference
+    localStorage.setItem('theme', isDark.value ? 'dark' : 'light')
+  }
+  
+  const initTheme = () => {
+    const savedTheme = localStorage.getItem('theme')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    
+    isDark.value = savedTheme === 'dark' || (!savedTheme && prefersDark)
+    document.documentElement.classList.toggle('dark', isDark.value)
+  }
+  
+  return { isDark, toggleTheme, initTheme }
+}
 ```
 
-### Currency Configuration
+## 📚 Development Guide
 
-Multi-currency support with real-time conversion:
+### Code Standards & Best Practices
 
+#### Component Development
+```vue
+<template>
+  <div class="component-wrapper">
+    <h2>{{ title }}</h2>
+    <p>{{ description }}</p>
+  </div>
+</template>
+
+<script setup lang="ts">
+interface Props {
+  title: string
+  description?: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  description: 'Default description'
+})
+
+// Computed properties
+const formattedTitle = computed(() => props.title.toUpperCase())
+
+// Methods
+const handleClick = () => {
+  console.log('Component clicked')
+}
+</script>
+
+<style scoped>
+.component-wrapper {
+  @apply p-4 border rounded-lg;
+}
+</style>
+```
+
+#### API Service Pattern
 ```typescript
-// Using CurrencyStore
-const { currentCurrency, formatAmount } = useCurrencyStore()
+// Services/apiService.ts
+export class ApiService {
+  private baseURL: string
+  
+  constructor() {
+    this.baseURL = process.env.NUXT_PUBLIC_API_URL || '/api'
+  }
+  
+  async request<T>(
+    endpoint: string,
+    options: RequestOptions = {}
+  ): Promise<ApiResponse<T>> {
+    const url = `${this.baseURL}${endpoint}`
+    
+    const defaultOptions: RequestOptions = {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${await this.getAuthToken()}`
+      }
+    }
+    
+    const response = await fetch(url, { ...defaultOptions, ...options })
+    
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.statusText}`)
+    }
+    
+    return response.json()
+  }
+  
+  // Specific API methods
+  async getProducts(params?: ProductFilters): Promise<Product[]> {
+    return this.request<Product[]>('/products', { 
+      method: 'GET',
+      body: JSON.stringify(params) 
+    })
+  }
+}
+```
+
+#### State Management with Pinia
+```typescript
+// Stores/productStore.ts
+export const useProductStore = defineStore('product', () => {
+  // State
+  const products = ref<Product[]>([])
+  const loading = ref(false)
+  const error = ref<string | null>(null)
+  
+  // Getters
+  const availableProducts = computed(() => 
+    products.value.filter(p => p.inventory.available > 0)
+  )
+  
+  const productsByCategory = computed(() => {
+    const grouped: Record<string, Product[]> = {}
+    products.value.forEach(product => {
+      const category = product.category.name
+      if (!grouped[category]) grouped[category] = []
+      grouped[category].push(product)
+    })
+    return grouped
+  })
+  
+  // Actions
+  const fetchProducts = async () => {
+    loading.value = true
+    error.value = null
+    
+    try {
+      const apiService = new ApiService()
+      products.value = await apiService.getProducts()
+    } catch (err) {
+      error.value = err instanceof Error ? err.message : 'Unknown error'
+    } finally {
+      loading.value = false
+    }
+  }
+  
+  return {
+    // State
+    products: readonly(products),
+    loading: readonly(loading),
+    error: readonly(error),
+    
+    // Getters
+    availableProducts,
+    productsByCategory,
+    
+    // Actions
+    fetchProducts
+  }
+})
 ```
 
 ## 🚀 Deployment
 
-### Production Build
+### Production Build Process
 
 ```bash
+# Build for production
 npm run build
+
+# Preview production build
+npm run preview
+
+# Generate static site (if applicable)
+npm run generate
 ```
 
-### Production Preview
+### Docker Deployment
 
-```bash
-npm run preview
+```dockerfile
+# Dockerfile
+FROM node:18-alpine AS base
+
+# Install dependencies only when needed
+FROM base AS deps
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm ci --only=production
+
+# Rebuild the source code only when needed
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+# Production image, copy all the files and run nuxt
+FROM base AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nuxt
+
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nuxt:nodejs /app/.output ./.output
+COPY --from=builder --chown=nuxt:nodejs /app/package.json ./package.json
+
+USER nuxt
+
+EXPOSE 3000
+
+ENV PORT=3000
+ENV HOST=0.0.0.0
+
+CMD ["node", ".output/server/index.mjs"]
+```
+
+### Docker Compose
+
+```yaml
+# docker-compose.yml
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - AUTH_SECRET=${AUTH_SECRET}
+      - NUXT_AUTH_ORIGIN=${NUXT_AUTH_ORIGIN}
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - postgres
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  postgres:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  redis_data:
+  postgres_data:
 ```
 
 ### Vercel Deployment
 
-1. Connect repository to Vercel
-2. Configure environment variables
-3. Deploy automatically
-
-### Docker
-
-```dockerfile
-# Dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
+```json
+// vercel.json
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nuxt",
+  "functions": {
+    "server/api/**/*.ts": {
+      "runtime": "nodejs18.x"
+    }
+  },
+  "env": {
+    "NUXT_PUBLIC_API_URL": "@api-url",
+    "AUTH_SECRET": "@auth-secret"
+  }
+}
 ```
 
-## 👨‍💻 Development Guide
+## 🗺️ Roadmap
 
-### Code Standards
+### 🚀 Current Development (Q4 2024)
 
-- **TypeScript**: All code must be typed
-- **Vue 3 Composition API**: Use composition syntax
-- **Pinia**: For state management
-- **Tailwind CSS**: For utility styles
+#### ✅ Completed Features
+- [x] Basic customer portal with product catalog
+- [x] Shopping cart functionality
+- [x] Multi-currency support with mock data
+- [x] User authentication with OAuth
+- [x] Admin dashboard with basic metrics
+- [x] Product management system
+- [x] Order processing workflow
+- [x] Customer management
+- [x] Inventory tracking
+- [x] Responsive design implementation
+- [x] Global header system with integrated controls
 
-### Component Structure
+#### 🔄 In Progress
+- [ ] Advanced search and filtering
+- [ ] Real-time notifications
+- [ ] Mobile app development
+- [ ] Performance optimization
+- [ ] Enhanced security features
 
-```vue
-<template>
-  <!-- HTML template -->
-</template>
+### 🎯 Upcoming Features (Q1 2025)
 
-<script setup lang="ts">
-// Component logic with TypeScript
-</script>
+#### 🛍️ E-commerce Enhancements
+- [ ] **Advanced Product Recommendations**
+  - AI-powered recommendation engine
+  - Collaborative filtering
+  - Behavior-based suggestions
+  - "Customers also bought" sections
 
-<style scoped>
-/* Component-specific styles */
-</style>
-```
+- [ ] **Enhanced Checkout Experience**
+  - One-click checkout for returning customers
+  - Multiple payment gateways (Stripe, PayPal, Apple Pay)
+  - Buy now, pay later options
+  - Guest checkout optimization
+  - Order tracking integration
 
-### Best Practices
+#### 📱 Mobile Applications
+- [ ] **React Native Mobile App**
+  - Native iOS and Android apps
+  - Push notifications for orders
+  - Offline mode support
+  - Biometric authentication
+  - Location-based services
 
-1. **Composables**: Extract reusable logic into composables
-2. **Typing**: Use TypeScript types for everything
-3. **Components**: Keep components small and focused
-4. **Performance**: Optimize images and use lazy loading
+- [ ] **Progressive Web App (PWA)**
+  - Installable web app
+  - Offline functionality
+  - Background sync
+  - Push notifications
+  - App-like experience
 
-### Testing
+#### 🤝 Advanced Features
+- [ ] **Multi-vendor Marketplace**
+  - Third-party seller integration
+  - Vendor management dashboard
+  - Commission management
+  - Vendor ratings and reviews
+  - Unified shipping experience
 
-```bash
-# Run tests
-npm run test
+- [ ] **Advanced Analytics**
+  - Real-time sales analytics
+  - Customer behavior tracking
+  - Conversion funnel analysis
+  - A/B testing framework
+  - Predictive analytics dashboard
 
-# Run tests with coverage
-npm run test:coverage
-```
+### 🎨 User Experience Improvements (Q2 2025)
+
+#### 🌐 Internationalization
+- [ ] **Multi-language Support**
+  - Spanish, Chinese, French, German, Japanese
+  - RTL language support
+  - Automatic language detection
+  - Localized content management
+  - Currency and date formatting
+
+#### ♿ Accessibility & Inclusivity
+- [ ] **WCAG 2.1 AA Compliance**
+  - Screen reader optimization
+  - Keyboard navigation
+  - High contrast themes
+  - Adjustable font sizes
+  - Voice commands support
+
+### 🔧 Technical Enhancements (Q3 2025)
+
+#### 🚀 Performance & Scalability
+- [ ] **Edge Computing Integration**
+  - CDN optimization
+  - Edge-side rendering
+  - Geographic load balancing
+  - Reduced latency
+  - Improved global performance
+
+- [ ] **Microservices Architecture**
+  - Service decomposition
+  - API gateway implementation
+  - Service mesh
+  - Container orchestration
+  - Horizontal scaling capabilities
+
+#### 🔒 Security & Compliance
+- [ ] **Advanced Security Features**
+  - Zero-trust architecture
+  - Advanced threat detection
+  - Data encryption at rest and in transit
+  - Compliance with GDPR, CCPA
+  - Regular security audits
+
+### 📈 Success Metrics & KPIs
+
+#### Technical Metrics
+- **Performance**: < 2 second page load time
+- **Availability**: 99.9% uptime
+- **Security**: Zero critical vulnerabilities
+- **Scalability**: Handle 10x traffic increase
+- **Mobile**: 95+ Google PageSpeed score
+
+#### Business Metrics
+- **Conversion Rate**: > 3% industry average
+- **Customer Retention**: > 80% annual retention
+- **User Satisfaction**: > 4.5/5 rating
+- **Revenue Growth**: 25% YoY increase
+- **Market Expansion**: 5 new regions per year
 
 ## 🤝 Contributing
 
-We welcome all contributions! Please follow these steps:
+We welcome all forms of contributions! Whether you're reporting a bug, suggesting a feature, or submitting code changes, we value your input.
 
-1. **Fork** the project
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Create a **Pull Request**
+### How to Contribute
+
+1. **Fork Repository**
+   ```bash
+   git fork https://github.com/xdfkenny/echoo-customer-portal-main.git
+   ```
+
+2. **Clone Your Fork**
+   ```bash
+   git clone https://github.com/your-username/echoo-customer-portal-main.git
+   cd echoo-customer-portal-main
+   ```
+
+3. **Create a Feature Branch**
+   ```bash
+   git checkout -b feature/amazing-feature
+   ```
+
+4. **Make Your Changes**
+   - Follow existing code style
+   - Write tests for new functionality
+   - Update documentation as needed
+
+5. **Commit Your Changes**
+   ```bash
+   git commit -m 'feat: add amazing feature'
+   ```
+
+6. **Push to Your Branch**
+   ```bash
+   git push origin feature/amazing-feature
+   ```
+
+7. **Create a Pull Request**
+   - Provide a clear description of your changes
+   - Link any relevant issues
+   - Include screenshots for UI changes
 
 ### Development Guidelines
 
-- Follow existing code style
-- Write tests for new features
-- Update relevant documentation
-- Ensure all tests pass
-- Follow Conventional Commits specification
+- **Code Style**: Follow existing TypeScript and Vue 3 patterns
+- **Testing**: Write tests for all new features
+- **Documentation**: Update README and inline documentation
+- **Performance**: Consider performance implications
+- **Accessibility**: Ensure WCAG compliance for UI changes
 
 ### Issue Reporting
 
-Use GitHub Issues to report problems, please include:
+When reporting issues, please include:
 
-- Detailed problem description
-- Reproduction steps
-- Expected behavior
-- Actual behavior
-- Environment information
+- **Environment**: OS, browser, Node.js version
+- **Steps to Reproduce**: Detailed reproduction steps
+- **Expected Behavior**: What you expected to happen
+- **Actual Behavior**: What actually happened
+- **Screenshots**: If applicable, include screenshots
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
 
-## 📞 Support
+## 📞 Support & Contact
 
-For questions or suggestions, please contact:
+For questions, support, or suggestions:
 
-- Create a [GitHub Issue](https://github.com/xdfkenny/echoo-customer-portal-main/issues)
-- Send email to project maintainers
+- **GitHub Issues**: [Create an issue](https://github.com/xdfkenny/echoo-customer-portal-main/issues)
+- **Discord Community**: [Join our Discord](https://discord.gg/echoo)
+- **Email**: support@echoo.com
+- **Documentation**: [Online docs](https://docs.echoo.com)
 
 ---
 
-**Echoo Customer Portal** - Making customer management simpler and more efficient!
+**Echoo Customer Portal** - Empowering businesses with modern e-commerce solutions! 🚀
+
+Made with ❤️ by the Echoo Team

@@ -48,47 +48,40 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
 
 #### Shopping Experience
 - **Product Catalog**
-  - Advanced product search and filtering
-  - High-quality image galleries
-  - Detailed product descriptions and specifications
-  - Customer reviews and ratings
-  - Wishlist functionality
-  - Recently viewed products
-
-- **Multi-Tier Pricing**
-  - Retail pricing for general customers
-  - Wholesale pricing for bulk purchases
-  - Member pricing for loyal customers
-  - Box pricing for B2B transactions
-  - Dynamic discount engine
+  - Product display with images and descriptions
+  - Category filtering and navigation
+  - Product search functionality
+  - Support for multiple pricing tiers (retail, wholesale, member, box)
+  - Stock and new product indicators
 
 - **Shopping Cart**
-  - Persistent cart across sessions
-  - Quantity management with stock validation
-  - Automatic coupon application
-  - Shipping calculator
-  - Tax calculation by jurisdiction
+  - Add/remove cart items
+  - Quantity updates
+  - Automatic total calculation
+  - Multi-currency support
+  - Cart persistence across sessions
 
-- **Checkout Process**
-  - Multi-step checkout wizard
-  - Guest checkout option
-  - Multiple payment gateways
-  - Order tracking integration
-  - Digital invoice delivery
+- **Product Discovery**
+  - Advanced search functionality
+  - Category browsing and filtering
+  - Product recommendations
+  - Trending products showcase
+  - New arrivals section
 
 #### Account Management
 - **User Profiles**
-  - Personal information management
-  - Address book with multiple locations
-  - Payment method storage
+  - Account settings and preferences
+  - User authentication with OAuth
+  - Session management
+  - Personalized dashboard
   - Order history and tracking
-  - Returns and exchanges management
 
-- **Personalization**
-  - Recommended products based on browsing history
-  - Customized dashboard
-  - Preference settings
-  - Notification management
+#### Customer Support
+- **Live Chat Integration**
+  - Real-time customer support
+  - Help center and FAQs
+  - Contact forms
+  - Order tracking and support
 
 ### 🛒 E-commerce Features
 
@@ -111,7 +104,7 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
 
 #### Multi-Currency System
 - **Currency Management**
-  - Real-time exchange rate updates
+  - Real-time exchange rate updates (mock data for development)
   - Multi-currency pricing
   - Automatic currency conversion
   - Localized formatting
@@ -119,9 +112,7 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
 
 #### Authentication & Security
 - **OAuth Integration**
-  - Google, GitHub, Facebook OAuth
-  - Two-factor authentication
-  - SSO support
+  - Google, GitHub, Facebook OAuth providers configured
   - Session management
   - API token authentication
 
@@ -134,18 +125,16 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
 
 #### Performance & Scalability
 - **Optimization**
-  - Image optimization and CDN
+  - Image optimization with @nuxt/image
   - Lazy loading implementation
   - Caching strategies
-  - Database query optimization
   - Progressive web app features
 
 - **Monitoring**
-  - Performance metrics
+  - Performance metrics with Vercel Speed Insights
   - Error tracking
   - User behavior analytics
   - System health monitoring
-  - Automated alerts
 
 ## 🛠️ Technology Stack
 
@@ -172,13 +161,10 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
 - **@nuxtjs/device** - Device detection and adaptation
 - **@nuxt/image** - Optimized image handling
 - **Vercel Speed Insights** - Performance monitoring
-- **ESLint & Prettier** - Code quality and formatting
 
 ### Testing & Quality
-- **Jest** - Testing framework
-- **Cypress** - End-to-end testing
 - **TypeScript** - Type safety
-- **Husky** - Git hooks for quality control
+- **pinia-plugin-persistedstate** - State persistence
 
 ## 📁 System Architecture
 
@@ -192,6 +178,7 @@ echoo-customer-portal-main/
 │   │   ├── CurrencySelector.vue # Multi-currency selector
 │   │   ├── EchooLogo.vue     # Application logo
 │   │   ├── GlobalHeader.vue   # Site-wide header
+│   │   ├── IconLogo.vue      # Icon logo variant
 │   │   ├── ProductCard.vue    # Product display card
 │   │   ├── ProductDialog.vue  # Product detail modal
 │   │   └── ThemeToggle.vue   # Dark/light theme switcher
@@ -202,15 +189,18 @@ echoo-customer-portal-main/
 │   │   └── useUser.ts       # User management logic
 │   ├── layouts/             # Page layout templates
 │   │   ├── auth.vue         # Authentication pages layout
+│   │   ├── blank.vue        # Blank layout
 │   │   └── main.vue         # Customer-facing layout
 │   ├── pages/               # Application pages
 │   │   ├── account.vue      # User account management
+│   │   ├── account-settings.vue # Account settings page
 │   │   ├── cart.vue         # Shopping cart
 │   │   ├── chat.vue         # Customer support chat
 │   │   ├── checkout.vue     # Checkout process
 │   │   ├── collection.vue    # Product collections
 │   │   ├── coupons.vue      # Coupon management
-│   │   ├── home.vue         # Homepage
+│   │   ├── home/            # Home page directory
+│   │   │   └── index.vue   # Homepage
 │   │   ├── landing.vue      # Landing page
 │   │   ├── login.vue       # User login
 │   │   ├── products.vue     # Product listing
@@ -219,8 +209,8 @@ echoo-customer-portal-main/
 │   │   ├── index.vue        # Root page
 │   │   ├── product/         # Product detail pages
 │   │   │   └── [id].vue   # Dynamic product page
-│   │   ├── products/        # Product category pages
-│   │   │   └── categories.vue # Product categories
+│   │   └── products/        # Product category pages
+│   │       └── categories.vue # Product categories
 │   ├── services/            # API service layer
 │   │   └── apiService.ts   # Main API client
 │   ├── stores/             # Pinia state stores
@@ -309,7 +299,7 @@ echoo-customer-portal-main/
 
 ### Installation & Setup
 
-1. **Clone the Repository**
+1. **Clone Repository**
    ```bash
    git clone https://github.com/xdfkenny/echoo-customer-portal-main.git
    cd echoo-customer-portal-main
@@ -325,7 +315,7 @@ echoo-customer-portal-main/
    # Copy environment template
    cp .env.example .env
    
-   # Edit the .env file with your configuration
+   # Edit .env file with your configuration
    nano .env
    ```
 
@@ -594,95 +584,6 @@ export const useProductStore = defineStore('product', () => {
 })
 ```
 
-### Testing Strategy
-
-#### Unit Testing with Jest
-```typescript
-// tests/components/ProductCard.test.ts
-import { mount } from '@vue/test-utils'
-import { describe, it, expect } from 'vitest'
-import ProductCard from '@/components/ProductCard.vue'
-
-describe('ProductCard', () => {
-  it('renders product information correctly', () => {
-    const product = {
-      id: '1',
-      name: 'Test Product',
-      price: 99.99,
-      image: '/test-image.jpg'
-    }
-    
-    const wrapper = mount(ProductCard, {
-      props: { product }
-    })
-    
-    expect(wrapper.find('[data-testid="product-name"]').text()).toBe('Test Product')
-    expect(wrapper.find('[data-testid="product-price"]').text()).toBe('$99.99')
-    expect(wrapper.find('img').attributes('src')).toBe('/test-image.jpg')
-  })
-  
-  it('emits add-to-cart event when button is clicked', async () => {
-    const product = {
-      id: '1',
-      name: 'Test Product',
-      price: 99.99
-    }
-    
-    const wrapper = mount(ProductCard, {
-      props: { product }
-    })
-    
-    await wrapper.find('[data-testid="add-to-cart"]').trigger('click')
-    
-    expect(wrapper.emitted('add-to-cart')).toBeTruthy()
-    expect(wrapper.emitted('add-to-cart')[0]).toEqual([product])
-  })
-})
-```
-
-#### End-to-End Testing with Cypress
-```typescript
-// cypress/e2e/shopping-flow.cy.ts
-describe('Shopping Flow', () => {
-  beforeEach(() => {
-    cy.visit('/')
-  })
-  
-  it('allows users to browse products and add to cart', () => {
-    // Browse products
-    cy.get('[data-testid="product-card"]').first().within(() => {
-      cy.get('[data-testid="product-name"]').should('be.visible')
-      cy.get('[data-testid="product-price"]').should('be.visible')
-    })
-    
-    // Add to cart
-    cy.get('[data-testid="add-to-cart"]').first().click()
-    
-    // Verify cart update
-    cy.get('[data-testid="cart-count"]').should('contain', '1')
-    cy.get('[data-testid="cart-total"]').should('be.visible')
-  })
-  
-  it('allows users to complete checkout process', () => {
-    // Add product to cart
-    cy.get('[data-testid="add-to-cart"]').first().click()
-    
-    // Go to checkout
-    cy.get('[data-testid="cart-button"]').click()
-    cy.get('[data-testid="checkout-button"]').click()
-    
-    // Fill checkout form
-    cy.get('[data-testid="email-input"]').type('test@example.com')
-    cy.get('[data-testid="shipping-address"]').type('123 Test St')
-    cy.get('[data-testid="payment-button"]').click()
-    
-    // Verify order confirmation
-    cy.get('[data-testid="order-confirmation"]').should('be.visible')
-    cy.get('[data-testid="order-number"]').should('not.be.empty')
-  })
-})
-```
-
 ## 🚀 Deployment
 
 ### Production Build Process
@@ -812,7 +713,7 @@ volumes:
 #### ✅ Completed Features
 - [x] Basic customer portal with product catalog
 - [x] Shopping cart functionality
-- [x] Multi-currency support
+- [x] Multi-currency support with mock data
 - [x] User authentication with OAuth
 - [x] Admin dashboard with basic metrics
 - [x] Product management system
@@ -820,6 +721,7 @@ volumes:
 - [x] Customer management
 - [x] Inventory tracking
 - [x] Responsive design implementation
+- [x] Global header system with integrated controls
 
 #### 🔄 In Progress
 - [ ] Advanced search and filtering
@@ -843,13 +745,6 @@ volumes:
   - Buy now, pay later options
   - Guest checkout optimization
   - Order tracking integration
-
-- [ ] **Customer Loyalty Program**
-  - Points-based reward system
-  - Tiered membership levels
-  - Exclusive member discounts
-  - Referral program with rewards
-  - Birthday and anniversary bonuses
 
 #### 📱 Mobile Applications
 - [ ] **React Native Mobile App**
@@ -891,13 +786,6 @@ volumes:
   - Localized content management
   - Currency and date formatting
 
-- [ ] **Regional Adaptation**
-  - Local payment methods
-  - Regional shipping options
-  - Tax compliance by region
-  - Local regulatory compliance
-  - Cultural adaptation
-
 #### ♿ Accessibility & Inclusivity
 - [ ] **WCAG 2.1 AA Compliance**
   - Screen reader optimization
@@ -905,13 +793,6 @@ volumes:
   - High contrast themes
   - Adjustable font sizes
   - Voice commands support
-
-- [ ] **Personalization Engine**
-  - Adaptive UI based on user behavior
-  - Customizable dashboards
-  - Personalized product recommendations
-  - Adaptive pricing strategies
-  - Custom workflows
 
 ### 🔧 Technical Enhancements (Q3 2025)
 
@@ -938,60 +819,6 @@ volumes:
   - Compliance with GDPR, CCPA
   - Regular security audits
 
-- [ ] **Blockchain Integration**
-  - Supply chain transparency
-  - Product authenticity verification
-  - Smart contract payments
-  - Decentralized identity
-  - Immutable audit trails
-
-### 🚀 Future Vision (Q4 2025+)
-
-#### 🤖 AI and Machine Learning
-- [ ] **Intelligent Assistant**
-  - AI-powered customer service chatbot
-  - Natural language processing
-  - Sentiment analysis
-  - Automated issue resolution
-  - 24/7 support availability
-
-- [ ] **Predictive Analytics**
-  - Demand forecasting
-  - Inventory optimization
-  - Customer churn prediction
-  - Price optimization algorithms
-  - Market trend analysis
-
-#### 🌐 Ecosystem Integration
-- [ ] **Third-party Integrations**
-  - ERP system connectors
-  - CRM platform integration
-  - Marketing automation tools
-  - Social media platforms
-  - Accounting software
-
-- [ ] **API Platform**
-  - Public API documentation
-  - Developer portal
-  - SDK for multiple languages
-  - Webhook support
-  - Community marketplace
-
-#### 🏢 Enterprise Features
-- [ ] **Multi-tenant Architecture**
-  - Separate database per client
-  - Custom branding options
-  - White-label solutions
-  - Dedicated infrastructure
-  - Advanced security isolation
-
-- [ ] **Advanced Reporting**
-  - Custom report builder
-  - Scheduled reports
-  - Data visualization tools
-  - Export capabilities
-  - Compliance reporting
-
 ### 📈 Success Metrics & KPIs
 
 #### Technical Metrics
@@ -1008,35 +835,13 @@ volumes:
 - **Revenue Growth**: 25% YoY increase
 - **Market Expansion**: 5 new regions per year
 
-### 🤝 Community & Open Source
-
-#### Contributing to Roadmap
-- **Community Feedback**: Regular user surveys and feedback collection
-- **Feature Requests**: Public roadmap with voting system
-- **Beta Programs**: Early access to new features
-- **Developer Community**: Forums, Discord, and Stack Overflow presence
-- **Contributor Recognition**: Hall of fame and contributor rewards
-
-#### Open Source Initiatives
-- **Core Framework**: Open source core components
-- **Plugin Ecosystem**: Marketplace for third-party plugins
-- **Documentation**: Comprehensive developer documentation
-- **Tutorials**: Video tutorials and coding guides
-- **Hackathons**: Regular community hackathons and events
-
----
-
-**Note**: This roadmap is dynamic and subject to change based on user feedback, market trends, and technical feasibility. Priority may be adjusted based on business needs and resource availability.
-
-For the most up-to-date information on feature development, please visit our [project board](https://github.com/xdfkenny/echoo-customer-portal-main/projects) or join our [Discord community](https://discord.gg/echoo).
-
 ## 🤝 Contributing
 
 We welcome all forms of contributions! Whether you're reporting a bug, suggesting a feature, or submitting code changes, we value your input.
 
 ### How to Contribute
 
-1. **Fork the Repository**
+1. **Fork Repository**
    ```bash
    git fork https://github.com/xdfkenny/echoo-customer-portal-main.git
    ```
@@ -1053,7 +858,7 @@ We welcome all forms of contributions! Whether you're reporting a bug, suggestin
    ```
 
 4. **Make Your Changes**
-   - Follow the existing code style
+   - Follow existing code style
    - Write tests for new functionality
    - Update documentation as needed
 
@@ -1089,8 +894,6 @@ When reporting issues, please include:
 - **Expected Behavior**: What you expected to happen
 - **Actual Behavior**: What actually happened
 - **Screenshots**: If applicable, include screenshots
-
----
 
 ## 📄 License
 
