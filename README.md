@@ -35,11 +35,12 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
 ### Core Value Proposition
 
 - **Unified Customer Experience**: Single platform for all customer interactions
-- **Multi-Currency Operations**: Real-time currency conversion and global commerce support
+- **Multi-Currency Operations**: Real-time currency conversion with intuitive selector placement
 - **Responsive Design**: Optimized for all devices from mobile to desktop
 - **Secure Authentication**: Enterprise-grade security with multiple OAuth providers
 - **Real-time Dashboard**: Live business metrics and system monitoring
 - **Scalable Architecture**: Built with modern web technologies for growth
+- **Consistent Header System**: Unified global header across all pages with integrated search and currency controls
 
 ## 🏗️ Key Features
 

@@ -34,7 +34,7 @@ Echoo Customer Portal is a modern web application that serves as the customer in
 ### Key Features
 
 - 🛒 **Shopping Portal** - Product catalog with integrated shopping cart
-- 💱 **Multi-Currency Support** - Real-time currency conversion and currency selection
+- 💱 **Multi-Currency Support** - Real-time currency conversion with intuitive selector placement
 - 📱 **Responsive Design** - Mobile and desktop optimized experience
 - 🔐 **Secure Authentication** - Login system with multiple OAuth providers
 - 📊 **Dashboard** - Real-time statistics and recent activity

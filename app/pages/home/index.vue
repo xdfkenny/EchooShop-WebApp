@@ -1,20 +1,5 @@
 <template>
   <div class="home-page">
-    <!-- Enhanced Header -->
-    <header class="home-header">
-      <div class="container">
-        <div class="header-content">
-          <div class="header-left">
-            <h1 class="site-title">Echoo Shop</h1>
-            <p class="site-subtitle">Quality Products, Great Prices</p>
-          </div>
-          <div class="header-right">
-            <CurrencySelector />
-          </div>
-        </div>
-      </div>
-    </header>
-
     <!-- Categories Strip -->
     <section class="categories-section" aria-label="Categories">
       <div class="container">
@@ -42,6 +27,7 @@
             <p class="section-subtitle">Discover our curated selection</p>
           </div>
           <div class="currency-info">
+            <CurrencySelector />
             <span class="currency-badge">
               {{ currencyStore.currentCurrency?.flag }} {{ currencyStore.currentCurrency?.code }}
             </span>
@@ -215,60 +201,6 @@ const browseCategory = (category: any) => {
   padding: 0 1rem;
 }
 
-/* Header Styles */
-.home-header {
-  background: linear-gradient(135deg, var(--tw-gradient-from) var(--tw-gradient-to), theme('colors.primary.600'), theme('colors.primary.800'));
-  color: white;
-  padding: 1.5rem 0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
-}
-
-.home-header::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><path d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/></g></g></svg>') repeat;
-  opacity: 0.1;
-}
-
-.header-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-
-.header-left {
-  flex: 1;
-}
-
-.site-title {
-  font-size: 2rem;
-  font-weight: 800;
-  margin: 0 0 0.25rem 0;
-  background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.site-subtitle {
-  font-size: 0.875rem;
-  opacity: 0.9;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-}
 
 /* Categories Section */
 .categories-section {
@@ -406,6 +338,7 @@ const browseCategory = (category: any) => {
 .currency-info {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
 }
 
 .currency-badge {
@@ -463,10 +396,6 @@ const browseCategory = (category: any) => {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .site-title {
-    font-size: 1.5rem;
-  }
-  
   .section-title {
     font-size: 1.5rem;
   }
@@ -485,10 +414,6 @@ const browseCategory = (category: any) => {
 @media (max-width: 480px) {
   .container {
     padding: 0 0.75rem;
-  }
-  
-  .site-title {
-    font-size: 1.25rem;
   }
   
   .section-header {

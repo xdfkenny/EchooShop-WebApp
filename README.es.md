@@ -34,7 +34,7 @@ El Portal de Clientes Echoo es una aplicación web moderna que sirve como interf
 ### Características Clave
 
 - 🛒 **Portal de Compras** - Catálogo de productos con carrito de compras integrado
-- 💱 **Soporte Multi-monedas** - Conversión en tiempo real y selección de moneda
+- 💱 **Soporte Multi-monedas** - Conversión en tiempo real con selector intuitivo
 - 📱 **Diseño Responsivo** - Experiencia optimizada para móviles y escritorio
 - 🔐 **Autenticación Segura** - Sistema de login con múltiples proveedores OAuth
 - 📊 **Panel de Control** - Estadísticas en tiempo real y actividad reciente
