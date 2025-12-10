@@ -89,97 +89,22 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
   - Preference settings
   - Notification management
 
-### 👨‍💼 Administrative Panel Features
+### 🛒 E-commerce Features
 
-#### Dashboard & Analytics
-- **Real-time Metrics**
-  - Live sales statistics
-  - Customer activity monitoring
-  - Inventory status updates
-  - Revenue analytics
-  - Conversion rate tracking
+#### Shopping Experience
+- **Product Discovery**
+  - Advanced search functionality
+  - Category browsing and filtering
+  - Product recommendations
+  - Trending products showcase
+  - New arrivals section
 
-- **Business Intelligence**
-  - Sales trend analysis
-  - Customer behavior insights
-  - Product performance metrics
-  - Market segmentation reports
-  - Predictive analytics
-
-#### Product Management
-- **Product Lifecycle**
-  - Product creation and editing
-  - Category hierarchy management
-  - Inventory tracking and alerts
-  - Multi-warehouse support
-  - Barcode and SKU management
-
-- **Pricing Strategy**
-  - Dynamic pricing rules
-  - Competitor price monitoring
-  - A/B testing for prices
-  - Promotion management
-  - Cost analysis and margins
-
-#### Order Management
-- **Order Processing**
-  - Order queue management
-  - Automated order routing
-  - Pick and pack workflows
-  - Shipping integration
-  - Returns processing
-
-- **Customer Service**
-  - Order modification capabilities
-  - Parked order management
-  - Customer communication tools
-  - Dispute resolution
-  - Satisfaction surveys
-
-#### Customer Relationship Management
-- **Customer Database**
-  - Comprehensive customer profiles
-  - Purchase history analysis
-  - Communication preferences
-  - Loyalty program integration
-  - Credit limit management
-
-- **Marketing Tools**
-  - Email campaign integration
-  - Customer segmentation
-  - Promotional targeting
-  - Referral program management
-  - Social media integration
-
-#### Inventory & Supply Chain
-- **Inventory Control**
-  - Real-time stock monitoring
-  - Automated reordering
-  - Supplier management
-  - Purchase order processing
-  - Quality control tracking
-
-- **Warehouse Management**
-  - Multi-location inventory
-  - Pick optimization
-  - Shipping carrier integration
-  - Returns processing
-  - Audit trail management
-
-#### System Administration
-- **User Management**
-  - Role-based access control
-  - Permission management
-  - Activity logging
-  - Performance monitoring
-  - Security settings
-
-- **System Configuration**
-  - Global settings management
-  - Company information
-  - Tax configuration
-  - Payment gateway setup
-  - API integration settings
+- **Customer Support**
+  - Live chat integration
+  - Help center and FAQs
+  - Contact form
+  - Order tracking
+  - Return and exchange requests
 
 ### 🔧 Technical Features
 
@@ -275,10 +200,8 @@ echoo-customer-portal-main/
 │   │   ├── useTheme.ts      # Theme management logic
 │   │   └── useUser.ts       # User management logic
 │   ├── layouts/             # Page layout templates
-│   │   ├── admin.vue        # Administrative layout
 │   │   ├── auth.vue         # Authentication pages layout
-│   │   ├── main.vue         # Customer-facing layout
-│   │   └── worker.vue       # Worker/employee layout
+│   │   └── main.vue         # Customer-facing layout
 │   ├── pages/               # Application pages
 │   │   ├── account.vue      # User account management
 │   │   ├── cart.vue         # Shopping cart
@@ -297,28 +220,6 @@ echoo-customer-portal-main/
 │   │   │   └── [id].vue   # Dynamic product page
 │   │   ├── products/        # Product category pages
 │   │   │   └── categories.vue # Product categories
-│   │   └── worker/         # Administrative section
-│   │       ├── customers.vue # Customer management
-│   │       ├── dashboard.vue # Admin dashboard
-│   │       ├── login.vue    # Admin login
-│   │       ├── orders/      # Order management
-│   │       │   ├── index.vue     # Order listing
-│   │       │   ├── parked.vue     # Parked orders
-│   │       │   ├── process.vue    # Order processing
-│   │       │   └── settle.vue     # Order settlement
-│   │       ├── products/    # Product management
-│   │       │   ├── categories.vue # Product categories
-│   │       │   ├── inventory.vue  # Inventory management
-│   │       │   ├── manage.vue     # Product CRUD
-│   │       │   └── pricing.vue    # Price management
-│   │       ├── purchase/    # Purchase management
-│   │       │   ├── inbound.vue   # Inbound goods
-│   │       │   ├── orders.vue     # Purchase orders
-│   │       │   └── suppliers.vue  # Supplier management
-│   │       ├── settings/    # System settings
-│   │       │   └── index.vue     # Settings panel
-│   │       └── logs/        # System logs
-│   │           └── audit.vue     # Audit logs
 │   ├── services/            # API service layer
 │   │   └── apiService.ts   # Main API client
 │   ├── stores/             # Pinia state stores
@@ -361,25 +262,23 @@ echoo-customer-portal-main/
 ### Authentication Architecture
 
 ```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Customer      │    │   Worker       │    │   Admin         │
-│   Portal        │    │   Portal        │    │   Portal        │
-└─────────┬───────┘    └─────────┬───────┘    └─────────┬───────┘
-          │                      │                      │
-          │ Nuxt Auth            │ ERP Auth             │ ERP Auth
-          │                      │                      │
-          ▼                      ▼                      ▼
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│ Session Store   │    │ ERP Session     │    │ ERP Session     │
-└─────────┬───────┘    └─────────┬───────┘    └─────────┬───────┘
-          │                      │                      │
-          └──────────────────────┼──────────────────────┘
-                                 │
-                                 ▼
-                    ┌─────────────────┐
-                    │   Backend API   │
-                    │   (UName ERP)  │
-                    └─────────────────┘
+┌─────────────────┐
+│   Customer      │
+│   Portal        │
+└─────────┬───────┘
+          │
+          │ Nuxt Auth
+          │
+          ▼
+┌─────────────────┐
+│ Session Store   │
+└─────────┬───────┘
+          │
+          ▼
+┌─────────────────┐
+│   Backend API   │
+│   (UName ERP)  │
+└─────────────────┘
 ```
 
 ### Data Flow Architecture
@@ -438,7 +337,6 @@ echoo-customer-portal-main/
 
 5. **Access the Application**
    - **Customer Portal**: http://localhost:3000
-   - **Admin Panel**: http://localhost:3000/worker
    - **API Documentation**: http://localhost:3000/api-docs
 
 ### Environment Variables
