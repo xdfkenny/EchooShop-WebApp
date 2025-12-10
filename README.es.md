@@ -89,43 +89,13 @@ El Portal de Clientes Echoo es una aplicación web moderna que sirve como interf
   - Historial de pedidos
   - Direcciones de envío
 
-### Panel Administrativo (Worker)
-- **Dashboard Principal**
-  - Estadísticas en tiempo tiempo real
-  - Actividad reciente del sistema
-  - Accesos rápidos a funciones principales
-  - Estado del sistema y métricas
-
-- **Gestión de Productos**
-  - Crear y editar productos
-  - Gestión de categorías
-  - Control de inventario
-  - Configuración de precios
-  - Gestión de costos
-
-- **Gestión de Pedidos**
-  - Procesamiento de pedidos
-  - Gestión de pedidos estacionados
-  - Liquidación de pedidos
-  - Historial de pedidos
-
-- **Gestión de Clientes**
-  - Registro y gestión de clientes
-  - Historial de compras
-  - Límites de crédito
-  - Información de contacto
-
-- **Gestión de Compras**
-  - Gestión de proveedores
-  - Órdenes de compra
-  - Recepción de mercancía
-  - Gestión de inventario de entrada
-
-- **Configuración del Sistema**
-  - Configuraciones globales
-  - Gestión de usuarios y permisos
-  - Configuración de la empresa
-  - Logs de auditoría
+### Características de E-commerce
+- **Descubrimiento de Productos**
+  - Búsqueda avanzada de productos
+  - Navegación y filtrado por categorías
+  - Recomendaciones de productos
+  - Mostrario de productos trending
+  - Sección de nuevos productos
 
 ### Funciones Técnicas
 - **Sistema Multi-monedas**
