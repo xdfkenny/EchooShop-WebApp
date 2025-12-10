@@ -5,12 +5,7 @@
       <header class="orders-header">
         <div class="header-content">
           <div class="header-left">
-            <BaseButton variant="ghost" @click="$router.go(-1)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              Back
-            </BaseButton>
+            <BackButton />
             <h1 class="page-title">My Orders</h1>
           </div>
           <div class="header-actions">
@@ -152,9 +147,9 @@
             <div class="order-items">
               <div class="items-preview">
                 <div 
-                  v-for="(item, index) in order.items.slice(0, 3)" 
-                  :key="index"
-                  class="item-preview"
+                  v-for="item in order.items.slice(0, 3)" 
+                  :key="item.id"
+                  class="order-item"
                 >
                   <img 
                     :src="item.image" 
@@ -191,6 +186,14 @@
                   @click.stop="reorderItems(order)"
                 >
                   Reorder
+                </BaseButton>
+                <BaseButton 
+                  v-if="order.status === 'delivered'"
+                  variant="outline" 
+                  size="sm"
+                  @click.stop="leaveReview(order)"
+                >
+                  Leave Review
                 </BaseButton>
                 <BaseButton 
                   v-if="order.status === 'pending'"
@@ -247,7 +250,7 @@
             <h3>Order Items</h3>
             <div class="items-list">
               <div 
-                v-for="item in selectedOrder.items" 
+                v-for="(item: any) in selectedOrder.items" 
                 :key="item.id"
                 class="order-item"
               >
@@ -308,6 +311,8 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { navigateTo } from '#app'
+import BackButton from '~/components/BackButton.vue'
 
 definePageMeta({ 
   layout: 'main'
@@ -572,9 +577,14 @@ function cancelOrder(order: any) {
   }
 }
 
+function leaveReview(order: any) {
+  // Navigate to reviews page with order context
+  navigateTo('/reviews?order=' + order.id)
+}
+
 function createNewOrder() {
   alert('Redirecting to products page to create a new order.')
-  // In a real app, this would navigate to the products page
+  // In a real app, this would navigate to products page
 }
 
 onMounted(() => {

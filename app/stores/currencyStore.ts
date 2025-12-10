@@ -258,10 +258,12 @@ export const useCurrencyStore = defineStore('currency', {
 
         // Add today's rate
         const today = new Date().toISOString().split('T')[0]
-        this.currencyHistory[key].push({
-          date: today,
-          rate: currency.rate
-        })
+        if (this.currencyHistory[key]) {
+          this.currencyHistory[key].push({
+            date: today || '',
+            rate: currency.rate
+          })
+        }
 
         // Keep only last 30 days
         if (this.currencyHistory[key].length > 30) {

@@ -106,6 +106,18 @@
               <span>{{ formatPrice(total) }}</span>
             </div>
 
+            <div class="coupon-section">
+              <p class="coupon-text">Have a coupon?</p>
+              <BaseButton 
+                variant="outline" 
+                size="sm"
+                @click="goToCoupons"
+                class="coupon-btn"
+              >
+                Apply Coupon
+              </BaseButton>
+            </div>
+
             <div class="summary-actions">
               <BaseButton 
                 variant="outline" 
@@ -176,6 +188,10 @@ function continueShopping() {
 
 function proceedToCheckout() {
   navigateTo('/checkout')
+}
+
+function goToCoupons() {
+  navigateTo('/coupons')
 }
 </script>
 
@@ -380,6 +396,27 @@ function proceedToCheckout() {
   height: 1px;
   background: #e0e0e0;
   margin: 16px 0;
+}
+
+.coupon-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.coupon-text {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.coupon-btn {
+  font-size: 12px;
+  padding: 6px 12px;
 }
 
 .summary-actions {

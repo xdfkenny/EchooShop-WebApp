@@ -141,15 +141,23 @@
                   </v-chip>
                 </div>
                 
-                <v-btn
-                  color="primary"
-                  variant="outlined"
-                  size="small"
-                  block
-                  @click.stop="navigateToProduct(product.id)"
-                >
-                  View Details
-                </v-btn>
+                <div class="d-flex gap-2">
+                  <v-btn
+                    color="primary"
+                    variant="outlined"
+                    size="small"
+                    @click.stop="navigateToProduct(product.id)"
+                  >
+                    View Details
+                  </v-btn>
+                  <v-btn
+                    color="error"
+                    variant="outlined"
+                    size="small"
+                    icon="mdi-heart"
+                    @click.stop="addToWishlist(product)"
+                  />
+                </div>
               </v-card-text>
             </v-card>
           </v-col>
@@ -372,6 +380,11 @@ const getStockText = (inventory: number) => {
   if (inventory <= 0) return 'Out of Stock'
   if (inventory <= 10) return 'Low Stock'
   return 'In Stock'
+}
+
+const addToWishlist = (product: any) => {
+  // Navigate to wishlist page with product context
+  navigateTo('/wishlist?add=' + product.id)
 }
 
 // Watch for changes to reset pagination

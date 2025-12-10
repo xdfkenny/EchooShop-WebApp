@@ -3,6 +3,9 @@
     <div class="login-container">
       <div class="login-card">
         <header class="login-header">
+          <div class="header-actions">
+            <ThemeToggle />
+          </div>
           <div class="logo">
             <img src="/logo.png" alt="Echoo" class="logo-image" />
           </div>
@@ -207,6 +210,8 @@
 import { ref, reactive, onMounted } from 'vue'
 import { navigateTo, useRoute } from '#app'
 import { useUser } from '~/composables/useUser'
+import ThemeToggle from '~/components/ThemeToggle.vue'
+import { useAppTheme } from '~/composables/useTheme'
 
 definePageMeta({ layout: 'blank' })
 
@@ -240,6 +245,10 @@ onMounted(() => {
   }
   
   clearError()
+  // Force light theme for login page but keep toggle available
+  // We set theme on mount so page always starts light regardless of previous value
+  const { setTheme } = useAppTheme()
+  setTheme('light')
 })
 
 function validateForm() {
@@ -309,76 +318,98 @@ async function handleSocialLogin(provider: string) {
 </script>
 
 <style scoped>
+/* Theme variables: light by default, overridden when .dark is present on <html> */
 .login-page {
+  --page-bg: #f7f7fb;
+  --container-bg: #ffffff;
+  --card-padding: 36px;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --input-border: #e6e6e9;
+  --accent: #111827;
+  --danger: #ef4444;
+
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  background: var(--page-bg);
+}
+
+.dark .login-page {
+  --page-bg: #0b1220;
+  --container-bg: #0f1724;
+  --card-padding: 32px;
+  --text: #e6eef8;
+  --muted: #9aa4b2;
+  --input-border: #22303b;
+  --accent: #e6eef8;
+  --danger: #fca5a5;
 }
 
 .login-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  max-width: 1200px;
+  max-width: 1000px;
   width: 100%;
-  background: #fff;
-  border-radius: 16px;
+  background: var(--container-bg);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
 }
 
 .login-card {
-  padding: 48px;
+  padding: var(--card-padding);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  position: relative;
+}
+
+.header-actions {
+  position: absolute;
+  right: 16px;
+  top: 16px;
 }
 
 .login-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .logo {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .logo-image {
-  height: 40px;
+  height: 36px;
   width: auto;
 }
 
 .login-title {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
-  color: #000;
-  margin: 0 0 8px 0;
+  color: var(--text);
+  margin: 0 0 6px 0;
 }
 
 .login-subtitle {
-  font-size: 16px;
-  color: #666;
+  font-size: 14px;
+  color: var(--muted);
   margin: 0;
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  gap: 16px;
 }
 
 .form-group label {
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .input-wrapper {
@@ -390,27 +421,29 @@ async function handleSocialLogin(provider: string) {
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #666;
+  color: var(--muted);
   z-index: 1;
 }
 
 .input-wrapper input {
   width: 100%;
   padding: 12px 12px 12px 44px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   font-size: 14px;
-  transition: all 0.2s ease;
+  color: var(--text);
+  background: transparent;
+  transition: all 0.18s ease;
 }
 
 .input-wrapper input:focus {
   outline: none;
-  border-color: #000;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+  border-color: rgba(0,0,0,0.12);
+  box-shadow: 0 6px 18px rgba(16,24,40,0.06);
 }
 
 .input-wrapper input.error {
-  border-color: #ef4444;
+  border-color: var(--danger);
 }
 
 .password-toggle {
@@ -420,20 +453,15 @@ async function handleSocialLogin(provider: string) {
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: #666;
+  color: var(--muted);
   cursor: pointer;
   padding: 4px;
   border-radius: 4px;
-  transition: color 0.2s ease;
-}
-
-.password-toggle:hover {
-  color: #000;
 }
 
 .error-message {
   font-size: 12px;
-  color: #ef4444;
+  color: var(--danger);
   margin-top: 4px;
 }
 
@@ -448,249 +476,66 @@ async function handleSocialLogin(provider: string) {
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  color: #333;
+  color: var(--muted);
   cursor: pointer;
-}
-
-.checkbox-label input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  accent-color: #000;
 }
 
 .forgot-link {
   font-size: 14px;
-  color: #000;
+  color: var(--accent);
   text-decoration: none;
-  font-weight: 500;
-  transition: opacity 0.2s ease;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
 }
 
-.forgot-link:hover {
-  opacity: 0.8;
-}
+.forgot-link:hover { opacity: 0.85 }
 
-.login-button {
-  margin-top: 8px;
-}
+.login-button { margin-top: 8px }
 
 .error-alert {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 12px;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  background: rgba(254,242,242,0.9);
+  border: 1px solid rgba(254,202,202,0.9);
   border-radius: 8px;
-  color: #ef4444;
+  color: var(--danger);
   font-size: 14px;
 }
 
-.divider {
-  position: relative;
-  text-align: center;
-  margin: 24px 0;
-}
+.divider { position: relative; text-align:center; margin:18px 0 }
+.divider::before { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:var(--input-border) }
+.divider span { background: var(--container-bg); padding: 0 10px; color: var(--muted); font-size:13px; position:relative }
 
-.divider::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: #e0e0e0;
-}
+.social-login { display:flex; flex-direction:column; gap:10px }
+.social-button { display:flex; align-items:center; justify-content:center; gap:8px }
 
-.divider span {
-  background: #fff;
-  padding: 0 16px;
-  color: #666;
-  font-size: 14px;
-  position: relative;
-}
+.signup-link { text-align:center; margin-top:18px; font-size:14px; color:var(--muted) }
+.signup-link .link { color: var(--accent); text-decoration:none; font-weight:600; margin-left:6px }
 
-.social-login {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.social-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.social-button.google:hover {
-  border-color: #4285F4;
-  color: #4285F4;
-}
-
-.social-button.facebook:hover {
-  border-color: #1877F2;
-  color: #1877F2;
-}
-
-.social-button.github:hover {
-  border-color: #333;
-  color: #333;
-}
-
-.signup-link {
-  text-align: center;
-  margin-top: 24px;
-  font-size: 14px;
-  color: #666;
-}
-
-.signup-link .link {
-  color: #000;
-  text-decoration: none;
-  font-weight: 600;
-  margin-left: 4px;
-}
-
-.signup-link .link:hover {
-  text-decoration: underline;
-}
-
-/* Features Section */
-.features-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.features-content {
-  color: #fff;
-  max-width: 400px;
-}
-
-.features-content h2 {
-  font-size: 32px;
-  font-weight: 700;
-  margin: 0 0 32px 0;
-}
-
-.features-list {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.feature-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.feature-icon {
-  width: 48px;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.feature-text h3 {
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0 0 4px 0;
-}
-
-.feature-text p {
-  font-size: 14px;
-  opacity: 0.9;
-  margin: 0;
-  line-height: 1.5;
-}
+/* Features - simplified and minimal */
+.features-section { background: transparent; padding: 36px; display:flex; align-items:center; justify-content:center }
+.features-content { color: var(--muted); max-width:360px }
+.features-content h2 { font-size:20px; font-weight:700; margin:0 0 16px 0; color:var(--accent) }
+.features-list { display:flex; flex-direction:column; gap:18px }
+.feature-item { display:flex; gap:12px; align-items:flex-start }
+.feature-icon { width:40px; height:40px; background: rgba(16,24,40,0.04); border-radius:10px; display:flex; align-items:center; justify-content:center }
+.feature-text h3 { margin:0; font-size:15px; font-weight:600; color:var(--text) }
+.feature-text p { margin:0; font-size:13px; color:var(--muted) }
 
 /* Responsive */
 @media (max-width: 968px) {
-  .login-container {
-    grid-template-columns: 1fr;
-    max-width: 500px;
-  }
-  
-  .features-section {
-    display: none;
-  }
-  
-  .login-card {
-    padding: 32px 24px;
-  }
+  .login-container { grid-template-columns: 1fr; max-width: 520px }
+  .features-section { display:none }
+  .login-card { padding: 28px 20px }
 }
 
 @media (max-width: 480px) {
-  .login-page {
-    padding: 16px;
-  }
-  
-  .login-card {
-    padding: 24px 16px;
-  }
-  
-  .login-title {
-    font-size: 24px;
-  }
-  
-  .form-options {
-    flex-direction: column;
-    gap: 12px;
-    align-items: flex-start;
-  }
+  .login-page { padding:16px }
+  .login-card { padding:20px 14px }
+  .login-title { font-size:20px }
+  .form-options { flex-direction:column; gap:10px; align-items:flex-start }
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  .login-container {
-    background: #1e1e1e;
-  }
-  
-  .login-title {
-    color: #fff;
-  }
-  
-  .login-subtitle {
-    color: #ccc;
-  }
-  
-  .form-group label {
-    color: #ccc;
-  }
-  
-  .input-wrapper input {
-    background: #2a2a2a;
-    border-color: #333;
-    color: #fff;
-  }
-  
-  .input-wrapper input:focus {
-    border-color: #fff;
-  }
-  
-  .checkbox-label {
-    color: #ccc;
-  }
-  
-  .divider span {
-    background: #1e1e1e;
-    color: #ccc;
-  }
-  
-  .signup-link {
-    color: #ccc;
-  }
-  
-  .signup-link .link {
-    color: #fff;
-  }
-}
 </style>

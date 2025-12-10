@@ -291,18 +291,34 @@ function getStatusClass(status: string) {
 }
 
 function viewAllOrders() {
-  // Navigate to full order history
-  console.log('View all orders')
+  navigateTo('/orders')
 }
 
 function viewOrderDetails(orderId: string) {
-  // Navigate to order details
-  console.log('View order details:', orderId)
+  navigateTo(`/orders?order=${orderId}`)
 }
 
 function reorderItems(order: any) {
   // Add order items to cart
-  console.log('Reorder items:', order.id)
+  const { addToCart } = useCart()
+  order.items.forEach((item: any) => {
+    addToCart({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      image: item.image
+    })
+    // Set quantity separately if needed
+    for (let i = 1; i < item.quantity; i++) {
+      addToCart({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        image: item.image
+      })
+    }
+  })
+  navigateTo('/cart')
 }
 
 onMounted(() => {

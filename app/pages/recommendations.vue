@@ -568,11 +568,11 @@ const filteredRecommendations = computed(() => {
 
 // Update category counts
 const updateCategoryCounts = () => {
-  categories.value[0].count = recommendations.value.length
-  categories.value[1].count = trendingCount.value
-  categories.value[2].count = personalizedCount.value
-  categories.value[3].count = recommendations.value.filter(p => p.reviewCount > 200).length
-  categories.value[4].count = recommendations.value.filter(p => p.discount > 0).length
+  if (categories.value[0]) categories.value[0].count = recommendations.value.length
+  if (categories.value[1]) categories.value[1].count = trendingCount.value
+  if (categories.value[2]) categories.value[2].count = personalizedCount.value
+  if (categories.value[3]) categories.value[3].count = recommendations.value.filter(p => p.reviewCount > 200).length
+  if (categories.value[4]) categories.value[4].count = recommendations.value.filter(p => p.discount > 0).length
 }
 
 // Methods
