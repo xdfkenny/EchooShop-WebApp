@@ -1,5 +1,6 @@
 <template>
   <v-app>
+    <SpeedInsights />
     <SkipNavigation />
     <GlobalHeader />
     <BreadcrumbNavigation v-if="showBreadcrumbs" />
@@ -51,6 +52,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useUser } from '~/composables/useUser'
 import { useNotifications } from '~/composables/useNotifications'
 import SkipNavigation from '~/components/SkipNavigation.vue'
+import { SpeedInsights } from '@vercel/speed-insights/vue'
 
 const { checkAuthStatus } = useUser()
 const { notifications, removeNotification } = useNotifications()
