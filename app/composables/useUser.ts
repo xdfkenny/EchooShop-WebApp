@@ -122,7 +122,7 @@ export const useUserStore = defineStore('user', {
           createdAt: new Date().toISOString()
         }
 
-        console.log('User registered:', newUser)
+        // User registered successfully
 
         // Auto-login after registration
         return await this.login(userData.email, userData.password, true)
@@ -173,7 +173,6 @@ export const useUserStore = defineStore('user', {
             this.logout()
           }
         } catch (error) {
-          console.error('Failed to validate session:', error)
           // Fallback to local validation for mock
           try {
             const user = JSON.parse(userData)
@@ -181,7 +180,6 @@ export const useUserStore = defineStore('user', {
             this.token = token
             this.isAuthenticated = true
           } catch (parseError) {
-            console.error('Failed to parse user data:', parseError)
             this.logout()
           }
         }
@@ -224,7 +222,7 @@ export const useUserStore = defineStore('user', {
         await new Promise(resolve => setTimeout(resolve, 1500))
 
         // Mock password change - in real app, this would verify current password first
-        console.log('Password changed for user:', this.user?.email)
+        // Password changed successfully
 
         return { success: true }
       } catch (error: any) {
@@ -274,15 +272,15 @@ export const useUserStore = defineStore('user', {
         if (sessionData?.user) {
           // Transform OAuth user data to our User interface
           const oauthUser: User = {
-            id: sessionData.user.id,
-            firstName: sessionData.user.firstName || sessionData.user.name?.split(' ')[0] || '',
-            lastName: sessionData.user.lastName || sessionData.user.name?.split(' ').slice(1).join(' ') || '',
-            email: sessionData.user.email,
-            avatar: sessionData.user.image || '/placeholder.png',
+            id: (sessionData.user as any).id,
+            firstName: (sessionData.user as any).firstName || (sessionData.user as any).name?.split(' ')[0] || '',
+            lastName: (sessionData.user as any).lastName || (sessionData.user as any).name?.split(' ').slice(1).join(' ') || '',
+            email: (sessionData.user as any).email,
+            avatar: (sessionData.user as any).image || '/placeholder.png',
             createdAt: new Date().toISOString(),
             lastLogin: new Date().toISOString(),
-            provider: sessionData.user.provider,
-            providerId: sessionData.user.id
+            provider: (sessionData.user as any).provider,
+            providerId: (sessionData.user as any).id
           }
 
           this.user = oauthUser
@@ -316,8 +314,6 @@ export const useUserStore = defineStore('user', {
         }
 
         // This would typically call an API to link the provider
-        console.log(`Linking ${provider} to user ${this.user?.email}`)
-        
         // Update user with provider info
         if (this.user) {
           this.user.provider = provider
@@ -346,8 +342,6 @@ export const useUserStore = defineStore('user', {
         }
 
         // This would typically call an API to unlink the provider
-        console.log(`Unlinking ${this.user.provider} from user ${this.user.email}`)
-        
         // Remove provider info from user
         if (this.user) {
           this.user.provider = undefined
