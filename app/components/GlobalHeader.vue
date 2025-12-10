@@ -9,7 +9,7 @@
       </NuxtLink>
     </div>
     
-    <div class="header-center" v-if="showSearch">
+    <div class="header-center">
       <div class="search-wrapper">
         <input
           v-model="searchQuery"
@@ -29,15 +29,39 @@
     </div>
     
     <div class="header-right">
+      <CurrencySelector />
+      <NuxtLink to="/cart" class="cart-link" aria-label="Carrito de compras">
+        <div class="cart-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span v-if="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+        </div>
+      </NuxtLink>
+      <NuxtLink v-if="user" to="/account" class="user-link" aria-label="Mi cuenta">
+        <div class="user-avatar">
+          <img v-if="user?.avatar" :src="user.avatar" :alt="userFullName" />
+          <div v-else class="avatar-placeholder">{{ userInitials }}</div>
+        </div>
+      </NuxtLink>
+      <NuxtLink v-else to="/login" class="login-link" aria-label="Iniciar sesión">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </NuxtLink>
       <ThemeToggle />
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { navigateTo } from '#app'
 import { useRoute } from 'vue-router'
+import { useCart } from '~/composables/useCart'
+import { useUser } from '~/composables/useUser'
+import CurrencySelector from '~/components/CurrencySelector.vue'
+import ThemeToggle from '~/components/ThemeToggle.vue'
 
 interface Props {
   showSearch?: boolean
@@ -48,7 +72,13 @@ withDefaults(defineProps<Props>(), {
 })
 
 const route = useRoute()
+const { cartItems } = useCart()
+const { user, userFullName, userInitials } = useUser()
 const searchQuery = ref('')
+
+const cartItemCount = computed(() => {
+  return cartItems.value?.length || 0
+})
 
 const onSearch = () => {
   if (!searchQuery.value.trim()) return
@@ -168,6 +198,94 @@ const onSearch = () => {
 
 .search-action:hover {
   color: var(--accent-primary);
+}
+
+.cart-link {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.cart-link:hover {
+  background-color: var(--bg-secondary);
+}
+
+.cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent-primary);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 10px;
+  min-width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.user-link {
+  text-decoration: none;
+  color: inherit;
+  padding: 4px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.user-link:hover {
+  background-color: var(--bg-secondary);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.login-link {
+  text-decoration: none;
+  color: inherit;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-link:hover {
+  background-color: var(--bg-secondary);
 }
 
 /* Responsive adjustments */

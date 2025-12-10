@@ -38,7 +38,6 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
 - **Multi-Currency Operations**: Real-time currency conversion with intuitive selector placement
 - **Responsive Design**: Optimized for all devices from mobile to desktop
 - **Secure Authentication**: Enterprise-grade security with multiple OAuth providers
-- **Real-time Dashboard**: Live business metrics and system monitoring
 - **Scalable Architecture**: Built with modern web technologies for growth
 - **Consistent Header System**: Unified global header across all pages with integrated search and currency controls
 
@@ -174,19 +173,31 @@ Echoo Customer Portal is a comprehensive web application that serves as the cust
 echoo-customer-portal-main/
 ├── app/                      # Main application directory
 │   ├── components/            # Reusable Vue components
-│   │   ├── BaseButton.vue    # Custom base button component
+│   │   ├── BackButton.vue     # Navigation back button
+│   │   ├── BaseButton.vue     # Custom base button component
+│   │   ├── BreadcrumbNavigation.vue # Breadcrumb navigation
+│   │   ├── CategoryGrid.vue   # Category display grid
 │   │   ├── CurrencySelector.vue # Multi-currency selector
-│   │   ├── EchooLogo.vue     # Application logo
-│   │   ├── GlobalHeader.vue   # Site-wide header
-│   │   ├── IconLogo.vue      # Icon logo variant
-│   │   ├── ProductCard.vue    # Product display card
-│   │   ├── ProductDialog.vue  # Product detail modal
-│   │   └── ThemeToggle.vue   # Dark/light theme switcher
+│   │   ├── EchooLogo.vue      # Application logo
+│   │   ├── GlobalHeader.vue    # Site-wide header
+│   │   ├── GlobalLoading.vue   # Global loading component
+│   │   ├── IconLogo.vue       # Icon logo variant
+│   │   ├── NotificationSystem.vue # Global notifications
+│   │   ├── ProductCard.vue     # Product display card
+│   │   ├── ProductDialog.vue   # Product detail modal
+│   │   ├── RecentlyViewedProducts.vue # Recently viewed products
+│   │   ├── SkipNavigation.vue  # Accessibility skip navigation
+│   │   └── ThemeToggle.vue     # Dark/light theme switcher
 │   ├── composables/          # Vue composition functions
-│   │   ├── useCart.ts       # Shopping cart logic
-│   │   ├── useProducts.ts   # Product management logic
-│   │   ├── useTheme.ts      # Theme management logic
-│   │   └── useUser.ts       # User management logic
+│   │   ├── useAnalytics.ts    # Analytics tracking
+│   │   ├── useCart.ts         # Shopping cart logic
+│   │   ├── useKeyboardNavigation.ts # Keyboard navigation
+│   │   ├── useNavigationError.ts # Navigation error handling
+│   │   ├── useNotifications.ts # Notification management
+│   │   ├── useProducts.ts     # Product management logic
+│   │   ├── useRecentlyViewed.ts # Recently viewed tracking
+│   │   ├── useTheme.ts        # Theme management logic
+│   │   └── useUser.ts         # User management logic
 │   ├── layouts/             # Page layout templates
 │   │   ├── auth.vue         # Authentication pages layout
 │   │   ├── blank.vue        # Blank layout
@@ -195,22 +206,25 @@ echoo-customer-portal-main/
 │   │   ├── account.vue      # User account management
 │   │   ├── account-settings.vue # Account settings page
 │   │   ├── cart.vue         # Shopping cart
+│   │   ├── categories.vue   # Product categories
 │   │   ├── chat.vue         # Customer support chat
 │   │   ├── checkout.vue     # Checkout process
-│   │   ├── collection.vue    # Product collections
+│   │   ├── collection.vue   # Product collections
 │   │   ├── coupons.vue      # Coupon management
 │   │   ├── home/            # Home page directory
 │   │   │   └── index.vue   # Homepage
-│   │   ├── landing.vue      # Landing page
-│   │   ├── login.vue       # User login
-│   │   ├── products.vue     # Product listing
-│   │   ├── register.vue     # User registration
-│   │   ├── setting.vue      # User settings
 │   │   ├── index.vue        # Root page
+│   │   ├── landing.vue      # Landing page
+│   │   ├── login.vue        # User login
+│   │   ├── orders.vue       # Order management
 │   │   ├── product/         # Product detail pages
 │   │   │   └── [id].vue   # Dynamic product page
-│   │   └── products/        # Product category pages
-│   │       └── categories.vue # Product categories
+│   │   ├── products.vue     # Product listing
+│   │   ├── recommendations.vue # Product recommendations
+│   │   ├── register.vue     # User registration
+│   │   ├── reviews.vue      # Product reviews
+│   │   ├── setting.vue      # User settings
+│   │   └── wishlist.vue     # User wishlist
 │   ├── services/            # API service layer
 │   │   └── apiService.ts   # Main API client
 │   ├── stores/             # Pinia state stores
@@ -235,7 +249,6 @@ echoo-customer-portal-main/
 │   ├── placeholder.png    # Default product image
 │   └── robots.txt        # SEO robots file
 ├── .gitignore            # Git ignore rules
-├── GEMINI.md            # AI integration documentation
 ├── nuxt.config.ts        # Nuxt configuration
 ├── OAUTH_SETUP.md        # OAuth setup guide
 ├── package-lock.json      # Dependency lock file
@@ -715,13 +728,18 @@ volumes:
 - [x] Shopping cart functionality
 - [x] Multi-currency support with mock data
 - [x] User authentication with OAuth
-- [x] Admin dashboard with basic metrics
 - [x] Product management system
 - [x] Order processing workflow
 - [x] Customer management
 - [x] Inventory tracking
 - [x] Responsive design implementation
 - [x] Global header system with integrated controls
+- [x] Advanced navigation components (breadcrumbs, back button)
+- [x] Accessibility features (skip navigation, keyboard navigation)
+- [x] Notification system for user feedback
+- [x] Recently viewed products tracking
+- [x] Analytics integration
+- [x] Theme switching capabilities
 
 #### 🔄 In Progress
 - [ ] Advanced search and filtering
@@ -905,7 +923,7 @@ For questions, support, or suggestions:
 
 - **GitHub Issues**: [Create an issue](https://github.com/xdfkenny/echoo-customer-portal-main/issues)
 - **Discord Community**: [Join our Discord](https://discord.gg/echoo)
-- **Email**: support@echoo.com
+- **Email**: <support@echoo.com>
 - **Documentation**: [Online docs](https://docs.echoo.com)
 
 ---

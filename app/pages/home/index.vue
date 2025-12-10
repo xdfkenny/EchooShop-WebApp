@@ -64,6 +64,49 @@
             {{ isLoading ? 'Loading...' : hasMoreProducts ? 'Load More Products' : 'All Products Loaded' }}
           </button>
         </div>
+
+        <!-- Categories Section -->
+        <CategoryGrid 
+          :categories="categoriesData" 
+          title="Shop by Category"
+          :limit="6"
+          :show-view-more="true"
+        />
+        
+        <!-- Recommendations Section -->
+        <div class="recommendations-section">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 class="section-title">Recommended for You</h2>
+              <p class="section-subtitle">Personalized suggestions based on your preferences</p>
+            </div>
+            <v-btn 
+              variant="outlined" 
+              @click="$router.push('/recommendations')"
+            >
+              View All
+            </v-btn>
+          </div>
+          
+          <div class="recommendations-grid">
+            <div 
+              v-for="item in recommendedItems" 
+              :key="item.id"
+              class="recommendation-card"
+              @click="viewRecommendation(item)"
+            >
+              <div class="recommendation-image">
+                <img :src="item.image || '/placeholder.png'" :alt="item.name" />
+                <div class="recommendation-badge">{{ item.type }}</div>
+              </div>
+              <div class="recommendation-content">
+                <h3>{{ item.name }}</h3>
+                <p class="recommendation-price">{{ formatCurrency(item.price) }}</p>
+                <div class="recommendation-reason">{{ item.reason }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   </div>
@@ -76,6 +119,7 @@ import { useCart } from '~/composables/useCart'
 import { navigateTo } from '#app'
 import CurrencySelector from '~/components/CurrencySelector.vue'
 import ProductCard from '~/components/ProductCard.vue'
+import CategoryGrid from '~/components/CategoryGrid.vue'
 
 definePageMeta({ 
   layout: 'main',
@@ -103,6 +147,40 @@ const categories = ref([
 const isLoading = ref(false)
 const currentPage = ref(1)
 const hasMoreProducts = ref(true)
+const recommendedItems = ref([
+  {
+    id: 'rec1',
+    name: 'Organic Green Tea',
+    price: 12.99,
+    image: '/placeholder.png',
+    type: 'Trending',
+    reason: 'Based on your recent views'
+  },
+  {
+    id: 'rec2',
+    name: 'Fresh Milk Pack',
+    price: 8.50,
+    image: '/placeholder.png',
+    type: 'Popular',
+    reason: 'Customers also bought'
+  },
+  {
+    id: 'rec3',
+    name: 'Chocolate Cake',
+    price: 18.99,
+    image: '/placeholder.png',
+    type: 'New',
+    reason: 'Just added to catalog'
+  },
+  {
+    id: 'rec4',
+    name: 'Instant Noodles',
+    price: 4.99,
+    image: '/placeholder.png',
+    type: 'Sale',
+    reason: 'Limited time offer'
+  }
+])
 
 // Initialize
 onMounted(async () => {
@@ -121,6 +199,17 @@ const featuredProducts = computed(() => {
     isNew: index < 2,
     discount: index === 1 ? 15 : index === 3 ? 10 : 0,
     originalPrice: index === 1 || index === 3 ? (product.prices?.retail || product.price) * 1.2 : undefined
+  }))
+})
+
+const categoriesData = computed(() => {
+  return categories.value.map(cat => ({
+    id: cat.id,
+    name: cat.name,
+    description: `Browse ${cat.name} products`,
+    image: '/placeholder.png',
+    productCount: Math.floor(Math.random() * 100) + 10,
+    status: 'active' as const
   }))
 })
 
@@ -181,6 +270,14 @@ const addToCart = (product: any) => {
 
 const browseCategory = (category: any) => {
   navigateTo(`/products/categories?category=${category.id}`)
+}
+
+const viewRecommendation = (item: any) => {
+  navigateTo(`/recommendations?item=${item.id}`)
+}
+
+const formatCurrency = (amount: number) => {
+  return currencyStore.formatAmount(amount)
 }
 </script>
 
@@ -475,5 +572,124 @@ const browseCategory = (category: any) => {
 
 .dark .currency-badge {
   background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 100%);
+}
+
+/* Recommendations Section */
+.recommendations-section {
+  margin-top: 4rem;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.recommendation-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dark .recommendation-card {
+  background: #1e293b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.recommendation-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.recommendation-image {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+}
+
+.recommendation-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.recommendation-card:hover .recommendation-image img {
+  transform: scale(1.05);
+}
+
+.recommendation-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.recommendation-content {
+  padding: 1.5rem;
+}
+
+.recommendation-content h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+}
+
+.dark .recommendation-content h3 {
+  color: #f1f5f9;
+}
+
+.recommendation-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #4f46e5;
+  margin: 0 0 0.75rem 0;
+}
+
+.recommendation-reason {
+  font-size: 0.875rem;
+  color: #64748b;
+  background: #f8fafc;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border-left: 3px solid #4f46e5;
+}
+
+.dark .recommendation-reason {
+  color: #94a3b8;
+  background: #334155;
+  border-left-color: #7c3aed;
+}
+
+/* Responsive Design for Recommendations */
+@media (max-width: 768px) {
+  .recommendations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .recommendation-image {
+    height: 140px;
+  }
+  
+  .recommendation-content {
+    padding: 1rem;
+  }
 }
 </style>

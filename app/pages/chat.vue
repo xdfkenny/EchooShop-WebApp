@@ -74,7 +74,7 @@
                 <span class="sender-name">{{ message.sender }}</span>
                 <span class="message-time">{{ formatTime(message.timestamp) }}</span>
               </div>
-              <div class="message-text">{{ message.text }}</div>
+              <div class="message-text">{{ message.text || '' }}</div>
               <div v-if="message.attachments" class="message-attachments">
                 <div 
                   v-for="attachment in message.attachments" 
@@ -306,7 +306,7 @@ function simulateAgentResponse(userMessage: string) {
       id: generateMessageId(),
       type: 'agent',
       sender: 'Support Agent',
-      text: responses[Math.floor(Math.random() * responses.length)],
+      text: responses[Math.floor(Math.random() * responses.length)] || '',
       timestamp: new Date()
     }
     

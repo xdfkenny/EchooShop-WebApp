@@ -38,7 +38,6 @@ Echoo 客户门户是一个综合性的 Web 应用程序，作为 UName ERP 系�
 - **多货币操作**：具有直观选择器位置的实时货币转换
 - **响应式设计**：从移动设备到台式机的所有设备优化
 - **安全认证**：企业级安全，支持多个 OAuth 提供商
-- **实时仪表板**：实时业务指标和系统监控
 - **可扩展架构**：基于现代 Web 技术构建，支持增长
 - **一致标题系统**：所有页面统一的全局标题，集成搜索和货币控制
 
@@ -235,7 +234,6 @@ echoo-customer-portal-main/
 │   ├── placeholder.png    # 默认产品图像
 │   └── robots.txt        # SEO 机器人文件
 ├── .gitignore            # Git 忽略规则
-├── GEMINI.md            # AI 集成文档
 ├── nuxt.config.ts        # Nuxt 配置
 ├── OAUTH_SETUP.md        # OAuth 设置指南
 ├── package-lock.json      # 依赖锁定文件
@@ -715,13 +713,18 @@ volumes:
 - [x] 购物车功能
 - [x] 使用模拟数据的多货币支持
 - [x] OAuth 用户认证
-- [x] 带基本指标的管理仪表板
 - [x] 产品管理系统
 - [x] 订单处理工作流
 - [x] 客户管理
 - [x] 库存跟踪
 - [x] 响应式设计实现
 - [x] 带集成控件的全局标题系统
+- [x] 高级导航组件（面包屑、返回按钮）
+- [x] 无障碍功能（跳过导航、键盘导航）
+- [x] 用户反馈通知系统
+- [x] 最近查看产品跟踪
+- [x] 分析集成
+- [x] 主题切换功能
 
 #### 🔄 进行中
 - [ ] 高级搜索和过滤
@@ -905,7 +908,7 @@ volumes:
 
 - **GitHub Issues**: [创建问题](https://github.com/xdfkenny/echoo-customer-portal-main/issues)
 - **Discord 社区**: [加入我们的 Discord](https://discord.gg/echoo)
-- **电子邮件**: support@echoo.com
+- **电子邮件**: <support@echoo.com>
 - **文档**: [在线文档](https://docs.echoo.com)
 
 ---

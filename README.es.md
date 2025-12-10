@@ -38,7 +38,6 @@ El Portal de Clientes Echoo es una aplicación web integral que sirve como la in
 - **Operaciones de Múltiples Monedas**: Conversión de moneda en tiempo real con selector intuitivo
 - **Diseño Responsivo**: Optimizado para todos los dispositivos desde móvil hasta escritorio
 - **Autenticación Segura**: Seguridad de nivel empresarial con múltiples proveedores OAuth
-- **Dashboard en Tiempo Real**: Métricas de negocio y monitoreo del sistema en vivo
 - **Arquitectura Escalable**: Construida con tecnologías web modernas para crecimiento
 - **Sistema de Encabezado Consistente**: Encabezado global unificado en todas las páginas con controles integrados de búsqueda y moneda
 
@@ -235,7 +234,6 @@ echoo-customer-portal-main/
 │   ├── placeholder.png    # Imagen de producto predeterminada
 │   └── robots.txt        # Archivo robots SEO
 ├── .gitignore            # Reglas de ignorado de Git
-├── GEMINI.md            # Documentación de integración IA
 ├── nuxt.config.ts        # Configuración de Nuxt
 ├── OAUTH_SETUP.md        # Guía de configuración OAuth
 ├── package-lock.json      # Archivo de bloqueo de dependencias
@@ -720,13 +718,18 @@ volumes:
 - [x] Funcionalidad de carrito de compras
 - [x] Soporte de múltiples monedas con datos de prueba
 - [x] Autenticación de usuario con OAuth
-- [x] Dashboard administrativo con métricas básicas
 - [x] Sistema de gestión de productos
 - [x] Flujo de procesamiento de pedidos
 - [x] Gestión de clientes
 - [x] Seguimiento de inventario
 - [x] Implementación de diseño responsivo
 - [x] Sistema de encabezado global con controles integrados
+- [x] Componentes de navegación avanzados (breadcrumbs, botón de retroceso)
+- [x] Características de accesibilidad (navegación por teclado, saltar navegación)
+- [x] Sistema de notificaciones para feedback de usuario
+- [x] Seguimiento de productos vistos recientemente
+- [x] Integración de analíticas
+- [x] Capacidades de cambio de tema
 
 #### 🔄 En Progreso
 - [ ] Búsqueda y filtrado avanzados
@@ -910,7 +913,7 @@ Para preguntas, soporte, o sugerencias:
 
 - **GitHub Issues**: [Crear un issue](https://github.com/xdfkenny/echoo-customer-portal-main/issues)
 - **Comunidad Discord**: [Únete a nuestro Discord](https://discord.gg/echoo)
-- **Correo**: support@echoo.com
+- **Correo**: <support@echoo.com>
 - **Documentación**: [Documentación en línea](https://docs.echoo.com)
 
 ---
