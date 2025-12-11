@@ -14,23 +14,24 @@
         </header>
 
         <form @submit.prevent="handleLogin" class="login-form">
-          <!-- Email Field -->
+          <!-- Username Field -->
           <div class="form-group">
-            <label for="email">Email Address</label>
+            <label for="username">Username</label>
             <div class="input-wrapper">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="input-icon">
-                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
               </svg>
               <input 
-                id="email"
-                v-model="form.email" 
-                type="email" 
-                placeholder="Enter your email"
-                :class="{ 'error': errors.email }"
+                id="username"
+                v-model="form.username" 
+                type="text" 
+                placeholder="Enter your username"
+                :class="{ 'error': errors.username }"
                 required
               />
             </div>
-            <span v-if="errors.email" class="error-message">{{ errors.email }}</span>
+            <span v-if="errors.username" class="error-message">{{ errors.username }}</span>
           </div>
 
           <!-- Password Field -->
@@ -223,13 +224,13 @@ const loginError = ref('')
 const isSocialLoading = ref(false)
 
 const form = reactive({
-  email: '',
+  username: '',
   password: '',
   rememberMe: false
 })
 
 const errors = reactive({
-  email: '',
+  username: '',
   password: ''
 })
 
@@ -252,13 +253,13 @@ onMounted(() => {
 })
 
 function validateForm() {
-  errors.email = ''
+  errors.username = ''
   errors.password = ''
 
-  if (!form.email) {
-    errors.email = 'Email is required'
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-    errors.email = 'Please enter a valid email address'
+  if (!form.username) {
+    errors.username = 'Username is required'
+  } else if (form.username.length < 3) {
+    errors.username = 'Username must be at least 3 characters'
   }
 
   if (!form.password) {
@@ -267,7 +268,7 @@ function validateForm() {
     errors.password = 'Password must be at least 6 characters'
   }
 
-  return !errors.email && !errors.password
+  return !errors.username && !errors.password
 }
 
 async function handleLogin() {
@@ -277,7 +278,7 @@ async function handleLogin() {
   clearError()
 
   try {
-    const result = await login(form.email, form.password, form.rememberMe)
+    const result = await login(form.username, form.password, form.rememberMe)
     
     if (result.success) {
       // Redirect to home page
@@ -299,13 +300,8 @@ async function handleSocialLogin(provider: string) {
     const result = await loginWithProvider(provider)
     
     if (result.success) {
-      if (result.redirectUrl) {
-        // Redirect to OAuth provider
-        window.location.href = result.redirectUrl
-      } else {
-        // No redirect needed, go to home
-        navigateTo('/home')
-      }
+      // OAuth login succeeded (unlikely with our implementation)
+      navigateTo('/home')
     } else {
       loginError.value = result.error || `${provider} login failed`
     }

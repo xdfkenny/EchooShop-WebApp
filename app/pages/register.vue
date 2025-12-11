@@ -11,32 +11,44 @@
         </header>
 
         <form @submit.prevent="handleRegister" class="register-form">
-          <!-- Name Fields -->
-          <div class="form-row">
-            <div class="form-group">
-              <label for="firstName">First Name</label>
+          <!-- Username Field -->
+          <div class="form-group">
+            <label for="username">Username</label>
+            <div class="input-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="input-icon">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+              </svg>
               <input 
-                id="firstName"
-                v-model="form.firstName" 
+                id="username"
+                v-model="form.username" 
                 type="text" 
-                placeholder="Enter your first name"
-                :class="{ 'error': errors.firstName }"
+                placeholder="Choose a username"
+                :class="{ 'error': errors.username }"
                 required
               />
-              <span v-if="errors.firstName" class="error-message">{{ errors.firstName }}</span>
             </div>
-            <div class="form-group">
-              <label for="lastName">Last Name</label>
+            <span v-if="errors.username" class="error-message">{{ errors.username }}</span>
+          </div>
+
+          <!-- Full Name Field -->
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <div class="input-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="input-icon">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+              </svg>
               <input 
-                id="lastName"
-                v-model="form.lastName" 
+                id="fullName"
+                v-model="form.fullName" 
                 type="text" 
-                placeholder="Enter your last name"
-                :class="{ 'error': errors.lastName }"
+                placeholder="Enter your full name"
+                :class="{ 'error': errors.fullName }"
                 required
               />
-              <span v-if="errors.lastName" class="error-message">{{ errors.lastName }}</span>
             </div>
+            <span v-if="errors.fullName" class="error-message">{{ errors.fullName }}</span>
           </div>
 
           <!-- Email Field -->
@@ -301,8 +313,8 @@ const showConfirmPassword = ref(false)
 const registerError = ref('')
 
 const form = reactive({
-  firstName: '',
-  lastName: '',
+  username: '',
+  fullName: '',
   email: '',
   password: '',
   confirmPassword: '',
@@ -312,8 +324,8 @@ const form = reactive({
 })
 
 const errors = reactive({
-  firstName: '',
-  lastName: '',
+  username: '',
+  fullName: '',
   email: '',
   password: '',
   confirmPassword: '',
@@ -328,15 +340,18 @@ function validateForm() {
 
   let isValid = true
 
-  // First Name validation
-  if (!form.firstName.trim()) {
-    errors.firstName = 'First name is required'
+  // Username validation
+  if (!form.username.trim()) {
+    errors.username = 'Username is required'
+    isValid = false
+  } else if (form.username.length < 3) {
+    errors.username = 'Username must be at least 3 characters'
     isValid = false
   }
 
-  // Last Name validation
-  if (!form.lastName.trim()) {
-    errors.lastName = 'Last name is required'
+  // Full Name validation
+  if (!form.fullName.trim()) {
+    errors.fullName = 'Full name is required'
     isValid = false
   }
 
@@ -378,7 +393,7 @@ function validateForm() {
 
   // Terms validation
   if (!form.agreeToTerms) {
-    errors.agreeToTerms = 'You must agree to the terms and conditions'
+    errors.agreeToTerms = 'You must agree to terms and conditions'
     isValid = false
   }
 
@@ -393,8 +408,8 @@ async function handleRegister() {
 
   try {
     const result = await register({
-      firstName: form.firstName,
-      lastName: form.lastName,
+      username: form.username,
+      name: form.fullName,
       email: form.email,
       password: form.password,
       phone: form.phone,

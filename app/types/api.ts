@@ -8,7 +8,7 @@ export interface AuthResponse {
 }
 
 export interface LoginCredentials {
-  email: string
+  username: string
   password: string
 }
 
@@ -17,6 +17,55 @@ export interface RegisterData {
   password: string
   name: string
   role?: string
+}
+
+// Server DTO Types
+export interface CreateCustomerDto {
+  name: string
+  email?: string
+  phone?: string
+  address?: Address
+  taxId?: string
+  creditLimit?: number
+}
+
+export interface CreateOrderDto {
+  customerId?: string
+  items: OrderItemDto[]
+  paymentMethodId?: string
+  notes?: string
+  autoComplete?: boolean
+}
+
+export interface OrderItemDto {
+  productId: string
+  quantity: number
+  unitPrice: number
+  discount?: number
+}
+
+export interface QueryProductDto {
+  page?: number
+  limit?: number
+  search?: string
+  categoryId?: string
+  barcode?: string
+}
+
+export interface SmartSearchProductDto {
+  keyword: string
+  page?: number
+  limit?: number
+  minSimilarity?: number
+}
+
+export interface QueryOrderDto {
+  page?: number
+  limit?: number
+  status?: string
+  customerId?: string
+  startDate?: string
+  endDate?: string
 }
 
 // User Types

@@ -6,7 +6,13 @@ import type {
   Customer, 
   Currency, 
   AuthResponse,
-  Permission 
+  Permission,
+  LoginCredentials,
+  CreateCustomerDto,
+  CreateOrderDto,
+  QueryProductDto,
+  SmartSearchProductDto,
+  QueryOrderDto
 } from '~/types/api'
 
 const API_BASE_URL = process.env.NUXT_PUBLIC_API_URL || 'http://localhost:3000'
@@ -91,7 +97,7 @@ class ApiService {
     }
   }
 
-  private async refreshAccessToken(): Promise<boolean> {
+  async refreshAccessToken(): Promise<boolean> {
     try {
       const response = await fetch(`${this.baseURL}/auth/refresh`, {
         method: 'POST',
@@ -120,10 +126,10 @@ class ApiService {
   }
 
   // Authentication Methods
-  async login(email: string, password: string): Promise<AuthResponse> {
+  async login(username: string, password: string): Promise<AuthResponse> {
     const response = await this.request<AuthResponse>('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ username, password }),
     })
 
     this.accessToken = response.accessToken
@@ -237,7 +243,7 @@ class ApiService {
     return this.request<Order>(`/orders/${orderId}`)
   }
 
-  async createOrder(orderData: Partial<Order>): Promise<Order> {
+  async createOrder(orderData: CreateOrderDto): Promise<Order> {
     return this.request<Order>('/orders', {
       method: 'POST',
       body: JSON.stringify(orderData),
