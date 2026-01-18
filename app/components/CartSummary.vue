@@ -2,18 +2,18 @@
   <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
     <div class="space-y-3">
       <div class="flex justify-between text-sm">
-        <span class="text-gray-500">Subtotal</span>
+        <span class="text-gray-500">{{ $t('cart.subtotal') }}</span>
         <PriceDisplay :price="subtotal" currency="USD" />
       </div>
       
       <div class="flex justify-between text-sm">
-        <span class="text-gray-500">Estimated Tax</span>
+        <span class="text-gray-500">{{ $t('cart.tax') }}</span>
         <PriceDisplay :price="tax" currency="USD" />
       </div>
       
       <div class="border-t border-gray-100 pt-3">
         <div class="flex justify-between font-semibold">
-          <span class="text-gray-900">Total</span>
+          <span class="text-gray-900">{{ $t('cart.total') }}</span>
           <PriceDisplay :price="total" currency="USD" class="text-lg" />
         </div>
       </div>
@@ -23,14 +23,14 @@
       class="w-full mt-4 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors active:scale-[0.98]"
       @click="router.push('/checkout')"
     >
-      Proceed to Checkout
+      {{ $t('cart.checkout') }}
     </button>
     
     <button 
       class="w-full mt-2 py-2 text-gray-500 text-sm hover:text-gray-700 transition-colors"
       @click="$emit('clear')"
     >
-      Clear Cart
+      {{ $t('cart.clear') }}
     </button>
   </div>
 </template>

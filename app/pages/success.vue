@@ -15,23 +15,23 @@
         <!-- Cash Payment Badge -->
         <div v-if="isCash" class="flex items-center gap-2 bg-amber-50 text-amber-700 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-amber-100 animate-bounce-slow">
             <Icon name="lucide:coins" class="w-5 h-5" />
-            <span>Pay in Cash / Efectivo</span>
+            <span>{{ $t('success.cash_badge') }}</span>
             <Icon name="lucide:banknote" class="w-5 h-5" />
         </div>
 
         <!-- Pago Movil Payment Badge -->
         <div v-if="isPagoMovil" class="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-indigo-100 animate-bounce-slow">
             <Icon name="lucide:smartphone" class="w-5 h-5" />
-            <span>Pago Móvil Verified</span>
+            <span>{{ $t('success.pago_movil_badge') }}</span>
             <Icon name="lucide:check-circle" class="w-5 h-5" />
         </div>
 
-        <h1 class="text-2xl font-bold text-slate-900 mb-2">Order Confirmed!</h1>
-        <p class="text-slate-500 text-sm mb-8">Thank you for your purchase.</p>
+        <h1 class="text-2xl font-bold text-slate-900 mb-2">{{ $t('success.confirmed') }}</h1>
+        <p class="text-slate-500 text-sm mb-8">{{ $t('success.thanks') }}</p>
 
         <!-- Order ID Card -->
         <div class="w-full bg-slate-50 rounded-2xl p-6 border border-slate-200 mb-6 flex flex-col items-center">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">Order ID</span>
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{{ $t('success.order_id') }}</span>
             <span class="text-xl font-mono font-bold text-slate-800 tracking-wider mb-6">#{{ orderId }}</span>
             
             <!-- QR Code -->
@@ -48,7 +48,7 @@
         <div class="bg-indigo-50 text-indigo-900 text-xs font-medium px-4 py-3 rounded-xl flex items-start gap-2 text-left mb-8">
             <Icon name="lucide:info" class="w-4 h-4 mt-0.5 shrink-0" />
             <p>
-                Please <b>take a screenshot</b> of this QR code. You will need to present it to the cashier to pick up your products.
+                {{ $t('success.info') }}
             </p>
         </div>
 
@@ -56,7 +56,7 @@
             to="/" 
             class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold shadow-lg hover:bg-slate-800 transition-colors active:scale-95 flex items-center justify-center gap-2"
         >
-            <span>Back to Home</span>
+            <span>{{ $t('success.back') }}</span>
         </NuxtLink>
 
     </div>

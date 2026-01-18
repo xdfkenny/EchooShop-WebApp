@@ -11,10 +11,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, h, resolveComponent } from 'vue'
+import { ref, h, resolveComponent, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
+const { t } = useI18n()
 const Icon = resolveComponent('Icon')
 
 const products = ref([
@@ -68,26 +70,26 @@ const products = ref([
   }
 ])
 
-const dockItems = [
+const dockItems = computed(() => [
   {
     icon: () => h(Icon, { name: 'lucide:home', class: 'w-6 h-6 text-gray-700 dark:text-gray-200' }),
-    label: 'Home',
+    label: t('nav.home'),
     onClick: () => router.push('/')
   },
   {
     icon: () => h(Icon, { name: 'lucide:shopping-cart', class: 'w-6 h-6 text-gray-700 dark:text-gray-200' }),
-    label: 'Cart',
+    label: t('nav.cart'),
     onClick: () => router.push('/cart')
   },
   {
     icon: () => h(Icon, { name: 'lucide:heart', class: 'w-6 h-6 text-gray-700 dark:text-gray-200' }),
-    label: 'Favorites',
+    label: t('nav.favorites'),
     onClick: () => router.push('/favorites')
   },
   {
     icon: () => h(Icon, { name: 'lucide:user', class: 'w-6 h-6 text-gray-700 dark:text-gray-200' }),
-    label: 'User',
+    label: t('nav.user'),
     onClick: () => router.push('/user')
   }
-]
+])
 </script>
