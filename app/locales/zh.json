@@ -1,0 +1,58 @@
+{
+    "welcome": {
+        "title": "欢迎",
+        "subtitle": "来到 ECHOOSHOP",
+        "enter": "进入商店",
+        "quality": "优质品",
+        "prices": "最优价格"
+    },
+    "nav": {
+        "home": "首页",
+        "cart": "购物车",
+        "favorites": "收藏",
+        "user": "用户"
+    },
+    "product": {
+        "add": "加入购物车",
+        "added": "已添加"
+    },
+    "cart": {
+        "title": "购物车",
+        "subtotal": "小计",
+        "tax": "预计税费",
+        "total": "总计",
+        "checkout": "去结账",
+        "clear": "清空购物车",
+        "empty": "购物车是空的"
+    },
+    "checkout": {
+        "title": "结账",
+        "summary": "订单摘要",
+        "contact": "联系信息",
+        "name": "全名",
+        "email": "电子邮件",
+        "whatsapp": "WhatsApp 号码",
+        "cedula": "身份证 (ID)",
+        "address": "收货地址",
+        "method": "支付方式",
+        "pago_movil": "移动支付 (Pago Móvil)",
+        "cash": "现金",
+        "bank": "银行",
+        "phone": "电话号码",
+        "upload": "上传收据照片",
+        "uploaded": "凭证已上传",
+        "cash_note": "请在送货时准备好确切金额。",
+        "confirm": "确认订单",
+        "processing": "处理中..."
+    },
+    "success": {
+        "confirmed": "订单已确认！",
+        "thanks": "感谢您的购买。",
+        "order_id": "订单 ID",
+        "info": "请截屏保存此二维码。您需要向收银员出示它以提取您的商品。",
+        "back": "返回首页",
+        "cash_badge": "现金支付",
+        "pago_movil_badge": "已收到移动支付"
+    },
+    "search": "搜索商品..."
+}

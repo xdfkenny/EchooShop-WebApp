@@ -18,10 +18,10 @@
         
         <!-- Typography -->
         <h1 class="text-6xl font-black tracking-tighter text-slate-900 dark:text-white mb-2 animate-fade-in-down">
-          WELCOME
+          {{ $t('welcome.title') }}
         </h1>
         <p class="text-slate-500 dark:text-slate-400 font-medium tracking-wide mb-12 animate-fade-in-up">
-          TO ECHOOSHOP
+          {{ $t('welcome.subtitle') }}
         </p>
 
         <!-- Center Visual -->
@@ -73,11 +73,11 @@
             <!-- Floating Badges -->
             <div class="absolute top-0 right-0 transform translate-x-4 -translate-y-4 bg-white dark:bg-slate-800 shadow-xl rounded-full px-4 py-2 flex items-center gap-1 animate-bounce-slow border border-slate-100 dark:border-slate-700">
                 <Icon name="lucide:check-circle" class="w-4 h-4 text-green-500" />
-                <span class="text-xs font-bold text-slate-800 dark:text-white">Good Quality</span>
+                <span class="text-xs font-bold text-slate-800 dark:text-white">{{ $t('welcome.quality') }}</span>
             </div>
              <div class="absolute bottom-10 left-[-20px] bg-white dark:bg-slate-800 shadow-xl rounded-full px-4 py-2 flex items-center gap-1 animate-bounce-slower border border-slate-100 dark:border-slate-700">
                 <Icon name="lucide:tag" class="w-4 h-4 text-indigo-500" />
-                <span class="text-xs font-bold text-slate-800 dark:text-white">Best Prices</span>
+                <span class="text-xs font-bold text-slate-800 dark:text-white">{{ $t('welcome.prices') }}</span>
             </div>
         </div>
 
@@ -86,7 +86,7 @@
             @click="enterStore"
             class="group relative w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full py-4 text-lg font-bold shadow-2xl hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-95 flex items-center justify-center gap-3"
         >
-            <span>Enter Store</span>
+            <span>{{ $t('welcome.enter') }}</span>
             <div class="bg-white/20 dark:bg-slate-900/10 rounded-full w-8 h-8 flex items-center justify-center">
                 <Icon name="lucide:arrow-right" class="w-5 h-5" />
             </div>

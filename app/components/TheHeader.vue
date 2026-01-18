@@ -8,7 +8,7 @@
       <el-autocomplete
         v-model="state"
         :fetch-suggestions="querySearch"
-        placeholder="Search products..."
+        :placeholder="$t('search')"
         class="w-full"
         @select="handleSelect"
       >
@@ -19,8 +19,24 @@
     </div>
     <div class="flex-1" v-else></div>
 
-    <div class="ml-2 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100">
-        <Icon name="material-symbols:person" class="w-6 h-6 text-black" />
+    <div class="flex items-center gap-2">
+         <!-- Language Switcher -->
+         <el-dropdown trigger="click" @command="handleCommand">
+            <span class="el-dropdown-link flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 cursor-pointer">
+                 <Icon name="lucide:globe" class="w-5 h-5 text-gray-600" />
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="es">🇪🇸 Español</el-dropdown-item>
+                <el-dropdown-item command="en">🇺🇸 English</el-dropdown-item>
+                <el-dropdown-item command="zh">🇨🇳 中文</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100">
+            <Icon name="material-symbols:person" class="w-6 h-6 text-black" />
+        </div>
     </div>
   </header>
   <div class="h-[1px] bg-gray-100 w-full mb-4"></div>
@@ -28,6 +44,13 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { locale } = useI18n()
+
+const handleCommand = (command: string) => {
+    locale.value = command
+}
 
 const props = defineProps({
   showSearch: {
