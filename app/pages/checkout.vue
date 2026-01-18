@@ -1,0 +1,234 @@
+<template>
+  <div class="min-h-screen bg-gray-50 pb-32">
+    <!-- Header -->
+    <header class="bg-white sticky top-0 z-40 border-b border-gray-100 px-4 py-4 flex items-center gap-4">
+      <button @click="router.back()" class="p-2 -ml-2 hover:bg-gray-100 rounded-full transition-colors">
+        <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900" />
+      </button>
+      <h1 class="text-lg font-bold text-gray-900">Checkout</h1>
+    </header>
+
+    <div class="container mx-auto max-w-lg px-4 py-6 space-y-6">
+      
+      <!-- Order Summary -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+        <h2 class="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-wider">Order Summary</h2>
+        <div class="space-y-4">
+          <div v-for="item in cartItems" :key="item.id" class="flex gap-4">
+            <img :src="item.image || '/placeholder.png'" class="w-16 h-16 rounded-lg object-cover bg-gray-50" />
+            <div class="flex-1">
+              <h3 class="text-sm font-medium text-gray-900 line-clamp-1">{{ item.name }}</h3>
+              <p class="text-xs text-gray-500 mt-1">Qty: {{ item.quantity }}</p>
+              <PriceDisplay :price="item.price * item.quantity" currency="USD" class="text-sm font-medium mt-1" />
+            </div>
+          </div>
+          
+          <div class="border-t border-gray-100 pt-4 mt-4 space-y-2">
+            <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Subtotal</span>
+                <PriceDisplay :price="cartTotal" currency="USD" />
+            </div>
+            <div class="flex justify-between text-base font-bold">
+                <span class="text-gray-900">Total</span>
+                <PriceDisplay :price="totalWithTax" currency="USD" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Info -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-4">
+        <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Contact Info</h2>
+        <div class="space-y-3">
+             <div>
+                <label class="block text-xs font-medium text-gray-700 mb-1">Full Name</label>
+                <input v-model="form.name" type="text" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="John Doe" />
+             </div>
+             <div>
+                <label class="block text-xs font-medium text-gray-700 mb-1">Email</label>
+                <input v-model="form.email" type="email" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="john@example.com" />
+             </div>
+             <div>
+                <label class="block text-xs font-medium text-gray-700 mb-1">Cédula (ID)</label>
+                <input v-model="form.cedula" type="text" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="V-12345678" />
+             </div>
+             <div>
+                <label class="block text-xs font-medium text-gray-700 mb-1">WhatsApp Number</label>
+                <input v-model="form.whatsapp" type="tel" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="+58 412 1234567" />
+             </div>
+             <div>
+                <label class="block text-xs font-medium text-gray-700 mb-1">Delivery Address</label>
+                <textarea v-model="form.address" rows="2" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 text-sm resize-none" placeholder="Av. Principal, Edif. Blue, Piso 1, Apt 1A"></textarea>
+             </div>
+        </div>
+      </section>
+
+      <!-- Payment Method -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-semibold text-gray-500 px-1 uppercase tracking-wider">Payment Method</h2>
+        
+        <!-- Pago Móvil Option -->
+        <div 
+            @click="paymentMethod = 'pago_movil'"
+            class="bg-white rounded-2xl p-4 shadow-sm border transaction-all cursor-pointer relative overflow-hidden"
+            :class="paymentMethod === 'pago_movil' ? 'border-indigo-500 ring-1 ring-indigo-500' : 'border-gray-100'"
+        >
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-5 h-5 rounded-full border flex items-center justify-center transition-colors"
+                     :class="paymentMethod === 'pago_movil' ? 'border-indigo-600 bg-indigo-600' : 'border-gray-300'"
+                >
+                    <div class="w-2 h-2 bg-white rounded-full"></div>
+                </div>
+                <span class="font-medium text-gray-900">Pago Móvil</span>
+            </div>
+            
+            <div v-if="paymentMethod === 'pago_movil'" class="mt-4 space-y-4 pl-8 border-l-2 border-indigo-100 ml-2 animate-fade-in">
+                 <div class="bg-gray-50 rounded-xl p-3 text-sm space-y-1 text-gray-700">
+                    <p class="font-bold text-gray-900 mb-2">Payment Details:</p>
+                    <p><span class="font-medium">Bank:</span> Mercantil (0105)</p>
+                    <p><span class="font-medium">Phone:</span> 0414-123-4567</p>
+                    <p><span class="font-medium">ID (Cédula):</span> V-12.345.678</p>
+                    <p><span class="font-medium">Ref:</span> Payment Receipt</p>
+                 </div>
+
+                 <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-2">Upload Payment Proof</label>
+                    <div class="relative">
+                        <input 
+                            type="file" 
+                            accept="image/*" 
+                            @change="handleFileUpload"
+                            class="hidden" 
+                            id="payment-proof"
+                        />
+                        <label 
+                            for="payment-proof" 
+                            class="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50 transition-all group"
+                            :class="{'border-green-500 bg-green-50': form.paymentProof}"
+                        >
+                            <Icon 
+                                :name="form.paymentProof ? 'lucide:check-circle' : 'lucide:upload'" 
+                                class="w-5 h-5 text-gray-400 group-hover:text-indigo-600" 
+                                :class="{'text-green-600': form.paymentProof}"
+                            />
+                            <span 
+                                class="text-sm font-medium text-gray-600 group-hover:text-indigo-700"
+                                :class="{'text-green-700': form.paymentProof}"
+                            >
+                                {{ form.paymentProof ? 'Proof Uploaded' : 'Upload Receipt Photo' }}
+                            </span>
+                        </label>
+                    </div>
+                 </div>
+            </div>
+        </div>
+
+        <!-- Efectivo Option -->
+        <div 
+            @click="paymentMethod = 'cash'"
+            class="bg-white rounded-2xl p-4 shadow-sm border transaction-all cursor-pointer relative overflow-hidden"
+            :class="paymentMethod === 'cash' ? 'border-indigo-500 ring-1 ring-indigo-500' : 'border-gray-100'"
+        >
+             <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-full border flex items-center justify-center transition-colors"
+                     :class="paymentMethod === 'cash' ? 'border-indigo-600 bg-indigo-600' : 'border-gray-300'"
+                >
+                    <div class="w-2 h-2 bg-white rounded-full"></div>
+                </div>
+                <span class="font-medium text-gray-900">Efectivo (Cash)</span>
+            </div>
+             <div v-if="paymentMethod === 'cash'" class="mt-4 pl-8 ml-2 text-sm text-gray-600 animate-fade-in">
+                Please have the exact amount ready upon delivery.
+            </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Bottom Action -->
+    <div class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-100 p-4 pb-8 z-50">
+        <div class="container mx-auto max-w-lg">
+             <button 
+                @click="confirmOrder"
+                :disabled="!isValid || isProcessing"
+                class="w-full py-4 bg-slate-900 text-white rounded-full font-bold shadow-lg hover:bg-slate-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+                <span v-if="isProcessing">Processing...</span>
+                <span v-else>Confirm Order</span>
+                <Icon v-if="!isProcessing" name="lucide:check" class="w-5 h-5" />
+            </button>
+        </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+const { cartItems, cartTotal, clearCart } = useCart()
+
+// Redirect if empty
+if (cartItems.value.length === 0) {
+    router.push('/cart')
+}
+
+const TAX_RATE = 0.08
+const totalWithTax = computed(() => cartTotal.value * (1 + TAX_RATE))
+
+const paymentMethod = ref<'pago_movil' | 'cash'>('pago_movil')
+const isProcessing = ref(false)
+
+const form = ref({
+    name: '',
+    email: '',
+    whatsapp: '',
+    cedula: '',
+    address: '',
+    paymentProof: null as File | null
+})
+
+const handleFileUpload = (event: Event) => {
+    const target = event.target as HTMLInputElement
+    if (target.files && target.files[0]) {
+        form.value.paymentProof = target.files[0]
+    }
+}
+
+const isValid = computed(() => {
+    // Basic contact info check
+    if (!form.value.name || !form.value.email || !form.value.whatsapp || !form.value.cedula || !form.value.address) {
+        return false
+    }
+    
+    // Payment specific check
+    if (paymentMethod.value === 'pago_movil') {
+        return !!form.value.paymentProof
+    }
+    
+    return true
+})
+
+const confirmOrder = async () => {
+    isProcessing.value = true
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 2000))
+    
+    // clearCart() // Optional: Clear cart here or let user see it one last time? Usually clear.
+    clearCart()
+    router.push({ path: '/success', query: { method: paymentMethod.value } })
+}
+</script>
+
+<style scoped>
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>

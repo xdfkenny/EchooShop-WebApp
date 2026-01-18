@@ -4,48 +4,36 @@ import { defineNuxtConfig } from 'nuxt/config'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  
-  // Add middleware directory
+
   srcDir: 'app',
   modules: [
     '@nuxtjs/tailwindcss',
     '@nuxt/icon',
-    '@pinia/nuxt',
-    'pinia-plugin-persistedstate/nuxt',
-    'vuetify-nuxt-module',
     '@vueuse/nuxt',
-    '@nuxtjs/device',
     '@nuxt/image',
-    '@sidebase/nuxt-auth'
+    '@element-plus/nuxt'
   ],
-  auth: {
-    origin: process.env.NUXT_AUTH_ORIGIN || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
-    isEnabled: true,
-    disableServerSideAuth: false,
-    originEnvKey: 'NUXT_AUTH_ORIGIN',
-    baseURL: process.env.AUTH_ORIGIN || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}/api/auth` : 'http://localhost:3000/api/auth'),
-    provider: {
-      type: 'authjs'
+
+  css: ['~/assets/css/main.css'],
+
+  app: {
+    head: {
+      title: 'Echoo | Premium Digital Platform',
+      meta: [
+        { name: 'description', content: 'Modern, high-performance digital platform for the next generation of businesses.' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap' }
+      ]
     }
   },
-  css: [],
-  runtimeConfig: {
-    // Private keys (only available on server-side)
-    authSecret: process.env.AUTH_SECRET || 'dev-secret-key',
-    googleClientId: process.env.GOOGLE_CLIENT_ID || '',
-    googleClientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
-    githubClientId: process.env.GITHUB_CLIENT_ID || '',
-    githubClientSecret: process.env.GITHUB_CLIENT_SECRET || '',
-    facebookClientId: process.env.FACEBOOK_CLIENT_ID || '',
-    facebookClientSecret: process.env.FACEBOOK_CLIENT_SECRET || '',
 
+  runtimeConfig: {
     public: {
-      // Public keys (exposed to client-side)
-      authUrl: process.env.AUTH_URL || 'http://localhost:3000/api/auth',
-      authOrigin: process.env.AUTH_ORIGIN || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
-      googleClientId: process.env.GOOGLE_CLIENT_ID || '',
-      githubClientId: process.env.GITHUB_CLIENT_ID || '',
-      facebookClientId: process.env.FACEBOOK_CLIENT_ID || ''
+      appName: 'Echoo'
     }
   }
 })
