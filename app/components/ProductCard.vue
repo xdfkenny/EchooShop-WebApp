@@ -1,5 +1,8 @@
 <template>
-  <div class="bg-white rounded-lg overflow-hidden shadow-sm mb-4">
+  <NuxtLink 
+    :to="localePath(`/product/${product.id}`)"
+    class="bg-white rounded-lg overflow-hidden shadow-sm mb-4 block hover:shadow-md transition-shadow"
+  >
     <div class="relative w-full aspect-[4/5]">
       <img
         :src="product.image || '/placeholder.png'"
@@ -26,7 +29,7 @@
             />
           </button>
           <button 
-            @click="handleAddToCart"
+            @click.stop="handleAddToCart"
             class="w-8 h-8 flex items-center justify-center bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-colors active:scale-95"
             aria-label="Add to cart"
           >
@@ -35,7 +38,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </NuxtLink>
 </template>
 
 
@@ -60,6 +63,7 @@ const props = defineProps({
 
 const { addToCart } = useCart()
 const { isFavorite, addToFavorites, removeFromFavorites } = useFavorites()
+const localePath = useLocalePath()
 
 const isFav = computed(() => isFavorite(props.product.id))
 

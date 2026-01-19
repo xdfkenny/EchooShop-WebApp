@@ -29,7 +29,13 @@
       </div>
 
       <div v-else class="space-y-4">
-        <div v-for="order in orders" :key="order.id" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+        <!-- Link each order card to the success page -->
+        <NuxtLink 
+            v-for="order in orders" 
+            :key="order.id" 
+            :to="{ path: '/success', query: { method: order.method || 'cash', orderId: order.id } }"
+            class="block bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:border-indigo-100 transition-colors"
+        >
           <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-50">
              <div>
                 <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-0.5">Order ID</p>
@@ -63,7 +69,7 @@
              <span class="text-sm text-gray-500">Total Amount</span>
              <PriceDisplay :price="calculateTotal(order.cart)" currency="USD" class="text-lg font-bold text-indigo-600" />
           </div>
-        </div>
+        </NuxtLink>
       </div>
 
     </div>
