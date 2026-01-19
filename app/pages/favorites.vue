@@ -3,7 +3,7 @@
     <TheHeader :hide-logo="true" :hide-user-icon="true" />
     
     <div class="w-full max-w-lg mx-auto px-4 mt-6">
-      <h1 class="text-2xl font-bold mb-6 mt-4">{{ $t('nav.favorites') }}</h1>
+
 
       <div v-if="favorites.length === 0" class="flex flex-col items-center justify-center py-12 text-center">
         <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">

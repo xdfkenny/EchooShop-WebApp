@@ -13,9 +13,12 @@
         {{ $t('user_profile.settings') }}
       </button>
       
-      <button class="w-full py-3 px-4 bg-gray-50 text-gray-900 rounded-xl text-sm font-medium hover:bg-gray-100 transition-colors flex items-center justify-center gap-2">
-        <Icon name="lucide:credit-card" class="w-4 h-4" />
-        {{ $t('user_profile.payment_methods') }}
+      <button 
+        @click="router.push(localePath('/orders'))"
+        class="w-full py-3 px-4 bg-gray-50 text-gray-900 rounded-xl text-sm font-medium hover:bg-gray-100 transition-colors flex items-center justify-center gap-2"
+      >
+        <Icon name="lucide:history" class="w-4 h-4" />
+        {{ $t('user_profile.order_history') }}
       </button>
       
       <button class="w-full py-3 px-4 bg-red-50 text-red-600 rounded-xl text-sm font-medium hover:bg-red-100 transition-colors mt-4">
@@ -24,3 +27,9 @@
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { useRouter } from 'vue-router'
+const router = useRouter()
+const localePath = useLocalePath()
+</script>

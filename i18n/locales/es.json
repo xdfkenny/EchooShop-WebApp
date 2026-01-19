@@ -63,7 +63,7 @@
     "search": "Buscar productos...",
     "user_profile": {
         "settings": "Configuración",
-        "payment_methods": "Métodos de Pago",
+        "order_history": "Historial de Pedidos",
         "sign_out": "Cerrar Sesión"
     }
 }

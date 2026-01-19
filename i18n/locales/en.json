@@ -63,7 +63,7 @@
     "search": "Search products...",
     "user_profile": {
         "settings": "Settings",
-        "payment_methods": "Payment Methods",
+        "order_history": "Order History",
         "sign_out": "Sign Out"
     }
 }

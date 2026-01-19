@@ -63,7 +63,7 @@
     "search": "搜索商品...",
     "user_profile": {
         "settings": "设置",
-        "payment_methods": "支付方式",
+        "order_history": "订单历史",
         "sign_out": "退出登录"
     }
 }
