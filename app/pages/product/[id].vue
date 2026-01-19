@@ -104,7 +104,7 @@ const route = useRoute()
 const router = useRouter()
 const id = route.params.id
 
-const { data: product, pending } = await useFetch(`/api/products/${id}`)
+const { data: product, pending } = await useFetch<any>(`/api/products/${id}`)
 
 const { addToCart } = useCart()
 const { isFavorite, addToFavorites, removeFromFavorites } = useFavorites()

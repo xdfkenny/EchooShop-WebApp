@@ -92,9 +92,15 @@ const orderId = computed(() => {
 
 // Validate order against server
 const { data: orderData, error: orderError, pending } = useAsyncData(
-    () => (orderId.value ? `/api/orders/${orderId.value}` : null),
-    () => $fetch(`/api/orders/${orderId.value}`).catch(() => null),
-    { immediate: !!orderId.value }
+    'order-details',
+    async () => {
+        if (!orderId.value) return null
+        return await $fetch(`/api/orders/${orderId.value}` as string)
+    },
+    { 
+        immediate: !!orderId.value,
+        watch: [orderId]
+    }
 )
 
 // Detect payment method anomaly: compare method in query vs server record

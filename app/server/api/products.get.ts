@@ -1,4 +1,4 @@
-import { getProducts } from '../../utils/products'
+import { getProducts } from '../utils/products'
 
 export default defineEventHandler((event) => {
   const query = getQuery(event)

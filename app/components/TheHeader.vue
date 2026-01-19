@@ -78,22 +78,26 @@ const props = defineProps({
   }
 })
 
+// Fix type to be compatible with Element Plus autocomplete
+type AutocompleteData = { link: string; value: string }[]
+type FetchSuggestions = (queryString: string, cb: (data: AutocompleteData) => void) => void | Promise<AutocompleteData | void>
+
 const state = ref('')
 
-const { $fetch } = useNuxtApp()
-
-const querySearch = async (queryString: string, cb: any) => {
+// Use global $fetch instead of destructuring from useNuxtApp
+const querySearch = (queryString: string, cb: any) => {
   if (!queryString || queryString.trim().length === 0) {
     cb([])
     return
   }
-  try {
-    const res = await $fetch('/api/products', { params: { q: queryString } })
-    const mapped = (res || []).map((p: any) => ({ value: p.name, link: `/product/${p.id}` }))
-    cb(mapped)
-  } catch (e) {
-    cb([])
-  }
+  $fetch('/api/products', { params: { q: queryString } })
+    .then((res: any) => {
+      const mapped = (res || []).map((p: any) => ({ value: p.name, link: `/product/${p.id}` }))
+      cb(mapped)
+    })
+    .catch(() => {
+      cb([])
+    })
 }
 
 const handleSelect = (item: any) => {
