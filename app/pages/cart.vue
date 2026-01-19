@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen bg-gray-50 pb-32">
+    <TheHeader :show-search="false" :hide-logo="true" :hide-user-icon="true" />
     
     <div class="container mx-auto max-w-lg px-4 py-6">
-      <h1 class="text-2xl font-bold text-gray-900 mb-6">{{ $t('cart.title') }}</h1>
       
       <!-- Cart Items -->
       <div v-if="cartItems.length > 0" class="space-y-3 mb-6">

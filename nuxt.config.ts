@@ -22,14 +22,15 @@ export default defineNuxtConfig({
       { code: 'zh', name: '中文', file: 'zh.json' }
     ],
     defaultLocale: 'es',
-    lazy: true,
-    langDir: 'locales', // Relative to srcDir (app/)
+    lazy: false,
+    langDir: 'locales',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'i18n_redirected',
-      redirectOn: 'root',  // recommended
-    }
+      redirectOn: 'root',
+    },
+    debug: false,
   },
 
   css: ['~/assets/css/main.css'],
