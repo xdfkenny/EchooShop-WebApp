@@ -35,7 +35,7 @@
           </el-dropdown>
 
         <div class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100" v-if="!hideUserIcon">
-            <Icon name="material-symbols:person" class="w-6 h-6 text-black" />
+            <Icon name="lucide:user" class="w-6 h-6 text-black" />
         </div>
     </div>
   </header>

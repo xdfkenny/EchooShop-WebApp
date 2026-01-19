@@ -6,13 +6,13 @@
   >
     <Icon 
       v-if="isDark" 
-      name="ph:sun-bold" 
+      name="lucide:sun" 
       class="text-amber-400"
       size="20" 
     />
     <Icon 
       v-else 
-      name="ph:moon-bold" 
+      name="lucide:moon" 
       class="text-indigo-600"
       size="20" 
     />
