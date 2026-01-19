@@ -29,6 +29,12 @@ export function createOrder(payload: any) {
         console.log(`  - ${it.name} x${it.quantity} @ ${it.price}`)
       }
     }
+    if (record.paymentProof) {
+      console.log('Payment Proof:')
+      console.log('  Filename:', record.paymentProof.filename)
+      console.log('  Type:', record.paymentProof.type)
+      console.log('  Size:', record.paymentProof.size, 'bytes')
+    }
     console.log('-------------------------')
   } catch (e) {
     console.error('Failed to log order details', e)

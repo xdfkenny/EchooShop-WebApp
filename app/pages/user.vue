@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen bg-white pb-24">
+    <TheHeader :show-search="false" :hide-logo="true" :hide-user-icon="true" />
     
     <div class="w-full max-w-lg mx-auto px-4 flex flex-col items-center mt-6">
-      <h1 class="text-2xl font-bold mb-6 self-start">Your Profile</h1>
       <UserProfile />
     </div>
 

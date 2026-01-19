@@ -215,21 +215,25 @@ const confirmOrder = async () => {
     isProcessing.value = true
 
     try {
-        // Create order on the server so the id is authoritative
-        const payload = {
-            method: paymentMethod.value,
-            cart: cartItems.value || [],
-            customer: {
-                name: form.value.name,
-                email: form.value.email,
-                whatsapp: form.value.whatsapp,
-                cedula: form.value.cedula,
-                address: form.value.address
-            },
-            paymentProof: !!form.value.paymentProof
+        const formData = new FormData()
+        formData.append('method', paymentMethod.value)
+        formData.append('cart', JSON.stringify(cartItems.value || []))
+        formData.append('customer', JSON.stringify({
+            name: form.value.name,
+            email: form.value.email,
+            whatsapp: form.value.whatsapp,
+            cedula: form.value.cedula,
+            address: form.value.address
+        }))
+
+        if (paymentMethod.value === 'pago_movil' && form.value.paymentProof) {
+            formData.append('paymentProof', form.value.paymentProof)
         }
 
-        const res = await $fetch('/api/orders', { method: 'POST', body: payload })
+        const res = await $fetch('/api/orders', { 
+            method: 'POST', 
+            body: formData 
+        })
         const orderId = (res as any).id
 
         clearCart()
