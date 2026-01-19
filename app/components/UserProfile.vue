@@ -10,16 +10,16 @@
     <div class="space-y-3">
       <button class="w-full py-3 px-4 bg-gray-50 text-gray-900 rounded-xl text-sm font-medium hover:bg-gray-100 transition-colors flex items-center justify-center gap-2">
         <Icon name="lucide:settings" class="w-4 h-4" />
-        Settings
+        {{ $t('user_profile.settings') }}
       </button>
       
       <button class="w-full py-3 px-4 bg-gray-50 text-gray-900 rounded-xl text-sm font-medium hover:bg-gray-100 transition-colors flex items-center justify-center gap-2">
         <Icon name="lucide:credit-card" class="w-4 h-4" />
-        Payment Methods
+        {{ $t('user_profile.payment_methods') }}
       </button>
       
       <button class="w-full py-3 px-4 bg-red-50 text-red-600 rounded-xl text-sm font-medium hover:bg-red-100 transition-colors mt-4">
-        Sign Out
+        {{ $t('user_profile.sign_out') }}
       </button>
     </div>
   </div>

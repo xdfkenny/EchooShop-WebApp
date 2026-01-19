@@ -60,5 +60,10 @@
         "cash_badge": "Pagar en Efectivo",
         "pago_movil_badge": "Pago Móvil Recibido"
     },
-    "search": "Buscar productos..."
+    "search": "Buscar productos...",
+    "user_profile": {
+        "settings": "Configuración",
+        "payment_methods": "Métodos de Pago",
+        "sign_out": "Cerrar Sesión"
+    }
 }

@@ -46,11 +46,20 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useNuxtApp } from '#app'
+import { useRouter } from 'vue-router'
+
 
 const { locale } = useI18n()
+const switchLocalePath = useSwitchLocalePath()
+const router = useRouter()
 
 const handleCommand = (command: string) => {
-    locale.value = command
+    // router.push(switchLocalePath(command))
+    // switchLocalePath might return a promise or string depending on version, usually string in Nuxt 3 i18n
+    const path = switchLocalePath(command as any)
+    if (path) {
+      router.push(path)
+    }
 }
 
 const props = defineProps({
