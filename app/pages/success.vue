@@ -111,6 +111,18 @@ const paymentMethodMismatch = computed(() => {
 
 // Only consider the order valid when server confirms it and payment method matches
 const hasOrderId = computed(() => !!orderData.value && !paymentMethodMismatch.value)
+
+// Save order to history cookie
+if (import.meta.client) {
+    watch(hasOrderId, (valid) => {
+        if (valid && orderId.value) {
+            const ordersCookie = useCookie<string[]>('echoo_orders', { default: () => [] })
+            if (!ordersCookie.value.includes(orderId.value)) {
+                ordersCookie.value.push(orderId.value)
+            }
+        }
+    }, { immediate: true })
+}
 </script>
 
 <style scoped>
