@@ -23,7 +23,13 @@
         "total": "总计",
         "checkout": "去结账",
         "clear": "清空购物车",
-        "empty": "购物车是空的"
+        "empty": "购物车是空的",
+        "empty_hint": "看起来你还没有添加任何商品。",
+        "start_shopping": "浏览商店"
+    },
+    "favorites": {
+        "empty": "您还没有收藏的商品。",
+        "browse": "浏览商品"
     },
     "checkout": {
         "title": "结账",

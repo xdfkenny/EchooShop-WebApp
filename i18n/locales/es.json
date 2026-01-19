@@ -1,0 +1,64 @@
+{
+    "welcome": {
+        "title": "BIENVENIDO",
+        "subtitle": "A ECHOOSHOP",
+        "enter": "Entrar a la Tienda",
+        "quality": "Buena Calidad",
+        "prices": "Mejores Precios"
+    },
+    "nav": {
+        "home": "Inicio",
+        "cart": "Carrito",
+        "favorites": "Favoritos",
+        "user": "Usuario"
+    },
+    "product": {
+        "add": "Agregar",
+        "added": "Agregado"
+    },
+    "cart": {
+        "title": "Carrito",
+        "subtotal": "Subtotal",
+        "tax": "Impuesto Estimado",
+        "total": "Total",
+        "checkout": "Proceder al Pago",
+        "clear": "Vaciar Carrito",
+        "empty": "Tu carrito está vacío",
+        "empty_hint": "Parece que aún no has agregado nada.",
+        "start_shopping": "Comenzar a Comprar"
+    },
+    "favorites": {
+        "empty": "Aún no tienes artículos favoritos.",
+        "browse": "Buscar productos"
+    },
+    "checkout": {
+        "title": "Pago",
+        "summary": "Resumen del Pedido",
+        "contact": "Información de Contacto",
+        "name": "Nombre Completo",
+        "email": "Correo Electrónico",
+        "whatsapp": "Número de WhatsApp",
+        "cedula": "Cédula (ID)",
+        "address": "Dirección de Entrega",
+        "method": "Método de Pago",
+        "pago_movil": "Pago Móvil",
+        "cash": "Efectivo",
+        "bank": "Banco",
+        "phone": "Teléfono",
+        "upload": "Subir Comprobante",
+        "uploaded": "Comprobante Subido",
+        "cash_note": "Por favor tenga el monto exacto al momento de la entrega.",
+        "confirm": "Confirmar Pedido",
+        "processing": "Procesando..."
+    },
+    "success": {
+        "confirmed": "¡Pedido Confirmado!",
+        "thanks": "Gracias por su compra.",
+        "order_id": "ID del Pedido",
+        "info": "Por favor tome una captura de pantalla de este código QR. Necesitará presentarlo al cajero para retirar sus productos.",
+        "back": "Volver al Inicio",
+        "cash_badge": "Pagar en Efectivo",
+        "pago_movil_badge": "Pago Móvil Recibido"
+    },
+    "search": "Buscar productos..."
+}

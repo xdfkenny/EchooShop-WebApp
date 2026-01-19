@@ -1,6 +1,6 @@
 <template>
   <header class="flex items-center justify-between p-4 bg-white sticky top-0 z-50 shadow-sm">
-    <div class="flex items-center">
+    <div class="flex items-center" v-if="!hideLogo">
       <img src="/icon.png" alt="EchooShop" class="h-8 w-8 object-contain mr-3" />
     </div>
 
@@ -34,7 +34,7 @@
             </template>
           </el-dropdown>
 
-        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100" v-if="!hideUserIcon">
             <Icon name="material-symbols:person" class="w-6 h-6 text-black" />
         </div>
     </div>
@@ -43,8 +43,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useNuxtApp } from '#app'
 
 const { locale } = useI18n()
 
@@ -57,48 +58,39 @@ const props = defineProps({
     type: Boolean,
     default: true
   }
+  ,
+  hideLogo: {
+    type: Boolean,
+    default: false
+  },
+  hideUserIcon: {
+    type: Boolean,
+    default: false
+  }
 })
 
 const state = ref('')
 
-interface LinkItem {
-  value: string
-  link: string
-}
+const { $fetch } = useNuxtApp()
 
-const links = ref<LinkItem[]>([])
-
-const loadAll = () => {
-  return [
-    { value: 'Wireless Headphones', link: '' },
-    { value: 'Smart Watch', link: '' },
-    { value: 'Running Shoes', link: '' },
-    { value: 'Leather Wallet', link: '' },
-  ]
-}
-
-const querySearch = (queryString: string, cb: any) => {
-  const results = queryString
-    ? links.value.filter(createFilter(queryString))
-    : links.value
-  cb(results)
-}
-
-const createFilter = (queryString: string) => {
-  return (restaurant: LinkItem) => {
-    return (
-      restaurant.value.toLowerCase().indexOf(queryString.toLowerCase()) === 0
-    )
+const querySearch = async (queryString: string, cb: any) => {
+  if (!queryString || queryString.trim().length === 0) {
+    cb([])
+    return
+  }
+  try {
+    const res = await $fetch('/api/products', { params: { q: queryString } })
+    const mapped = (res || []).map((p: any) => ({ value: p.name, link: `/product/${p.id}` }))
+    cb(mapped)
+  } catch (e) {
+    cb([])
   }
 }
 
 const handleSelect = (item: any) => {
-  console.log(item)
+  // navegacion futura: router.push(item.link)
+  console.log('selected', item)
 }
-
-onMounted(() => {
-  links.value = loadAll()
-})
 </script>
 
 <style scoped>

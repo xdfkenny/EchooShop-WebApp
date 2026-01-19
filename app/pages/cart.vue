@@ -1,9 +1,8 @@
 <template>
   <div class="min-h-screen bg-gray-50 pb-32">
-    <TheHeader :show-search="false" />
     
     <div class="container mx-auto max-w-lg px-4 py-6">
-      <h1 class="text-2xl font-bold text-gray-900 mb-6">Your Cart</h1>
+      <h1 class="text-2xl font-bold text-gray-900 mb-6">{{ $t('cart.title') }}</h1>
       
       <!-- Cart Items -->
       <div v-if="cartItems.length > 0" class="space-y-3 mb-6">
@@ -21,13 +20,13 @@
         <div class="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
           <Icon name="lucide:shopping-cart" class="w-8 h-8 text-gray-400" />
         </div>
-        <h2 class="text-lg font-medium text-gray-900 mb-2">Your cart is empty</h2>
-        <p class="text-gray-500 mb-6">Looks like you haven't added anything yet.</p>
+        <h2 class="text-lg font-medium text-gray-900 mb-2">{{ $t('cart.empty') }}</h2>
+        <p class="text-gray-500 mb-6">{{ $t('cart.empty_hint') }}</p>
         <NuxtLink 
           to="/" 
           class="inline-block px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
         >
-          Start Shopping
+          {{ $t('welcome.enter') }}
         </NuxtLink>
       </div>
       
@@ -48,8 +47,11 @@
 import { h, resolveComponent } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { useI18n } from 'vue-i18n'
+
 const router = useRouter()
 const Icon = resolveComponent('Icon')
+const { t } = useI18n()
 
 const { cartItems, cartTotal, removeFromCart, updateQuantity, clearCart } = useCart()
 
@@ -60,22 +62,22 @@ const handleCheckout = () => {
 const dockItems = [
   {
     icon: () => h(Icon, { name: 'lucide:home', class: 'w-6 h-6 text-gray-700 dark:text-gray-200' }),
-    label: 'Home',
+    label: t('nav.home'),
     onClick: () => router.push('/')
   },
   {
     icon: () => h(Icon, { name: 'lucide:shopping-cart', class: 'w-6 h-6 text-gray-700 dark:text-gray-200' }),
-    label: 'Cart',
+    label: t('nav.cart'),
     onClick: () => router.push('/cart')
   },
   {
     icon: () => h(Icon, { name: 'lucide:heart', class: 'w-6 h-6 text-gray-700 dark:text-gray-200' }),
-    label: 'Favorites',
+    label: t('nav.favorites'),
     onClick: () => router.push('/favorites')
   },
   {
     icon: () => h(Icon, { name: 'lucide:user', class: 'w-6 h-6 text-gray-700 dark:text-gray-200' }),
-    label: 'User',
+    label: t('nav.user'),
     onClick: () => router.push('/user')
   }
 ]

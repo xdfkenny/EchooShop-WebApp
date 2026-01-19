@@ -1,0 +1,64 @@
+{
+    "welcome": {
+        "title": "WELCOME",
+        "subtitle": "TO ECHOOSHOP",
+        "enter": "Enter Store",
+        "quality": "Good Quality",
+        "prices": "Best Prices"
+    },
+    "nav": {
+        "home": "Home",
+        "cart": "Cart",
+        "favorites": "Favorites",
+        "user": "User"
+    },
+    "product": {
+        "add": "Add to Cart",
+        "added": "Added"
+    },
+    "cart": {
+        "title": "Cart",
+        "subtotal": "Subtotal",
+        "tax": "Estimated Tax",
+        "total": "Total",
+        "checkout": "Proceed to Checkout",
+        "clear": "Clear Cart",
+        "empty": "Your cart is empty",
+        "empty_hint": "Looks like you haven't added anything yet.",
+        "start_shopping": "Start Shopping"
+    },
+    "favorites": {
+        "empty": "You have no favorite items yet.",
+        "browse": "Browse Products"
+    },
+    "checkout": {
+        "title": "Checkout",
+        "summary": "Order Summary",
+        "contact": "Contact Info",
+        "name": "Full Name",
+        "email": "Email",
+        "whatsapp": "WhatsApp Number",
+        "cedula": "ID (Cédula)",
+        "address": "Delivery Address",
+        "method": "Payment Method",
+        "pago_movil": "Pago Móvil",
+        "cash": "Cash (Efectivo)",
+        "bank": "Bank",
+        "phone": "Phone Number",
+        "upload": "Upload Receipt Photo",
+        "uploaded": "Proof Uploaded",
+        "cash_note": "Please have the exact amount ready upon delivery.",
+        "confirm": "Confirm Order",
+        "processing": "Processing..."
+    },
+    "success": {
+        "confirmed": "Order Confirmed!",
+        "thanks": "Thank you for your purchase.",
+        "order_id": "Order ID",
+        "info": "Please take a screenshot of this QR code. You will need to present it to the cashier to pick up your products.",
+        "back": "Back to Home",
+        "cash_badge": "Pay in Cash",
+        "pago_movil_badge": "Pago Móvil Received"
+    },
+    "search": "Search products..."
+}
