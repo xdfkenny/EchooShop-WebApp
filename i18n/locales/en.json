@@ -60,5 +60,10 @@
         "cash_badge": "Pay in Cash",
         "pago_movil_badge": "Pago Móvil Received"
     },
-    "search": "Search products..."
+    "search": "Search products...",
+    "user_profile": {
+        "settings": "Settings",
+        "payment_methods": "Payment Methods",
+        "sign_out": "Sign Out"
+    }
 }
