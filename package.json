@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@element-plus/nuxt": "^1.1.4",
-    "@iconify/vue": "^5.0.0",
     "@nuxt/icon": "^2.1.0",
     "@nuxt/image": "^2.0.0",
     "@nuxtjs/tailwindcss": "^6.14.0",
@@ -25,8 +24,6 @@
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.86",
-    "@iconify-json/material-symbols": "^1.2.52",
-    "@iconify-json/ph": "^1.2.2",
     "@nuxtjs/i18n": "10.0.4",
     "@types/node": "^24.10.1"
   }
