@@ -7,57 +7,69 @@
 
     <div class="relative z-10 w-full max-w-sm bg-white rounded-3xl p-8 shadow-xl border border-slate-100 flex flex-col items-center animate-fade-in-up">
         
-        <!-- Success Icon -->
-        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6">
-            <Icon name="lucide:check" class="w-8 h-8" />
+        <!-- Success / Invalid Icon -->
+        <div :class="hasOrderId ? 'w-16 h-16 bg-green-100 text-green-600' : 'w-16 h-16 bg-red-100 text-red-600'" class="rounded-full flex items-center justify-center mb-6">
+            <Icon :name="hasOrderId ? 'lucide:check' : 'lucide:x-circle'" class="w-8 h-8" />
         </div>
 
         <!-- Cash Payment Badge -->
-        <div v-if="isCash" class="flex items-center gap-2 bg-amber-50 text-amber-700 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-amber-100 animate-bounce-slow">
+        <div v-if="hasOrderId && isCash" class="flex items-center gap-2 bg-amber-50 text-amber-700 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-amber-100 animate-bounce-slow">
             <Icon name="lucide:coins" class="w-5 h-5" />
             <span>{{ $t('success.cash_badge') }}</span>
             <Icon name="lucide:banknote" class="w-5 h-5" />
         </div>
 
         <!-- Pago Movil Payment Badge -->
-        <div v-if="isPagoMovil" class="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-indigo-100 animate-bounce-slow">
+        <div v-if="hasOrderId && isPagoMovil" class="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-indigo-100 animate-bounce-slow">
             <Icon name="lucide:smartphone" class="w-5 h-5" />
             <span>{{ $t('success.pago_movil_badge') }}</span>
             <Icon name="lucide:check-circle" class="w-5 h-5" />
         </div>
 
-        <h1 class="text-2xl font-bold text-slate-900 mb-2">{{ $t('success.confirmed') }}</h1>
-        <p class="text-slate-500 text-sm mb-8">{{ $t('success.thanks') }}</p>
+        <template v-if="hasOrderId">
+            <h1 class="text-2xl font-bold text-slate-900 mb-2">{{ $t('success.confirmed') }}</h1>
+            <p class="text-slate-500 text-sm mb-8">{{ $t('success.thanks') }}</p>
 
-        <!-- Order ID Card -->
-        <div class="w-full bg-slate-50 rounded-2xl p-6 border border-slate-200 mb-6 flex flex-col items-center">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{{ $t('success.order_id') }}</span>
-            <span class="text-xl font-mono font-bold text-slate-800 tracking-wider mb-6">#{{ orderId }}</span>
-            
-            <!-- QR Code -->
-            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
-                <img 
-                    :src="`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${orderId}`" 
-                    alt="Order QR Code" 
-                    class="w-32 h-32"
-                />
+            <!-- Order ID Card -->
+            <div class="w-full bg-slate-50 rounded-2xl p-6 border border-slate-200 mb-6 flex flex-col items-center">
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{{ $t('success.order_id') }}</span>
+                <span class="text-xl font-mono font-bold text-slate-800 tracking-wider mb-6">#{{ orderId }}</span>
+                
+                <!-- QR Code -->
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                    <img 
+                        :src="`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${orderId}`" 
+                        alt="Order QR Code" 
+                        class="w-32 h-32"
+                    />
+                </div>
             </div>
-        </div>
 
-        <!-- Instruction Note -->
-        <div class="bg-indigo-50 text-indigo-900 text-xs font-medium px-4 py-3 rounded-xl flex items-start gap-2 text-left mb-8">
-            <Icon name="lucide:info" class="w-4 h-4 mt-0.5 shrink-0" />
-            <p>
-                {{ $t('success.info') }}
-            </p>
-        </div>
+            <!-- Instruction Note -->
+            <div class="bg-indigo-50 text-indigo-900 text-xs font-medium px-4 py-3 rounded-xl flex items-start gap-2 text-left mb-8">
+                <Icon name="lucide:info" class="w-4 h-4 mt-0.5 shrink-0" />
+                <p>
+                    {{ $t('success.info') }}
+                </p>
+            </div>
 
-        <NuxtLink 
-            to="/" 
-            class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold shadow-lg hover:bg-slate-800 transition-colors active:scale-95 flex items-center justify-center gap-2"
-        >
-            <span>{{ $t('success.back') }}</span>
-        </NuxtLink>
+            <NuxtLink 
+                to="/" 
+                class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold shadow-lg hover:bg-slate-800 transition-colors active:scale-95 flex items-center justify-center gap-2"
+            >
+                <span>{{ $t('success.back') }}</span>
+            </NuxtLink>
+        </template>
+
+        <template v-else>
+            <div class="py-8">
+                <h2 class="text-lg font-bold mb-4">Invalid access</h2>
+                <p class="text-sm text-gray-600 mb-6 font-bold">This page must be reached after completing checkout. Please go back to the home page and complete the purchase.</p>
+                <NuxtLink to="/" class="px-6 py-3 bg-gray-900 text-white rounded-xl">Go Home</NuxtLink>
+            </div>
+        </template>
+
+        
 
     </div>
   </div>
@@ -71,13 +83,34 @@ const route = useRoute()
 const isCash = computed(() => route.query.method === 'cash')
 const isPagoMovil = computed(() => route.query.method === 'pago_movil')
 
-// Generate a random Order ID like "ORD-XXXX"
-const generateId = () => {
-    const random = Math.floor(1000 + Math.random() * 9000)
-    return `ECHO-${random}`
-}
+// Read orderId from the route query.
+const orderId = computed(() => {
+        const id = route.query.orderId
+        if (Array.isArray(id)) return id[0] || ''
+        return (id as string) || ''
+})
 
-const orderId = ref(generateId())
+// Validate order against server
+const { data: orderData, error: orderError, pending } = useAsyncData(
+    () => (orderId.value ? `/api/orders/${orderId.value}` : null),
+    () => $fetch(`/api/orders/${orderId.value}`).catch(() => null),
+    { immediate: !!orderId.value }
+)
+
+// Detect payment method anomaly: compare method in query vs server record
+const methodInQuery = computed(() => {
+    const m = route.query.method
+    if (Array.isArray(m)) return m[0] || ''
+    return (m as string) || ''
+})
+
+const paymentMethodMismatch = computed(() => {
+    if (!orderData.value) return false
+    return !!methodInQuery.value && methodInQuery.value !== (orderData.value as any).method
+})
+
+// Only consider the order valid when server confirms it and payment method matches
+const hasOrderId = computed(() => !!orderData.value && !paymentMethodMismatch.value)
 </script>
 
 <style scoped>

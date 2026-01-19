@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-white pb-32"> <!-- Padding bottom for Dock -->
-    <TheHeader />
+    <TheHeader :hide-logo="true" :hide-user-icon="true" />
     
     <div class="container mx-auto max-w-lg"> <!-- Mobile width constraint if on desktop, otherwise full width -->
       <ProductGrid :products="products" />
@@ -19,56 +19,8 @@ const router = useRouter()
 const { t } = useI18n()
 const Icon = resolveComponent('Icon')
 
-const products = ref([
-  {
-    id: 1,
-    name: 'Modern Lamp',
-    description: 'Minimalist desk lamp with adjustable brightness.',
-    price: 45.00,
-    currency: 'USD',
-    image: '/placeholder.png'
-  },
-  {
-    id: 2,
-    name: 'Ceramic Vase',
-    description: 'Handcrafted ceramic vase for your flowers.',
-    price: 32.50,
-    currency: 'USD',
-    image: '/placeholder.png'
-  },
-  {
-    id: 3,
-    name: 'Wireless Earbuds',
-    description: 'High quality sound with noise cancellation.',
-    price: 129.99,
-    currency: 'USD',
-    image: '/placeholder.png'
-  },
-  {
-    id: 4,
-    name: 'Leather Notebook',
-    description: 'Premium leather notebook for your thoughts.',
-    price: 24.00,
-    currency: 'USD',
-    image: '/placeholder.png'
-  },
-  {
-    id: 5,
-    name: 'Smart Watch',
-    description: 'Track your fitness and stay connected.',
-    price: 199.00,
-    currency: 'USD',
-    image: '/placeholder.png'
-  },
-   {
-    id: 6,
-    name: 'Coffee Mug',
-    description: 'Double-walled glass coffee mug.',
-    price: 15.00,
-    currency: 'USD',
-    image: '/placeholder.png'
-  }
-])
+const { data: productsData } = await useAsyncData('products', () => $fetch('/api/products'))
+const products = computed(() => productsData.value || [])
 
 const dockItems = computed(() => [
   {

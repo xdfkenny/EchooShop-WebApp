@@ -213,13 +213,32 @@ const isValid = computed(() => {
 
 const confirmOrder = async () => {
     isProcessing.value = true
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    // clearCart() // Optional: Clear cart here or let user see it one last time? Usually clear.
-    clearCart()
-    router.push({ path: '/success', query: { method: paymentMethod.value } })
+
+    try {
+        // Create order on the server so the id is authoritative
+        const payload = {
+            method: paymentMethod.value,
+            cart: cartItems.value || [],
+            customer: {
+                name: form.value.name,
+                email: form.value.email,
+                whatsapp: form.value.whatsapp,
+                cedula: form.value.cedula,
+                address: form.value.address
+            },
+            paymentProof: !!form.value.paymentProof
+        }
+
+        const res = await $fetch('/api/orders', { method: 'POST', body: payload })
+        const orderId = (res as any).id
+
+        clearCart()
+        router.push({ path: '/success', query: { method: paymentMethod.value, orderId } })
+    } catch (err) {
+        console.error('Order creation failed', err)
+        isProcessing.value = false
+        alert('Failed to create order. Please try again.')
+    }
 }
 </script>
 

@@ -23,7 +23,13 @@
         "total": "Total",
         "checkout": "Proceder al Pago",
         "clear": "Vaciar Carrito",
-        "empty": "Tu carrito está vacío"
+        "empty": "Tu carrito está vacío",
+        "empty_hint": "Parece que aún no has agregado nada.",
+        "start_shopping": "Comenzar a Comprar"
+    },
+    "favorites": {
+        "empty": "Aún no tienes artículos favoritos.",
+        "browse": "Buscar productos"
     },
     "checkout": {
         "title": "Pago",
