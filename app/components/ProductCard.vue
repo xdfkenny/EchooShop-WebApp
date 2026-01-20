@@ -1,24 +1,31 @@
 <template>
-  <NuxtLink 
-    :to="localePath(`/product/${product.id}`)"
-    class="bg-white rounded-lg overflow-hidden shadow-sm mb-4 block hover:shadow-md transition-shadow"
-  >
-    <div class="relative w-full aspect-[4/5]">
-      <img
-        :src="product.image || '/placeholder.png'"
-        :alt="product.name"
-        class="w-full h-full object-cover"
-      />
-    </div>
-    <div class="p-3">
-      <h3 class="font-medium text-gray-900 text-sm mb-1 line-clamp-2">{{ product.name }}</h3>
-      <p class="text-xs text-gray-500 mb-2 line-clamp-2">{{ product.description }}</p>
+  <div class="bg-white rounded-lg overflow-hidden shadow-sm mb-4 block hover:shadow-md transition-shadow relative">
+    <!-- Main Click Area -->
+    <NuxtLink 
+      :to="localePath(`/product/${product.id}`)"
+      class="block"
+    >
+      <div class="relative w-full aspect-[4/5]">
+        <img
+          :src="product.image || '/placeholder.png'"
+          :alt="product.name"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="px-3 pt-3 pb-1">
+        <h3 class="font-medium text-gray-900 text-sm mb-1 line-clamp-2">{{ product.name }}</h3>
+        <p class="text-xs text-gray-500 mb-2 line-clamp-2">{{ product.description }}</p>
+      </div>
+    </NuxtLink>
+
+    <!-- Action Area (Separate from link to avoid bubbling issues) -->
+    <div class="px-3 pb-3">
       <div class="flex items-center justify-between gap-2">
         <PriceDisplay :price="product.price" :currency="product.currency" />
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 relative z-10">
           <button 
-            @click.stop="toggleFavorite"
-            class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors active:scale-95"
+            @click.stop.prevent="toggleFavorite"
+            class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors active:scale-95 cursor-pointer"
             :class="isFav ? 'text-red-500' : 'text-gray-400'"
             aria-label="Toggle favorite"
           >
@@ -29,8 +36,8 @@
             />
           </button>
           <button 
-            @click.stop="handleAddToCart"
-            class="w-8 h-8 flex items-center justify-center bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-colors active:scale-95"
+            @click.stop.prevent="handleAddToCart"
+            class="w-8 h-8 flex items-center justify-center bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-colors active:scale-95 cursor-pointer"
             aria-label="Add to cart"
           >
             <Icon name="lucide:plus" class="w-4 h-4" />
@@ -38,7 +45,7 @@
         </div>
       </div>
     </div>
-  </NuxtLink>
+  </div>
 </template>
 
 

@@ -65,5 +65,14 @@
         "settings": "设置",
         "order_history": "订单历史",
         "sign_out": "退出登录"
+    },
+    "settings": {
+        "title": "设置",
+        "appearance": "外观",
+        "dark_mode": "深色模式",
+        "language": "语言",
+        "notifications": "通知",
+        "order_updates": "订单更新",
+        "promos": "促销活动"
     }
 }

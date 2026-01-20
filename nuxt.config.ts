@@ -12,7 +12,8 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
     '@nuxt/image',
     '@element-plus/nuxt',
-    '@nuxtjs/i18n'
+    '@nuxtjs/i18n',
+    '@pinia/nuxt'
   ],
 
   i18n: {
@@ -22,7 +23,6 @@ export default defineNuxtConfig({
       { code: 'zh', name: '中文', file: 'zh.json' }
     ],
     defaultLocale: 'es',
-    lazy: false,
     langDir: 'locales',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: {

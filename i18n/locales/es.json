@@ -65,5 +65,14 @@
         "settings": "Configuración",
         "order_history": "Historial de Pedidos",
         "sign_out": "Cerrar Sesión"
+    },
+    "settings": {
+        "title": "Configuración",
+        "appearance": "Apariencia",
+        "dark_mode": "Modo Oscuro",
+        "language": "Idioma",
+        "notifications": "Notificaciones",
+        "order_updates": "Actualizaciones de Pedidos",
+        "promos": "Promociones"
     }
 }
