@@ -30,7 +30,7 @@ const DockLabel = defineComponent({
     return () => h(
       'div',
       {
-        class: `${props.className} absolute -top-10 left-1/2 w-fit whitespace-pre rounded-md border border-gray-200 bg-white px-2 py-0.5 text-xs text-gray-700 shadow-sm transition-all duration-200 z-50`,
+        class: `${props.className} absolute -top-10 left-1/2 w-fit whitespace-pre rounded-md border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-0.5 text-xs text-gray-700 dark:text-gray-300 shadow-sm transition-all duration-200 z-50`,
         style: { transform: 'translateX(-50%)', opacity: isVisible.value ? 1 : 0, visibility: isVisible.value ? 'visible' : 'hidden' }
       },
       slots.default?.()
@@ -174,7 +174,7 @@ const handleMouseLeave = () => {
     <div
       @mousemove="handleMouseMove"
       @mouseleave="handleMouseLeave"
-      :class="`${props.className} pointer-events-auto flex items-end w-fit gap-4 rounded-2xl border-neutral-200 border bg-white/80 backdrop-blur-md pb-2 px-4 shadow-lg`"
+      :class="`${props.className} pointer-events-auto flex items-end w-fit gap-4 rounded-2xl border-neutral-200 dark:border-slate-800 border bg-white/80 dark:bg-slate-900/80 backdrop-blur-md pb-2 px-4 shadow-lg`"
       :style="{ height: props.panelHeight + 'px' }"
       role="toolbar"
       aria-label="Application dock"

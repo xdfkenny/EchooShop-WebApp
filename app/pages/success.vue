@@ -1,11 +1,11 @@
 <template>
-  <div class="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+  <div class="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
     
     <!-- Background Decor -->
     <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-green-200/30 rounded-full blur-[100px] pointer-events-none"></div>
     <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-emerald-200/30 rounded-full blur-[100px] pointer-events-none"></div>
 
-    <div class="relative z-10 w-full max-w-sm bg-white rounded-3xl p-8 shadow-xl border border-slate-100 flex flex-col items-center animate-fade-in-up">
+    <div class="relative z-10 w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-xl border border-slate-100 dark:border-slate-800 flex flex-col items-center animate-fade-in-up">
         
         <!-- Success / Invalid Icon -->
         <div :class="hasOrderId ? 'w-16 h-16 bg-green-100 text-green-600' : 'w-16 h-16 bg-red-100 text-red-600'" class="rounded-full flex items-center justify-center mb-6">
@@ -13,34 +13,34 @@
         </div>
 
         <!-- Cash Payment Badge -->
-        <div v-if="hasOrderId && isCash" class="flex items-center gap-2 bg-amber-50 text-amber-700 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-amber-100 animate-bounce-slow">
+        <div v-if="hasOrderId && isCash" class="flex items-center gap-2 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-amber-100 dark:border-amber-900/50 animate-bounce-slow">
             <Icon name="lucide:coins" class="w-5 h-5" />
             <span>{{ $t('success.cash_badge') }}</span>
             <Icon name="lucide:banknote" class="w-5 h-5" />
         </div>
 
         <!-- Pago Movil Payment Badge -->
-        <div v-if="hasOrderId && isPagoMovil" class="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-indigo-100 animate-bounce-slow">
+        <div v-if="hasOrderId && isPagoMovil" class="flex items-center gap-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 px-4 py-2 rounded-full text-sm font-bold mb-6 border border-indigo-100 dark:border-indigo-900/50 animate-bounce-slow">
             <Icon name="lucide:smartphone" class="w-5 h-5" />
             <span>{{ $t('success.pago_movil_badge') }}</span>
             <Icon name="lucide:check-circle" class="w-5 h-5" />
         </div>
 
         <template v-if="hasOrderId">
-            <h1 class="text-2xl font-bold text-slate-900 mb-2">{{ $t('success.confirmed') }}</h1>
-            <p class="text-slate-500 text-sm mb-8">{{ $t('success.thanks') }}</p>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">{{ $t('success.confirmed') }}</h1>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-8">{{ $t('success.thanks') }}</p>
 
             <!-- Order ID Card -->
-            <div class="w-full bg-slate-50 rounded-2xl p-6 border border-slate-200 mb-6 flex flex-col items-center">
-                <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{{ $t('success.order_id') }}</span>
-                <span class="text-xl font-mono font-bold text-slate-800 tracking-wider mb-6">#{{ orderId }}</span>
+            <div class="w-full bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 mb-6 flex flex-col items-center">
+                <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2">{{ $t('success.order_id') }}</span>
+                <span class="text-xl font-mono font-bold text-slate-800 dark:text-white tracking-wider mb-6">#{{ orderId }}</span>
                 
                 <!-- QR Code -->
-                <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                <div class="bg-white dark:bg-white p-3 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
                     <img 
                         :src="`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${orderId}`" 
                         alt="Order QR Code" 
-                        class="w-32 h-32"
+                        class="w-32 h-32 dark:invert-0"
                     />
                 </div>
             </div>

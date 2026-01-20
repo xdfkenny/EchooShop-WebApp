@@ -1,15 +1,15 @@
 <template>
-  <div class="min-h-screen bg-white pb-24">
+  <div class="min-h-screen bg-white dark:bg-slate-950 pb-24">
     <TheHeader :hide-logo="true" :hide-user-icon="true" />
     
     <div class="w-full max-w-lg mx-auto px-4 mt-6">
 
 
       <div v-if="favorites.length === 0" class="flex flex-col items-center justify-center py-12 text-center">
-        <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
-          <Icon name="lucide:heart" class="w-8 h-8 text-gray-300" />
+        <div class="w-16 h-16 bg-gray-50 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
+          <Icon name="lucide:heart" class="w-8 h-8 text-gray-300 dark:text-slate-600" />
         </div>
-        <p class="text-gray-500 mb-6">{{ $t('favorites.empty') }}</p>
+        <p class="text-gray-500 dark:text-slate-400 mb-6">{{ $t('favorites.empty') }}</p>
         <NuxtLink 
           :to="localePath('/')" 
           class="inline-block px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"

@@ -1,10 +1,10 @@
 <template>
-  <div class="min-h-screen bg-gray-50 pb-24">
-    <header class="bg-white sticky top-0 z-40 border-b border-gray-100 px-4 py-4 flex items-center gap-4">
-      <button @click="router.back()" class="p-2 -ml-2 hover:bg-gray-100 rounded-full transition-colors">
-        <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900" />
+  <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-24">
+    <header class="bg-white dark:bg-slate-900 sticky top-0 z-40 border-b border-gray-100 dark:border-slate-800 px-4 py-4 flex items-center gap-4">
+      <button @click="router.back()" class="p-2 -ml-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+        <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900 dark:text-white" />
       </button>
-      <h1 class="text-lg font-bold text-gray-900">{{ $t('user_profile.order_history') }}</h1>
+      <h1 class="text-lg font-bold text-gray-900 dark:text-white">{{ $t('user_profile.order_history') }}</h1>
     </header>
 
     <div class="container mx-auto max-w-lg px-4 py-6">
@@ -15,10 +15,10 @@
       </div>
 
       <div v-else-if="orders.length === 0" class="flex flex-col items-center justify-center py-20 text-center">
-        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-6 ring-8 ring-gray-50">
-            <Icon name="lucide:history" class="w-10 h-10 text-gray-400" />
+        <div class="w-20 h-20 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6 ring-8 ring-gray-50 dark:ring-slate-900/50">
+            <Icon name="lucide:history" class="w-10 h-10 text-gray-400 dark:text-slate-600" />
         </div>
-        <h3 class="text-lg font-bold text-gray-900 mb-2">{{ $t('orders.empty') }}</h3>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">{{ $t('orders.empty') }}</h3>
         <p class="text-gray-500 text-sm mb-8 max-w-xs mx-auto leading-relaxed">{{ $t('orders.empty_hint') }}</p>
         <NuxtLink 
             :to="localePath('/')" 
@@ -35,17 +35,17 @@
             v-for="order in orders" 
             :key="order.id" 
             :to="{ path: localePath('/success'), query: { method: order.method || 'cash', orderId: order.id } }"
-            class="group block bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-indigo-100 hover:shadow-md transition-all duration-200"
+            class="group block bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-slate-800 hover:border-indigo-100 dark:hover:border-indigo-900 hover:shadow-md transition-all duration-200"
         >
-          <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-50">
+          <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-50 dark:border-slate-800">
              <div>
-                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                <p class="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 flex items-center gap-1">
                     {{ $t('orders.order_id') }}
-                    <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                    <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-slate-700"></span>
                     {{ new Date().toLocaleDateString() }} <!-- Placeholder for date if not available -->
                 </p>
                 <div class="flex items-center gap-2.5">
-                    <p class="font-mono text-base font-bold text-gray-900">#{{ order.id }}</p>
+                    <p class="font-mono text-base font-bold text-gray-900 dark:text-white">#{{ order.id }}</p>
                     <!-- Payment Method Badge -->
                     <span v-if="order.method === 'pago_movil'" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 uppercase tracking-wide">
                         {{ $t('checkout.pago_movil') }}

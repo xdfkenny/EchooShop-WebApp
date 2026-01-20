@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center gap-3 p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+  <div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-gray-100 dark:border-slate-800">
     <img 
       :src="item.image || '/placeholder.png'" 
       :alt="item.name"
@@ -7,27 +7,27 @@
     />
     
     <div class="flex-1 min-w-0">
-      <h3 class="font-medium text-gray-900 text-sm truncate">{{ item.name }}</h3>
+      <h3 class="font-medium text-gray-900 dark:text-white text-sm truncate">{{ item.name }}</h3>
       <PriceDisplay :price="item.price" :currency="item.currency" class="text-sm" />
     </div>
     
     <div class="flex items-center gap-2">
       <button 
         @click="$emit('updateQuantity', item.id, item.quantity - 1)"
-        class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+        class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
         aria-label="Decrease quantity"
       >
-        <Icon name="lucide:minus" class="w-4 h-4 text-gray-600" />
+        <Icon name="lucide:minus" class="w-4 h-4 text-gray-600 dark:text-slate-400" />
       </button>
       
-      <span class="w-8 text-center font-medium text-gray-900">{{ item.quantity }}</span>
+      <span class="w-8 text-center font-medium text-gray-900 dark:text-white">{{ item.quantity }}</span>
       
       <button 
         @click="$emit('updateQuantity', item.id, item.quantity + 1)"
-        class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+        class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
         aria-label="Increase quantity"
       >
-        <Icon name="lucide:plus" class="w-4 h-4 text-gray-600" />
+        <Icon name="lucide:plus" class="w-4 h-4 text-gray-600 dark:text-slate-400" />
       </button>
     </div>
     
@@ -43,7 +43,7 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue'
-import type { CartItem } from '~/composables/useCart'
+import type { CartItem } from '~/types'
 
 defineProps({
   item: {

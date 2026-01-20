@@ -13,8 +13,13 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@element-plus/nuxt',
     '@nuxtjs/i18n',
-    '@pinia/nuxt'
+    '@pinia/nuxt',
+    '@nuxtjs/color-mode'
   ],
+
+  colorMode: {
+    classSuffix: ''
+  },
 
   i18n: {
     locales: [
@@ -33,7 +38,10 @@ export default defineNuxtConfig({
     debug: false,
   },
 
-  css: ['~/assets/css/main.css'],
+  css: [
+    'element-plus/theme-chalk/dark/css-vars.css',
+    '~/assets/css/main.css'
+  ],
 
   app: {
     head: {

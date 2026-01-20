@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-lg overflow-hidden shadow-sm mb-4 block hover:shadow-md transition-shadow relative">
+  <div class="bg-white dark:bg-slate-900 rounded-lg overflow-hidden shadow-sm mb-4 block hover:shadow-md transition-shadow relative border border-transparent dark:border-slate-800">
     <!-- Main Click Area -->
     <NuxtLink 
       :to="localePath(`/product/${product.id}`)"
@@ -13,8 +13,8 @@
         />
       </div>
       <div class="px-3 pt-3 pb-1">
-        <h3 class="font-medium text-gray-900 text-sm mb-1 line-clamp-2">{{ product.name }}</h3>
-        <p class="text-xs text-gray-500 mb-2 line-clamp-2">{{ product.description }}</p>
+        <h3 class="font-medium text-gray-900 dark:text-white text-sm mb-1 line-clamp-2">{{ product.name }}</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-2 line-clamp-2">{{ product.description }}</p>
       </div>
     </NuxtLink>
 
@@ -25,8 +25,8 @@
         <div class="flex items-center gap-2 relative z-10">
           <button 
             @click.stop.prevent="toggleFavorite"
-            class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors active:scale-95 cursor-pointer"
-            :class="isFav ? 'text-red-500' : 'text-gray-400'"
+            class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors active:scale-95 cursor-pointer"
+            :class="isFav ? 'text-red-500' : 'text-gray-400 dark:text-slate-500'"
             aria-label="Toggle favorite"
           >
             <Icon 
@@ -37,7 +37,7 @@
           </button>
           <button 
             @click.stop.prevent="handleAddToCart"
-            class="w-8 h-8 flex items-center justify-center bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-colors active:scale-95 cursor-pointer"
+            class="w-8 h-8 flex items-center justify-center bg-gray-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-full hover:bg-gray-800 dark:hover:bg-white transition-colors active:scale-95 cursor-pointer"
             aria-label="Add to cart"
           >
             <Icon name="lucide:plus" class="w-4 h-4" />
