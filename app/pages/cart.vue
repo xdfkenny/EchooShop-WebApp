@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 pb-32">
+  <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-32">
     <TheHeader :show-search="false" :hide-logo="true" :hide-user-icon="true" />
     
     <div class="container mx-auto max-w-lg px-4 py-6">
@@ -17,11 +17,11 @@
       
       <!-- Empty State -->
       <div v-else class="text-center py-16">
-        <div class="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-          <Icon name="lucide:shopping-cart" class="w-8 h-8 text-gray-400" />
+        <div class="w-16 h-16 mx-auto mb-4 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center">
+          <Icon name="lucide:shopping-cart" class="w-8 h-8 text-gray-400 dark:text-slate-600" />
         </div>
-        <h2 class="text-lg font-medium text-gray-900 mb-2">{{ $t('cart.empty') }}</h2>
-        <p class="text-gray-500 mb-6">{{ $t('cart.empty_hint') }}</p>
+        <h2 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ $t('cart.empty') }}</h2>
+        <p class="text-gray-500 dark:text-slate-400 mb-6">{{ $t('cart.empty_hint') }}</p>
         <NuxtLink 
           :to="localePath('/')" 
           class="inline-block px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
