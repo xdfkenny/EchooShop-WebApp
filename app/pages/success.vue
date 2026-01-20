@@ -54,7 +54,7 @@
             </div>
 
             <NuxtLink 
-                to="/" 
+                :to="localePath('/')" 
                 class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold shadow-lg hover:bg-slate-800 transition-colors active:scale-95 flex items-center justify-center gap-2"
             >
                 <span>{{ $t('success.back') }}</span>
@@ -63,9 +63,9 @@
 
         <template v-else>
             <div class="py-8">
-                <h2 class="text-lg font-bold mb-4">Invalid access</h2>
-                <p class="text-sm text-gray-600 mb-6 font-bold">This page must be reached after completing checkout. Please go back to the home page and complete the purchase.</p>
-                <NuxtLink to="/" class="px-6 py-3 bg-gray-900 text-white rounded-xl">Go Home</NuxtLink>
+                <h2 class="text-lg font-bold mb-4">{{ $t('success.invalid') }}</h2>
+                <p class="text-sm text-gray-600 mb-6 font-bold">{{ $t('success.invalid_hint') }}</p>
+                <NuxtLink :to="localePath('/')" class="px-6 py-3 bg-gray-900 text-white rounded-xl">{{ $t('success.go_home') }}</NuxtLink>
             </div>
         </template>
 
@@ -80,6 +80,7 @@ import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
+const localePath = useLocalePath()
 const isCash = computed(() => route.query.method === 'cash')
 const isPagoMovil = computed(() => route.query.method === 'pago_movil')
 

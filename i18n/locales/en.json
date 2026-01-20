@@ -49,7 +49,12 @@
         "uploaded": "Proof Uploaded",
         "cash_note": "Please have the exact amount ready upon delivery.",
         "confirm": "Confirm Order",
-        "processing": "Processing..."
+        "processing": "Processing...",
+        "qty": "Qty:",
+        "payment_details": "Payment Details:",
+        "ref": "Ref:",
+        "payment_receipt": "Payment Receipt",
+        "error": "Failed to create order. Please try again."
     },
     "success": {
         "confirmed": "Order Confirmed!",
@@ -58,7 +63,19 @@
         "info": "Please take a screenshot of this QR code. You will need to present it to the cashier to pick up your products.",
         "back": "Back to Home",
         "cash_badge": "Pay in Cash",
-        "pago_movil_badge": "Pago Móvil Received"
+        "pago_movil_badge": "Pago Móvil Received",
+        "invalid": "Invalid access",
+        "invalid_hint": "This page must be reached after completing checkout. Please go back to the home page and complete the purchase.",
+        "go_home": "Go Home"
+    },
+    "orders": {
+        "loading": "Loading orders...",
+        "empty": "No past orders",
+        "empty_hint": "It looks like you haven't placed any orders yet. Start your shopping journey today!",
+        "start_shopping": "Start Shopping",
+        "order_id": "Order ID",
+        "completed": "Completed",
+        "total_amount": "Total Amount"
     },
     "search": "Search products...",
     "user_profile": {

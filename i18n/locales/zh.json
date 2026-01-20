@@ -49,7 +49,12 @@
         "uploaded": "凭证已上传",
         "cash_note": "请在送货时准备好确切金额。",
         "confirm": "确认订单",
-        "processing": "处理中..."
+        "processing": "处理中...",
+        "qty": "数量：",
+        "payment_details": "付款详情：",
+        "ref": "参考：",
+        "payment_receipt": "付款收据",
+        "error": "创建订单失败。请重试。"
     },
     "success": {
         "confirmed": "订单已确认！",
@@ -58,7 +63,19 @@
         "info": "请截屏保存此二维码。您需要向收银员出示它以提取您的商品。",
         "back": "返回首页",
         "cash_badge": "现金支付",
-        "pago_movil_badge": "已收到移动支付"
+        "pago_movil_badge": "已收到移动支付",
+        "invalid": "无效访问",
+        "invalid_hint": "必须在完成结账后才能访问此页面。请返回主页并完成购买。",
+        "go_home": "返回主页"
+    },
+    "orders": {
+        "loading": "加载订单中...",
+        "empty": "没有过往订单",
+        "empty_hint": "看起来您还没有下过任何订单。今天就开始您的购物之旅吧！",
+        "start_shopping": "开始购物",
+        "order_id": "订单 ID",
+        "completed": "已完成",
+        "total_amount": "总金额"
     },
     "search": "搜索商品...",
     "user_profile": {

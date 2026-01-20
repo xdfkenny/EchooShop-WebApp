@@ -18,7 +18,7 @@
             <img :src="item.image || '/placeholder.png'" class="w-16 h-16 rounded-lg object-cover bg-gray-50" />
             <div class="flex-1">
               <h3 class="text-sm font-medium text-gray-900 line-clamp-1">{{ item.name }}</h3>
-              <p class="text-xs text-gray-500 mt-1">Qty: {{ item.quantity }}</p>
+              <p class="text-xs text-gray-500 mt-1">{{ $t('checkout.qty') }} {{ item.quantity }}</p>
               <PriceDisplay :price="item.price * item.quantity" currency="USD" class="text-sm font-medium mt-1" />
             </div>
           </div>
@@ -84,11 +84,11 @@
             
             <div v-if="paymentMethod === 'pago_movil'" class="mt-4 space-y-4 pl-8 border-l-2 border-indigo-100 ml-2 animate-fade-in">
                  <div class="bg-gray-50 rounded-xl p-3 text-sm space-y-1 text-gray-700">
-                    <p class="font-bold text-gray-900 mb-2">Payment Details:</p>
+                    <p class="font-bold text-gray-900 mb-2">{{ $t('checkout.payment_details') }}</p>
                     <p><span class="font-medium">{{ $t('checkout.bank') }}:</span> Mercantil (0105)</p>
                     <p><span class="font-medium">{{ $t('checkout.phone') }}:</span> 0414-123-4567</p>
                     <p><span class="font-medium">{{ $t('checkout.cedula') }}:</span> V-12.345.678</p>
-                    <p><span class="font-medium">Ref:</span> Payment Receipt</p>
+                    <p><span class="font-medium">{{ $t('checkout.ref') }}</span> {{ $t('checkout.payment_receipt') }}</p>
                  </div>
 
                  <div>
@@ -168,11 +168,12 @@ import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
+const localePath = useLocalePath()
 const { cartItems, cartTotal, clearCart } = useCart()
 
 // Redirect if empty
 if (cartItems.value.length === 0) {
-    router.push('/cart')
+    router.push(localePath('/cart'))
 }
 
 const TAX_RATE = 0.08
@@ -237,11 +238,11 @@ const confirmOrder = async () => {
         const orderId = (res as any).id
 
         clearCart()
-        router.push({ path: '/success', query: { method: paymentMethod.value, orderId } })
+        router.push({ path: localePath('/success'), query: { method: paymentMethod.value, orderId } })
     } catch (err) {
         console.error('Order creation failed', err)
         isProcessing.value = false
-        alert('Failed to create order. Please try again.')
+        alert($t('checkout.error'))
     }
 }
 </script>
