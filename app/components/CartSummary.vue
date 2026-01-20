@@ -21,7 +21,7 @@
     
     <button 
       class="w-full mt-4 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors active:scale-[0.98]"
-      @click="router.push('/checkout')"
+      @click="router.push(localePath('/checkout'))"
     >
       {{ $t('cart.checkout') }}
     </button>
@@ -40,6 +40,7 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
+const localePath = useLocalePath()
 
 const props = defineProps<{
   subtotal: number

@@ -11,7 +11,7 @@
         </div>
         <p class="text-gray-500 mb-6">{{ $t('favorites.empty') }}</p>
         <NuxtLink 
-          to="/" 
+          :to="localePath('/')" 
           class="inline-block px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
         >
           {{ $t('favorites.browse') }}

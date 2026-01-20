@@ -11,21 +11,21 @@
       
       <div v-if="loading" class="flex flex-col items-center justify-center py-20">
         <Icon name="lucide:loader-2" class="w-8 h-8 animate-spin text-indigo-600 mb-3" />
-        <p class="text-gray-500 font-medium text-sm animate-pulse">Loading orders...</p>
+        <p class="text-gray-500 font-medium text-sm animate-pulse">{{ $t('orders.loading') }}</p>
       </div>
 
       <div v-else-if="orders.length === 0" class="flex flex-col items-center justify-center py-20 text-center">
         <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-6 ring-8 ring-gray-50">
             <Icon name="lucide:history" class="w-10 h-10 text-gray-400" />
         </div>
-        <h3 class="text-lg font-bold text-gray-900 mb-2">No past orders</h3>
-        <p class="text-gray-500 text-sm mb-8 max-w-xs mx-auto leading-relaxed">It looks like you haven't placed any orders yet. Start your shopping journey today!</p>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">{{ $t('orders.empty') }}</h3>
+        <p class="text-gray-500 text-sm mb-8 max-w-xs mx-auto leading-relaxed">{{ $t('orders.empty_hint') }}</p>
         <NuxtLink 
-            to="/" 
+            :to="localePath('/')" 
             class="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-xl font-bold hover:bg-gray-800 transition-all hover:scale-105 shadow-lg shadow-gray-200"
         >
             <Icon name="lucide:shopping-bag" class="w-4 h-4" />
-            Start Shopping
+            {{ $t('orders.start_shopping') }}
         </NuxtLink>
       </div>
 
@@ -34,13 +34,13 @@
         <NuxtLink 
             v-for="order in orders" 
             :key="order.id" 
-            :to="{ path: '/success', query: { method: order.method || 'cash', orderId: order.id } }"
+            :to="{ path: localePath('/success'), query: { method: order.method || 'cash', orderId: order.id } }"
             class="group block bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-indigo-100 hover:shadow-md transition-all duration-200"
         >
           <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-50">
              <div>
                 <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 flex items-center gap-1">
-                    Order ID
+                    {{ $t('orders.order_id') }}
                     <span class="w-1 h-1 rounded-full bg-gray-300"></span>
                     {{ new Date().toLocaleDateString() }} <!-- Placeholder for date if not available -->
                 </p>
@@ -57,10 +57,10 @@
              </div>
              <div class="flex items-center gap-1.5 px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-xs font-bold border border-gray-100 group-hover:bg-indigo-50 group-hover:text-indigo-600 group-hover:border-indigo-100 transition-colors">
                 <span class="relative flex h-2 w-2">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                   <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                 </span>
-                Completed
+                {{ $t('orders.completed') }}
              </div>
           </div>
           
@@ -75,7 +75,7 @@
           </div>
 
           <div class="flex items-center justify-between pt-4 border-t border-gray-50">
-             <span class="text-sm font-medium text-gray-500">Total Amount</span>
+             <span class="text-sm font-medium text-gray-500">{{ $t('orders.total_amount') }}</span>
              <PriceDisplay :price="calculateTotal(order.cart)" currency="USD" class="text-xl font-black text-gray-900" />
           </div>
         </NuxtLink>
@@ -91,6 +91,7 @@ import { useRouter } from 'vue-router'
 
 const { t } = useI18n()
 const router = useRouter()
+const localePath = useLocalePath()
 const orders = ref<any[]>([])
 const loading = ref(true)
 
