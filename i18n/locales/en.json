@@ -65,5 +65,14 @@
         "settings": "Settings",
         "order_history": "Order History",
         "sign_out": "Sign Out"
+    },
+    "settings": {
+        "title": "Settings",
+        "appearance": "Appearance",
+        "dark_mode": "Dark Mode",
+        "language": "Language",
+        "notifications": "Notifications",
+        "order_updates": "Order Updates",
+        "promos": "Promotions"
     }
 }

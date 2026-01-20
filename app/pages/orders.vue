@@ -9,21 +9,22 @@
 
     <div class="container mx-auto max-w-lg px-4 py-6">
       
-      <div v-if="loading" class="flex flex-col items-center justify-center py-12">
-        <Icon name="lucide:loader-2" class="w-8 h-8 animate-spin text-indigo-500 mb-2" />
-        <p class="text-gray-500 text-sm">Loading orders...</p>
+      <div v-if="loading" class="flex flex-col items-center justify-center py-20">
+        <Icon name="lucide:loader-2" class="w-8 h-8 animate-spin text-indigo-600 mb-3" />
+        <p class="text-gray-500 font-medium text-sm animate-pulse">Loading orders...</p>
       </div>
 
-      <div v-else-if="orders.length === 0" class="flex flex-col items-center justify-center py-12 text-center">
-        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-            <Icon name="lucide:history" class="w-8 h-8 text-gray-400" />
+      <div v-else-if="orders.length === 0" class="flex flex-col items-center justify-center py-20 text-center">
+        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-6 ring-8 ring-gray-50">
+            <Icon name="lucide:history" class="w-10 h-10 text-gray-400" />
         </div>
-        <p class="text-gray-900 font-medium mb-1">No orders yet</p>
-        <p class="text-gray-500 text-sm mb-6">Your past orders will appear here.</p>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">No past orders</h3>
+        <p class="text-gray-500 text-sm mb-8 max-w-xs mx-auto leading-relaxed">It looks like you haven't placed any orders yet. Start your shopping journey today!</p>
         <NuxtLink 
             to="/" 
-            class="inline-block px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-xl font-bold hover:bg-gray-800 transition-all hover:scale-105 shadow-lg shadow-gray-200"
         >
+            <Icon name="lucide:shopping-bag" class="w-4 h-4" />
             Start Shopping
         </NuxtLink>
       </div>
@@ -34,40 +35,48 @@
             v-for="order in orders" 
             :key="order.id" 
             :to="{ path: '/success', query: { method: order.method || 'cash', orderId: order.id } }"
-            class="block bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:border-indigo-100 transition-colors"
+            class="group block bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-indigo-100 hover:shadow-md transition-all duration-200"
         >
           <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-50">
              <div>
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-0.5">Order ID</p>
-                <div class="flex items-center gap-2">
-                    <p class="font-mono font-bold text-gray-900">#{{ order.id }}</p>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                    Order ID
+                    <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                    {{ new Date().toLocaleDateString() }} <!-- Placeholder for date if not available -->
+                </p>
+                <div class="flex items-center gap-2.5">
+                    <p class="font-mono text-base font-bold text-gray-900">#{{ order.id }}</p>
                     <!-- Payment Method Badge -->
-                    <span v-if="order.method === 'pago_movil'" class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200 uppercase">
+                    <span v-if="order.method === 'pago_movil'" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 uppercase tracking-wide">
                         {{ $t('checkout.pago_movil') }}
                     </span>
-                    <span v-else-if="order.method === 'cash'" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 uppercase">
+                    <span v-else-if="order.method === 'cash'" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 uppercase tracking-wide">
                         {{ $t('checkout.cash') }}
                     </span>
                 </div>
              </div>
-             <div class="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-bold border border-green-100">
+             <div class="flex items-center gap-1.5 px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-xs font-bold border border-gray-100 group-hover:bg-indigo-50 group-hover:text-indigo-600 group-hover:border-indigo-100 transition-colors">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
                 Completed
              </div>
           </div>
           
-          <div class="space-y-3 mb-4">
+          <div class="space-y-3 mb-5">
              <div v-for="item in order.cart" :key="item.id" class="flex items-center gap-3">
-                <div class="w-6 h-6 rounded bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500 shrink-0">
-                    {{ item.quantity }}x
+                <div class="w-7 h-7 rounded-lg bg-gray-50 flex items-center justify-center text-xs font-bold text-gray-500 shrink-0 border border-gray-100">
+                    {{ item.quantity }}
                 </div>
-                <p class="text-sm text-gray-700 line-clamp-1 flex-1">{{ item.name }}</p>
-                <PriceDisplay :price="item.price * item.quantity" currency="USD" class="text-sm font-medium text-gray-900" />
+                <p class="text-sm font-medium text-gray-700 line-clamp-1 flex-1">{{ item.name }}</p>
+                <PriceDisplay :price="item.price * item.quantity" currency="USD" class="text-sm font-bold text-gray-900" />
              </div>
           </div>
 
-          <div class="flex items-center justify-between pt-2 border-t border-gray-50">
-             <span class="text-sm text-gray-500">Total Amount</span>
-             <PriceDisplay :price="calculateTotal(order.cart)" currency="USD" class="text-lg font-bold text-indigo-600" />
+          <div class="flex items-center justify-between pt-4 border-t border-gray-50">
+             <span class="text-sm font-medium text-gray-500">Total Amount</span>
+             <PriceDisplay :price="calculateTotal(order.cart)" currency="USD" class="text-xl font-black text-gray-900" />
           </div>
         </NuxtLink>
       </div>
