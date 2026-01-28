@@ -1,4 +1,8 @@
 {
+    "common": {
+        "save": "保存",
+        "cancel": "取消"
+    },
     "welcome": {
         "title": "欢迎",
         "subtitle": "来到 ECHOOSHOP",
@@ -54,7 +58,16 @@
         "payment_details": "付款详情：",
         "ref": "参考：",
         "payment_receipt": "付款收据",
-        "error": "创建订单失败。请重试。"
+        "error": "创建订单失败。请重试。",
+        "add_new": "添加新资料",
+        "add_info": "添加信息",
+        "edit_info": "编辑信息",
+        "welcome_title": "快速注册",
+        "welcome_subtitle": "立即保存您的详细信息以加快未来的结账速度。只需不到一分钟！",
+        "name_placeholder": "例如：张三",
+        "save_and_continue": "创建个人资料",
+        "continue_guest": "以访客身份继续",
+        "add_info_hint": "请添加您的联系信息以继续"
     },
     "success": {
         "confirmed": "订单已确认！",

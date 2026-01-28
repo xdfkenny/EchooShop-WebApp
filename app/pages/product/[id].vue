@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white pb-24 relative">
+  <div class="min-h-screen bg-gray-50 pb-24 relative">
     
     <!-- Hero Image Section -->
     <div class="relative w-full aspect-square bg-gray-100">
@@ -13,9 +13,9 @@
       <!-- Back Button -->
       <button 
         @click="router.back()" 
-        class="absolute top-4 left-4 w-10 h-10 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors z-10"
+        class="absolute top-4 left-4 w-10 h-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white dark:hover:bg-slate-800 transition-colors z-10"
       >
-        <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900" />
+        <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900 dark:text-white" />
       </button>
 
       <!-- Loading State -->

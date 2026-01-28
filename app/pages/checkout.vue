@@ -2,7 +2,7 @@
   <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-32">
     <!-- Header -->
     <header class="bg-white dark:bg-slate-900 sticky top-0 z-40 border-b border-gray-100 dark:border-slate-800 px-4 py-4 flex items-center gap-4">
-      <button @click="router.back()" class="p-2 -ml-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+      <button @click="router.back()" class="w-10 h-10 flex items-center justify-center -ml-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
         <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900 dark:text-white" />
       </button>
       <h1 class="text-lg font-bold text-gray-900 dark:text-white">{{ $t('checkout.title') }}</h1>
@@ -38,30 +38,38 @@
 
       <!-- Customer Info -->
       <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-slate-800 space-y-4">
-        <h2 class="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider">{{ $t('checkout.contact') }}</h2>
-        <div class="space-y-3">
-             <div>
-                <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.name') }}</label>
-                <input v-model="form.name" type="text" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="John Doe" />
-             </div>
-             <div>
-                <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.email') }}</label>
-                <input v-model="form.email" type="email" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="john@example.com" />
-             </div>
-             <div>
-                <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.cedula') }}</label>
-                <input v-model="form.cedula" type="text" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="V-12345678" />
-             </div>
-             <div>
-                <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.whatsapp') }}</label>
-                <input v-model="form.whatsapp" type="tel" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="+58 412 1234567" />
-             </div>
-             <div>
-                <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.address') }}</label>
-                <textarea v-model="form.address" rows="2" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm resize-none" placeholder="Av. Principal, Edif. Blue, Piso 1, Apt 1A"></textarea>
-             </div>
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider">{{ $t('checkout.contact') }}</h2>
+        </div>
+        
+        <CustomerInfoSlider 
+          :profiles="customerProfiles" 
+          :selected-id="selectedProfileId"
+          @add="openAddModal"
+          @select="selectProfile"
+          @edit="openEditModal"
+        />
+
+        <!-- Hidden input form for validation but bound to the current form state -->
+        <div v-if="!selectedProfileId && !customerProfiles.length" class="text-center py-4 text-gray-500 text-sm italic">
+          {{ $t('checkout.add_info_hint') || 'Please add your contact information to continue' }}
         </div>
       </section>
+
+      <!-- CustomerInfo Modal -->
+      <CustomerInfoModal 
+        :is-open="isModalOpen"
+        :initial-data="editingProfile"
+        @close="isModalOpen = false"
+        @save="saveProfile"
+      />
+
+      <!-- Welcome/Registration Modal -->
+      <CheckoutWelcomeModal
+        :is-open="isWelcomeModalOpen"
+        @close="isWelcomeModalOpen = false"
+        @save="handleQuickRegistration"
+      />
 
       <!-- Payment Method -->
       <section class="space-y-4">
@@ -182,6 +190,12 @@ const totalWithTax = computed(() => cartTotal.value * (1 + TAX_RATE))
 const paymentMethod = ref<'pago_movil' | 'cash'>('pago_movil')
 const isProcessing = ref(false)
 
+// Customer Profiles Management
+const customerProfiles = useCookie<any[]>('customer_profiles', { default: () => [] })
+const selectedProfileId = ref<string | undefined>(undefined)
+const isModalOpen = ref(false)
+const editingProfile = ref<any>(null)
+
 const form = ref({
     name: '',
     email: '',
@@ -190,6 +204,60 @@ const form = ref({
     address: '',
     paymentProof: null as File | null
 })
+
+// Initialize with last selected profile if exists
+if (customerProfiles.value.length > 0) {
+    const lastProfile = customerProfiles.value[0]
+    selectProfile(lastProfile)
+}
+
+function selectProfile(profile: any) {
+    selectedProfileId.value = profile.id
+    form.value.name = profile.name
+    form.value.email = profile.email
+    form.value.whatsapp = profile.whatsapp
+    form.value.cedula = profile.cedula
+    form.value.address = profile.address
+}
+
+const isWelcomeModalOpen = ref(false)
+
+onMounted(() => {
+    // Show welcome modal if no profiles exist
+    if (customerProfiles.value.length === 0) {
+        // Small delay for better UX
+        setTimeout(() => {
+            isWelcomeModalOpen.value = true
+        }, 500)
+    }
+})
+
+function handleQuickRegistration(data: { name: string }) {
+    isWelcomeModalOpen.value = false
+    // Open the full add modal with the name pre-filled
+    openAddModal()
+    form.value.name = data.name
+}
+
+function openAddModal() {
+    editingProfile.value = null
+    isModalOpen.value = true
+}
+
+function openEditModal(profile: any) {
+    editingProfile.value = profile
+    isModalOpen.value = true
+}
+
+function saveProfile(profileData: any) {
+    const index = customerProfiles.value.findIndex(p => p.id === profileData.id)
+    if (index !== -1) {
+        customerProfiles.value[index] = profileData
+    } else {
+        customerProfiles.value.unshift(profileData)
+    }
+    selectProfile(profileData)
+}
 
 const handleFileUpload = (event: Event) => {
     const target = event.target as HTMLInputElement
