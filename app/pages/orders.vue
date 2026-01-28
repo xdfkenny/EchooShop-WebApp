@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-24">
     <header class="bg-white dark:bg-slate-900 sticky top-0 z-40 border-b border-gray-100 dark:border-slate-800 px-4 py-4 flex items-center gap-4">
-      <button @click="router.back()" class="p-2 -ml-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+      <button @click="router.back()" class="w-10 h-10 flex items-center justify-center -ml-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
         <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900 dark:text-white" />
       </button>
       <h1 class="text-lg font-bold text-gray-900 dark:text-white">{{ $t('user_profile.order_history') }}</h1>
@@ -69,7 +69,7 @@
                 <div class="w-7 h-7 rounded-lg bg-gray-50 flex items-center justify-center text-xs font-bold text-gray-500 shrink-0 border border-gray-100">
                     {{ item.quantity }}
                 </div>
-                <p class="text-sm font-medium text-gray-700 line-clamp-1 flex-1">{{ item.name }}</p>
+                <p class="text-sm font-medium text-gray-700 dark:text-gray-200 line-clamp-1 flex-1">{{ item.name }}</p>
                 <PriceDisplay :price="item.price * item.quantity" currency="USD" class="text-sm font-bold text-gray-900" />
              </div>
           </div>

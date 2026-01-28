@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white dark:bg-slate-950 pb-24">
+  <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-24">
     <TheHeader :hide-logo="true" :hide-user-icon="true" />
     
     <div class="w-full max-w-lg mx-auto px-4 mt-6">

@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-24">
     <header class="bg-white dark:bg-slate-900 sticky top-0 z-40 border-b border-gray-100 dark:border-slate-800 px-4 py-4 flex items-center gap-4">
-      <button @click="router.push(localePath('/user'))" class="p-2 -ml-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+      <button @click="router.push(localePath('/user'))" class="w-10 h-10 flex items-center justify-center -ml-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
         <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900 dark:text-white" />
       </button>
       <h1 class="text-lg font-bold text-gray-900 dark:text-white">{{ $t('settings.title') }}</h1>
@@ -22,12 +22,12 @@
             <!-- Theme Toggle -->
             <button 
               @click="toggleTheme"
-              class="w-12 h-7 rounded-full relative transition-colors duration-200"
+              class="w-12 h-7 rounded-full relative transition-colors duration-200 flex-shrink-0"
               :class="isDarkMode ? 'bg-indigo-600' : 'bg-gray-200'"
             >
                 <span 
-                  class="absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm transform transition-transform duration-200"
-                  :class="isDarkMode ? 'translate-x-6' : 'translate-x-1'"
+                  class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-sm transform transition-transform duration-200"
+                  :class="isDarkMode ? 'translate-x-5' : 'translate-x-0'"
                 ></span>
             </button>
         </div>
@@ -55,7 +55,7 @@
         </div>
       </section>
 
-      <!-- Notifications Section (Mock) -->
+      <!-- Notifications Section -->
       <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-slate-800">
         <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">{{ $t('settings.notifications') }}</h2>
         <div class="space-y-6">
@@ -69,8 +69,15 @@
                         <p class="text-xs text-gray-500 dark:text-gray-400">Get notified about order status</p>
                     </div>
                 </div>
-                <button class="w-12 h-7 rounded-full bg-indigo-600 relative transition-colors duration-200">
-                    <span class="absolute right-1 top-1 w-5 h-5 bg-white rounded-full shadow-sm transform transition-transform duration-200"></span>
+                <button 
+                  @click="orderUpdates = !orderUpdates"
+                  class="w-12 h-7 rounded-full relative transition-colors duration-200 flex-shrink-0"
+                  :class="orderUpdates ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'"
+                >
+                    <span 
+                      class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-sm transform transition-transform duration-200"
+                      :class="orderUpdates ? 'translate-x-5' : 'translate-x-0'"
+                    ></span>
                 </button>
             </div>
              <div class="flex items-center justify-between">
@@ -83,8 +90,15 @@
                         <p class="text-xs text-gray-500 dark:text-gray-400">Receive offers and discounts</p>
                     </div>
                 </div>
-                <button class="w-12 h-7 rounded-full bg-gray-200 dark:bg-gray-700 relative transition-colors duration-200">
-                    <span class="absolute left-1 top-1 w-5 h-5 bg-white dark:bg-slate-300 rounded-full shadow-sm transform transition-transform duration-200"></span>
+                <button 
+                  @click="promos = !promos"
+                  class="w-12 h-7 rounded-full relative transition-colors duration-200 flex-shrink-0"
+                  :class="promos ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'"
+                >
+                    <span 
+                      class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-sm transform transition-transform duration-200"
+                      :class="promos ? 'translate-x-5' : 'translate-x-0'"
+                    ></span>
                 </button>
             </div>
         </div>
@@ -100,7 +114,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
@@ -108,6 +122,9 @@ const router = useRouter()
 const { locale, setLocale } = useI18n()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
+
+const orderUpdates = ref(true)
+const promos = ref(false)
 
 const isDarkMode = computed({
     get: () => colorMode.value === 'dark',

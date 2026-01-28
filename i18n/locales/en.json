@@ -1,4 +1,8 @@
 {
+    "common": {
+        "save": "Save",
+        "cancel": "Cancel"
+    },
     "welcome": {
         "title": "WELCOME",
         "subtitle": "TO ECHOOSHOP",
@@ -54,7 +58,16 @@
         "payment_details": "Payment Details:",
         "ref": "Ref:",
         "payment_receipt": "Payment Receipt",
-        "error": "Failed to create order. Please try again."
+        "error": "Failed to create order. Please try again.",
+        "add_new": "Add New Profile",
+        "add_info": "Add Information",
+        "edit_info": "Edit Information",
+        "welcome_title": "Quick Registration",
+        "welcome_subtitle": "Save your details now to speed up your future checkouts. It takes less than a minute!",
+        "name_placeholder": "e.g. John Doe",
+        "save_and_continue": "Start Profile",
+        "continue_guest": "Continue as Guest",
+        "add_info_hint": "Please add your contact information to continue"
     },
     "success": {
         "confirmed": "Order Confirmed!",

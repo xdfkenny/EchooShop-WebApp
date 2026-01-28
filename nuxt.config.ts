@@ -14,8 +14,39 @@ export default defineNuxtConfig({
     '@element-plus/nuxt',
     '@nuxtjs/i18n',
     '@pinia/nuxt',
-    '@nuxtjs/color-mode'
+    '@nuxtjs/color-mode',
+    '@vite-pwa/nuxt'
   ],
+
+  pwa: {
+    manifest: {
+      name: 'Echoo | Premium Digital Platform',
+      short_name: 'Echoo',
+      description: 'Modern, high-performance digital platform for the next generation of businesses.',
+      theme_color: '#0f172a',
+      icons: [
+        {
+          src: '/icon.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'any maskable'
+        }
+      ]
+    },
+    workbox: {
+      navigateFallback: '/',
+      globPatterns: ['**/*.{js,css,html,png,svg,ico}']
+    },
+    devOptions: {
+      enabled: true,
+      type: 'module',
+      suppressWarnings: true
+    }
+  },
+
+  experimental: {
+    payloadExtraction: true
+  },
 
   colorMode: {
     classSuffix: '',

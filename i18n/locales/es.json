@@ -1,4 +1,8 @@
 {
+    "common": {
+        "save": "Guardar",
+        "cancel": "Cancelar"
+    },
     "welcome": {
         "title": "BIENVENIDO",
         "subtitle": "A ECHOOSHOP",
@@ -54,7 +58,16 @@
         "payment_details": "Detalles de Pago:",
         "ref": "Ref:",
         "payment_receipt": "Comprobante de Pago",
-        "error": "Error al crear el pedido. Por favor intente de nuevo."
+        "error": "Error al crear el pedido. Por favor intente de nuevo.",
+        "add_new": "Nuevo Perfil",
+        "add_info": "Agregar Información",
+        "edit_info": "Editar Información",
+        "welcome_title": "Registro Rápido",
+        "welcome_subtitle": "¡Guarda tus datos ahora para agilizar tus futuros pagos! Toma menos de un minuto.",
+        "name_placeholder": "ej. Juan Pérez",
+        "save_and_continue": "Crear Perfil",
+        "continue_guest": "Continuar como Invitado",
+        "add_info_hint": "Por favor agregue su información de contacto para continuar"
     },
     "success": {
         "confirmed": "¡Pedido Confirmado!",

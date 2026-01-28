@@ -1,7 +1,7 @@
 <template>
   <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-lg shadow-gray-100/50 dark:shadow-none border border-gray-100 dark:border-slate-800 text-center relative overflow-hidden">
     <!-- Background element for visual flair -->
-    <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/50 dark:to-purple-950/50 -z-0"></div>
+    <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-950/50 dark:to-indigo-900/50 -z-0"></div>
  
     <div class="relative z-10">
         <div class="w-24 h-24 mx-auto bg-white dark:bg-slate-800 rounded-full flex items-center justify-center mb-4 overflow-hidden shadow-sm border-4 border-white dark:border-slate-900">
