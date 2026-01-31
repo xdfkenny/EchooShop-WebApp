@@ -6,9 +6,10 @@
 
 
       <div v-if="favorites.length === 0" class="flex flex-col items-center justify-center py-12 text-center">
-        <div class="w-16 h-16 bg-gray-50 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
+        <div class="w-16 h-16 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
           <Icon name="lucide:heart" class="w-8 h-8 text-gray-300 dark:text-slate-600" />
         </div>
+        <h2 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Your favorite is empty</h2>
         <p class="text-gray-500 dark:text-slate-400 mb-6">{{ $t('favorites.empty') }}</p>
         <NuxtLink 
           :to="localePath('/')" 
