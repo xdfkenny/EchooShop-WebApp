@@ -303,7 +303,39 @@ const confirmOrder = async () => {
             method: 'POST', 
             body: formData 
         })
-        const orderId = (res as any).id
+        const newOrder = res as any
+        const orderId = newOrder.id
+
+        // SAVE TO LOCAL STORAGE (Client-Side Persistence)
+        if (import.meta.client) {
+            try {
+                const MAX_HISTORY_ENTRIES = 20
+                const history = JSON.parse(localStorage.getItem('echoo_history') || '[]')
+                
+                // Create a trimmed summary to save space
+                const orderSummary = {
+                    id: newOrder.id,
+                    createdAt: newOrder.createdAt,
+                    method: newOrder.method,
+                    total: cartTotal.value * (1 + TAX_RATE), // Calculate total here as it might not be in the sanitized response
+                    itemsCount: cartItems.value.length,
+                    // We can keep the cart names for display, but maybe not full details if we want to save space
+                    // For now, keeping a simplified version of items might be good, or just rely on itemsCount/total for the list
+                    items: cartItems.value.map(i => ({ name: i.name, quantity: i.quantity, price: i.price }))
+                }
+
+                history.unshift(orderSummary) // Add new order to top
+                
+                // Cap history length
+                while (history.length > MAX_HISTORY_ENTRIES) {
+                    history.pop()
+                }
+
+                localStorage.setItem('echoo_history', JSON.stringify(history))
+            } catch (e) {
+                console.error('Failed to save order to history', e)
+            }
+        }
 
         clearCart()
         router.push({ path: localePath('/success'), query: { method: paymentMethod.value, orderId } })
