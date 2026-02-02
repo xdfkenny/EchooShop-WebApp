@@ -24,7 +24,18 @@ export default defineNuxtConfig({
       short_name: 'Echoo',
       description: 'Modern, high-performance digital platform for the next generation of businesses.',
       theme_color: '#0f172a',
+      background_color: '#ffffff',
+      display: 'standalone',
+      orientation: 'portrait',
+      start_url: '/',
+      scope: '/',
+      id: '/',
       icons: [
+        {
+          src: '/icon.png',
+          sizes: '192x192',
+          type: 'image/png'
+        },
         {
           src: '/icon.png',
           sizes: '512x512',
@@ -34,7 +45,7 @@ export default defineNuxtConfig({
       ]
     },
     workbox: {
-      navigateFallback: '/',
+      navigateFallback: null,
       globPatterns: ['**/*.{js,css,html,png,svg,ico}']
     },
     devOptions: {
@@ -79,10 +90,16 @@ export default defineNuxtConfig({
     head: {
       title: 'Echoo | Premium Digital Platform',
       meta: [
-        { name: 'description', content: 'Modern, high-performance digital platform for the next generation of businesses.' }
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover' },
+        { name: 'description', content: 'Modern, high-performance digital platform for the next generation of businesses.' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+        { name: 'apple-mobile-web-app-title', content: 'Echoo' },
+        { name: 'mobile-web-app-capable', content: 'yes' }
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap' }
