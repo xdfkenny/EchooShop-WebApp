@@ -23,6 +23,8 @@ export default defineNuxtConfig({
       name: 'Echoo | Premium Digital Platform',
       short_name: 'Echoo',
       description: 'Modern, high-performance digital platform for the next generation of businesses.',
+      lang: 'es',
+      categories: ['shopping', 'productivity'],
       theme_color: '#0f172a',
       background_color: '#ffffff',
       display: 'standalone',
@@ -72,12 +74,8 @@ export default defineNuxtConfig({
     ],
     defaultLocale: 'es',
     langDir: 'locales',
-    strategy: 'prefix_except_default',
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'root',
-    },
+    strategy: 'no_prefix',
+    detectBrowserLanguage: false, // Disabled to prevent PWA startup redirects on iOS
     debug: false,
   },
 
@@ -104,6 +102,15 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap' }
       ]
+    }
+  },
+
+  nitro: {
+    storage: {
+      data: {
+        driver: process.env.NODE_ENV === 'development' ? 'fs' : 'vercelKv',
+        base: './.data/db'
+      }
     }
   },
 
