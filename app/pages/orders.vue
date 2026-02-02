@@ -42,7 +42,7 @@
                 <p class="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 flex items-center gap-1">
                     {{ $t('orders.order_id') }}
                     <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-slate-700"></span>
-                    {{ new Date().toLocaleDateString() }} <!-- Placeholder for date if not available -->
+                    {{ new Date(order.createdAt || Date.now()).toLocaleDateString() }}
                 </p>
                 <div class="flex items-center gap-2.5">
                     <p class="font-mono text-base font-bold text-gray-900 dark:text-white">#{{ order.id }}</p>
@@ -108,7 +108,9 @@ onMounted(() => {
         if (typeof localStorage !== 'undefined') {
             const raw = localStorage.getItem('echoo_history')
             if (raw) {
-                orders.value = JSON.parse(raw)
+                const parsed = JSON.parse(raw)
+                // Filter out any invalid null/undefined entries or partial records
+                orders.value = Array.isArray(parsed) ? parsed.filter((o: any) => o && o.id) : []
             }
         }
     } catch (e) {
