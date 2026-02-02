@@ -66,7 +66,7 @@
                     </div>
                     <div>
                         <p class="font-medium text-gray-900 dark:text-white">{{ $t('settings.order_updates') }}</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Get notified about order status</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ $t('settings.updates_desc') }}</p>
                     </div>
                 </div>
                 <button 
@@ -87,7 +87,7 @@
                     </div>
                     <div>
                         <p class="font-medium text-gray-900 dark:text-white">{{ $t('settings.promos') }}</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Receive offers and discounts</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ $t('settings.promos_desc') }}</p>
                     </div>
                 </div>
                 <button 

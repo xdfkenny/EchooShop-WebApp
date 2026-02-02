@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
     }
   })
 
-  const record = createOrder(payload)
+  const record = await createOrder(payload)
 
   // Sanitize response to prevent PII exposure
   // We explicitly select only the fields safe for the client/storage

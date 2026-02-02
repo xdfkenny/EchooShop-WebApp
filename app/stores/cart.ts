@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import type { Product, CartItem } from '~/types'
 
+type id = number | string
+
 export const useCartStore = defineStore('cart', {
     state: () => ({
         items: [] as CartItem[]
@@ -42,5 +44,3 @@ export const useCartStore = defineStore('cart', {
         }
     }
 })
-
-type id = number | string

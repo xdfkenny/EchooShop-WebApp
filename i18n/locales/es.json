@@ -103,6 +103,8 @@
         "language": "Idioma",
         "notifications": "Notificaciones",
         "order_updates": "Actualizaciones de Pedidos",
-        "promos": "Promociones"
+        "promos": "Promociones",
+        "promos_desc": "Recibe ofertas y descuentos",
+        "updates_desc": "Recibe actualizaciones del pedido"
     }
 }
