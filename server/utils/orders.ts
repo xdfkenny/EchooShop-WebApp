@@ -1,14 +1,17 @@
 const orders = new Map<string, any>()
 
 export function createOrder(payload: any) {
-  const random = Math.floor(1000 + Math.random() * 9000)
-  const id = `ECHO-${random}`
+  // Generate a random 6-digit number and prefix it with 'EC' (short for Echoo)
+  const random = Math.floor(100000 + Math.random() * 900000)
+  const id = `EC-${random}`
+
   const record = {
     id,
     createdAt: Date.now(),
     ...payload
   }
   orders.set(id, record)
+
   // Log order details to the server console for auditing
   try {
     console.log('--- New Order Created ---')

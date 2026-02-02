@@ -5,6 +5,7 @@ export const PRODUCTS = [
         price: 15.99,
         image: 'https://placehold.co/400x400/png?text=Camiseta',
         description: 'Soft and comfortable t-shirt, 100% cotton.',
+        currency: 'USD',
         category: 'Clothing'
     },
     {
@@ -13,6 +14,7 @@ export const PRODUCTS = [
         price: 39.99,
         image: 'https://placehold.co/400x400/png?text=Vaqueros',
         description: 'Modern slim fit jeans.',
+        currency: 'USD',
         category: 'Clothing'
     },
     {
@@ -21,6 +23,7 @@ export const PRODUCTS = [
         price: 59.99,
         image: 'https://placehold.co/400x400/png?text=Zapatillas',
         description: 'Ideal for running or daily use.',
+        currency: 'USD',
         category: 'Footwear'
     },
     {
@@ -29,6 +32,7 @@ export const PRODUCTS = [
         price: 89.99,
         image: 'https://placehold.co/400x400/png?text=Chaqueta',
         description: 'Classic and durable style.',
+        currency: 'USD',
         category: 'Clothing'
     },
     {
@@ -37,6 +41,7 @@ export const PRODUCTS = [
         price: 120.00,
         image: 'https://placehold.co/400x400/png?text=Reloj',
         description: 'Elegant and water resistant.',
+        currency: 'USD',
         category: 'Accessories'
     },
     {
@@ -45,6 +50,7 @@ export const PRODUCTS = [
         price: 12.50,
         image: 'https://placehold.co/400x400/png?text=Gorra',
         description: 'Stylish sun protection.',
+        currency: 'USD',
         category: 'Accessories'
     },
     {
@@ -53,6 +59,7 @@ export const PRODUCTS = [
         price: 35.00,
         image: 'https://placehold.co/400x400/png?text=Mochila',
         description: 'Spacious with laptop compartment.',
+        currency: 'USD',
         category: 'Accessories'
     },
     {
@@ -61,6 +68,7 @@ export const PRODUCTS = [
         price: 18.00,
         image: 'https://placehold.co/400x400/png?text=Bufanda',
         description: 'Keep warm in winter.',
+        currency: 'USD',
         category: 'Clothing'
     }
 ]

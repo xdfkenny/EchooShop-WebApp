@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-32">
+  <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-32" v-loading="isProcessing">
     <!-- Header -->
     <header class="bg-white dark:bg-slate-900 sticky top-0 z-40 border-b border-gray-100 dark:border-slate-800 px-4 py-4 flex items-center gap-4">
       <button @click="router.back()" class="w-10 h-10 flex items-center justify-center -ml-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">

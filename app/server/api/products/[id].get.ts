@@ -1,4 +1,4 @@
-import { getProducts, MOCK_COMMENTS } from '~/server/utils/products'
+import { getProducts, MOCK_COMMENTS } from '../../utils/products'
 
 export default defineEventHandler((event) => {
     const idStr = getRouterParam(event, 'id')
