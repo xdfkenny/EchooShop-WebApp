@@ -36,7 +36,7 @@
                 <span class="text-xl font-mono font-bold text-slate-800 dark:text-white tracking-wider mb-6">#{{ orderId }}</span>
                 
                 <!-- QR Code -->
-                <div class="bg-white dark:bg-white p-3 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                <div v-if="orderId" class="bg-white dark:bg-white p-3 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
                     <img 
                         :src="`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${orderId}`" 
                         alt="Order QR Code" 

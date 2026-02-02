@@ -108,10 +108,35 @@ onMounted(async () => {
         try {
             // Fetch all orders concurrently
             const results = await Promise.all(
-                orderIds.map(id => $fetch(`/api/orders/${id}`).catch(() => null))
+                orderIds.map(async id => {
+                    try {
+                        return await $fetch(`/api/orders/${id}`)
+                    } catch (err: any) {
+                        // If 404 (Not Found), it means the server forgot this order (in-memory reset)
+                        // confirmed missing
+                        if (err.statusCode === 404 || err.response?.status === 404) {
+                            return null
+                        }
+                        // For other errors (network, 500), keep the ID so we don't lose it
+                        return { id, _error: true }
+                    }
+                })
             )
-            // Filter out failed fetches
-            orders.value = results.filter(o => o !== null).reverse() // Show newest first
+            
+            // UI: Show only successfully loaded orders (filter out nulls and error sentinels)
+            const loadedOrders = results.filter(o => o !== null && !o._error)
+            orders.value = loadedOrders.reverse() // Show newest first
+
+            // Cookie: Only remove confirmed missing (null) orders. Keep successes matches and error matches.
+            // We reconstruct the list based on what is NOT null.
+            const keptResults = results.filter(o => o !== null)
+            
+            if (keptResults.length !== orderIds.length) {
+                // Some were 404, so update cookie
+                const newIds = keptResults.map((o: any) => o.id)
+                ordersCookie.value = newIds
+            }
+            
         } catch (e) {
             console.error('Failed to fetch orders', e)
         }
