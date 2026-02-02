@@ -1,11 +1,10 @@
-import { getProducts, MOCK_COMMENTS } from '../../utils/products'
+import { getProductById, MOCK_COMMENTS } from '../../utils/products'
 
 export default defineEventHandler((event) => {
     const idStr = getRouterParam(event, 'id')
     const id = Number(idStr)
 
-    const products = getProducts()
-    const product = products.find((p: any) => p.id === id)
+    const product = getProductById(id)
 
     if (!product) {
         throw createError({
