@@ -108,7 +108,7 @@ export default defineNuxtConfig({
   nitro: {
     storage: {
       data: {
-        driver: process.env.NODE_ENV === 'development' ? 'fs' : 'vercelKv',
+        driver: process.env.NODE_ENV === 'development' ? 'fs' : 'vercel-kv',
         base: './.data/db'
       }
     }
