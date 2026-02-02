@@ -24,5 +24,17 @@ export default defineEventHandler(async (event) => {
   })
 
   const record = createOrder(payload)
-  return { id: record.id }
+
+  // Sanitize response to prevent PII exposure
+  // We explicitly select only the fields safe for the client/storage
+  const sanitizedRecord = {
+    id: record.id,
+    createdAt: record.createdAt,
+    method: record.method,
+    cart: record.cart,
+    // paymentProof metadata is safe, but typically we just need the status
+    paymentProof: record.paymentProof ? { type: record.paymentProof.type } : null
+  }
+
+  return sanitizedRecord
 })

@@ -91,14 +91,30 @@ const orderId = computed(() => {
         return (id as string) || ''
 })
 
-// Validate order against server
+// Validate order against server or local storage
 const { data: orderData, error: orderError, pending } = useAsyncData(
     'order-details',
     async () => {
         if (!orderId.value) return null
+        
+        // 1. Try Client-Side Storage first (Persistence Fix)
+        if (import.meta.client) {
+            try {
+                const history = JSON.parse(localStorage.getItem('echoo_history') || '[]')
+                const localOrder = history.find((o: any) => o.id === orderId.value)
+                if (localOrder) {
+                    return localOrder
+                }
+            } catch (e) {
+                console.error('Failed to read local history', e)
+            }
+        }
+
+        // 2. Fallback to API (for backward compatibility or fresh links)
         return await $fetch(`/api/orders/${orderId.value}` as string)
     },
     { 
+        server: false, // Run only on client to avoid hydration mismatch with localStorage
         immediate: !!orderId.value,
         watch: [orderId]
     }
@@ -116,20 +132,8 @@ const paymentMethodMismatch = computed(() => {
     return !!methodInQuery.value && methodInQuery.value !== (orderData.value as any).method
 })
 
-// Only consider the order valid when server confirms it and payment method matches
+// Only consider the order valid when server/local confirms it and payment method matches
 const hasOrderId = computed(() => !!orderData.value && !paymentMethodMismatch.value)
-
-// Save order to history cookie
-if (import.meta.client) {
-    watch(hasOrderId, (valid) => {
-        if (valid && orderId.value) {
-            const ordersCookie = useCookie<string[]>('echoo_orders', { default: () => [] })
-            if (!ordersCookie.value.includes(orderId.value)) {
-                ordersCookie.value.push(orderId.value)
-            }
-        }
-    }, { immediate: true })
-}
 </script>
 
 <style scoped>
