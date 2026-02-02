@@ -65,7 +65,7 @@
           </div>
           
           <div class="space-y-3 mb-5">
-             <div v-for="item in order.cart" :key="item.id" class="flex items-center gap-3">
+             <div v-for="item in (order.items || order.cart || [])" :key="item.id" class="flex items-center gap-3">
                 <div class="w-7 h-7 rounded-lg bg-gray-50 flex items-center justify-center text-xs font-bold text-gray-500 shrink-0 border border-gray-100">
                     {{ item.quantity }}
                 </div>
@@ -76,7 +76,7 @@
 
           <div class="flex items-center justify-between pt-4 border-t border-gray-50">
              <span class="text-sm font-medium text-gray-500">{{ $t('orders.total_amount') }}</span>
-             <PriceDisplay :price="calculateTotal(order.cart)" currency="USD" class="text-xl font-black text-gray-900" />
+             <PriceDisplay :price="order.total ?? calculateTotal(order.items || order.cart || [])" currency="USD" class="text-xl font-black text-gray-900" />
           </div>
         </NuxtLink>
       </div>
