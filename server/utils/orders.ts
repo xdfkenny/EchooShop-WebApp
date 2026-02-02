@@ -1,9 +1,14 @@
 const orders = new Map<string, any>()
 
 export function createOrder(payload: any) {
-  // Generate a random 6-digit number and prefix it with 'EC' (short for Echoo)
-  const random = Math.floor(100000 + Math.random() * 900000)
-  const id = `EC-${random}`
+  let id: string
+
+  // Generate a random 6-digit number and prefix it with 'EC'
+  // Ensure uniqueness by checking collision against existing orders
+  do {
+    const random = Math.floor(100000 + Math.random() * 900000)
+    id = `EC-${random}`
+  } while (orders.has(id))
 
   const record = {
     id,
