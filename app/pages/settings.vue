@@ -106,7 +106,7 @@
 
       <!-- About Section -->
       <div class="text-center pt-8 pb-4">
-        <p class="text-xs font-medium text-gray-400">Echoo App v1.0.0</p>
+        <p class="text-xs font-medium text-gray-400">{{ $t('settings.app_version', { version: appVersion }) }}</p>
       </div>
 
     </div>
@@ -119,9 +119,11 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
-const { locale, setLocale } = useI18n()
+const { locale, setLocale, t } = useI18n()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
+
+const appVersion = '1.0.0'
 
 const orderUpdates = ref(true)
 const promos = ref(false)
@@ -139,9 +141,9 @@ const toggleTheme = () => {
     isDarkMode.value = !isDarkMode.value
 }
 
-const availableLocales: { code: 'en' | 'es' | 'zh', name: string, flag: string }[] = [
-    { code: 'en', name: 'English', flag: '🇺🇸' },
-    { code: 'es', name: 'Español', flag: '🇪🇸' },
-    { code: 'zh', name: '中文', flag: '🇨🇳' }
-]
+const availableLocales = computed((): { code: 'en' | 'es' | 'zh', name: string, flag: string }[] => [
+    { code: 'en', name: t('settings.languages.en'), flag: '🇺🇸' },
+    { code: 'es', name: t('settings.languages.es'), flag: '🇪🇸' },
+    { code: 'zh', name: t('settings.languages.zh'), flag: '🇨🇳' }
+])
 </script>

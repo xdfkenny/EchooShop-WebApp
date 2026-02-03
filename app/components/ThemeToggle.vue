@@ -2,7 +2,7 @@
   <button 
     @click="toggleTheme" 
     class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
-    :aria-label="`Switch to ${isDark ? 'light' : 'dark'} mode`"
+    :aria-label="isDark ? $t('settings.switch_to_light') : $t('settings.switch_to_dark')"
   >
     <Icon 
       v-if="isDark" 

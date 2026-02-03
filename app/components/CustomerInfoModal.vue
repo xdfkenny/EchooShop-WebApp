@@ -13,25 +13,25 @@
       <div class="p-6 space-y-4">
         <div>
           <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.name') }}</label>
-          <input v-model="form.name" type="text" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="John Doe" />
+          <input v-model="form.name" type="text" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" :placeholder="$t('checkout.name_placeholder')" />
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.email') }}</label>
-          <input v-model="form.email" type="email" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="john@example.com" />
+          <input v-model="form.email" type="email" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" :placeholder="$t('checkout.email_placeholder')" />
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.cedula') }}</label>
-            <input v-model="form.cedula" type="text" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="V-12345678" />
+            <input v-model="form.cedula" type="text" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" :placeholder="$t('checkout.cedula_placeholder')" />
           </div>
           <div>
             <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.whatsapp') }}</label>
-            <input v-model="form.whatsapp" type="tel" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" placeholder="+58 412 1234567" />
+            <input v-model="form.whatsapp" type="tel" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm" :placeholder="$t('checkout.whatsapp_placeholder')" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('checkout.address') }}</label>
-          <textarea v-model="form.address" rows="3" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm resize-none" placeholder="Av. Principal, Edif. Blue, Piso 1, Apt 1A"></textarea>
+          <textarea v-model="form.address" rows="3" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm resize-none" :placeholder="$t('checkout.address_placeholder')"></textarea>
         </div>
       </div>
 

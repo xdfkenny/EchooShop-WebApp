@@ -1,14 +1,20 @@
 {
     "common": {
         "save": "保存",
-        "cancel": "取消"
+        "cancel": "取消",
+        "decrease_quantity": "减少数量",
+        "increase_quantity": "增加数量",
+        "remove_item": "移除商品",
+        "app_logo_alt": "EchooShop 标志",
+        "copyright": "© {year} Echoo Inc.",
+        "you": "你"
     },
     "welcome": {
         "title": "欢迎",
         "subtitle": "来到 ECHOOSHOP",
         "enter": "进入商店",
-        "quality": "优质品",
-        "prices": "最优价格"
+        "quality": "优质好物",
+        "prices": "最佳价格"
     },
     "nav": {
         "home": "首页",
@@ -18,7 +24,22 @@
     },
     "product": {
         "add": "加入购物车",
-        "added": "已添加"
+        "added": "已添加",
+        "rating": "{rating}（{count} 条评价）",
+        "comments": "评论",
+        "add_comment": "添加评论",
+        "your_rating": "你的评分：",
+        "comment_placeholder": "分享你的想法...",
+        "post_comment": "发布评论",
+        "added_title": "已加入购物车",
+        "added_message": "“{name}”已加入购物车。",
+        "add_more": "再加一些",
+        "qty": "数量",
+        "add_more_button": "再加 {count}",
+        "go_to_cart": "去购物车",
+        "continue_shopping": "继续购物",
+        "toggle_favorite": "切换收藏",
+        "comment_posted": "评论已发布！"
     },
     "cart": {
         "title": "购物车",
@@ -27,66 +48,76 @@
         "total": "总计",
         "checkout": "去结账",
         "clear": "清空购物车",
-        "empty": "购物车是空的",
+        "empty": "购物车为空",
         "empty_hint": "看起来你还没有添加任何商品。",
-        "start_shopping": "浏览商店"
+        "start_shopping": "开始购物"
     },
     "favorites": {
-        "empty": "您还没有收藏的商品。",
-        "browse": "浏览商品"
+        "empty": "你还没有收藏任何商品。",
+        "browse": "浏览商品",
+        "empty_title": "收藏为空",
+        "remove": "移除收藏"
     },
     "checkout": {
         "title": "结账",
         "summary": "订单摘要",
         "contact": "联系信息",
-        "name": "全名",
-        "email": "电子邮件",
+        "name": "姓名",
+        "email": "邮箱",
         "whatsapp": "WhatsApp 号码",
-        "cedula": "身份证 (ID)",
+        "cedula": "身份证（Cédula）",
         "address": "收货地址",
         "method": "支付方式",
-        "pago_movil": "移动支付 (Pago Móvil)",
+        "pago_movil": "Pago Móvil",
         "cash": "现金",
         "bank": "银行",
-        "phone": "电话号码",
-        "upload": "上传收据照片",
+        "phone": "电话",
+        "upload": "上传付款凭证",
         "uploaded": "凭证已上传",
-        "cash_note": "请在送货时准备好确切金额。",
+        "cash_note": "请在送货时准备好准确金额。",
         "confirm": "确认订单",
         "processing": "处理中...",
         "qty": "数量：",
         "payment_details": "付款详情：",
         "ref": "参考：",
-        "payment_receipt": "付款收据",
-        "error": "创建订单失败。请重试。",
+        "payment_receipt": "付款凭证",
+        "error": "创建订单失败，请重试。",
         "add_new": "添加新资料",
         "add_info": "添加信息",
         "edit_info": "编辑信息",
         "welcome_title": "快速注册",
-        "welcome_subtitle": "立即保存您的详细信息以加快未来的结账速度。只需不到一分钟！",
+        "welcome_subtitle": "现在保存你的信息可加快以后结账流程，只需不到一分钟！",
         "name_placeholder": "例如：张三",
-        "save_and_continue": "创建个人资料",
-        "continue_guest": "以访客身份继续",
-        "add_info_hint": "请添加您的联系信息以继续"
+        "save_and_continue": "创建资料",
+        "continue_guest": "以访客继续",
+        "add_info_hint": "请添加你的联系信息以继续",
+        "bank_value": "Mercantil (0105)",
+        "phone_value": "0414-123-4567",
+        "cedula_value": "V-12.345.678",
+        "email_placeholder": "例如：zhangsan{'@'}example.com",
+        "whatsapp_placeholder": "例如：+58 412 1234567",
+        "cedula_placeholder": "例如：V-12345678",
+        "address_placeholder": "例如：Main Ave, Building Blue, Floor 1, Apt 1A"
     },
     "success": {
         "confirmed": "订单已确认！",
-        "thanks": "感谢您的购买。",
-        "order_id": "订单 ID",
-        "info": "请截屏保存此二维码。您需要向收银员出示它以提取您的商品。",
+        "thanks": "感谢你的购买。",
+        "order_id": "订单号",
+        "info": "请截图保存此二维码。取货时需向收银员出示。",
         "back": "返回首页",
         "cash_badge": "现金支付",
-        "pago_movil_badge": "已收到移动支付",
+        "pago_movil_badge": "已收到 Pago Móvil",
         "invalid": "无效访问",
-        "invalid_hint": "必须在完成结账后才能访问此页面。请返回主页并完成购买。",
-        "go_home": "返回主页"
+        "invalid_hint": "此页面需在完成结账后访问。请返回首页并完成购买。",
+        "go_home": "返回首页",
+        "qr_alt": "订单二维码"
     },
     "orders": {
-        "loading": "加载订单中...",
-        "empty": "没有过往订单",
-        "empty_hint": "看起来您还没有下过任何订单。今天就开始您的购物之旅吧！",
+        "loading": "正在加载订单...",
+        "empty": "没有历史订单",
+        "empty_hint": "看起来你还没有下过单。今天就开始你的购物之旅吧！",
         "start_shopping": "开始购物",
-        "order_id": "订单 ID",
+        "order_id": "订单号",
         "completed": "已完成",
         "total_amount": "总金额"
     },
@@ -94,7 +125,9 @@
     "user_profile": {
         "settings": "设置",
         "order_history": "订单历史",
-        "sign_out": "退出登录"
+        "sign_out": "退出登录",
+        "name_placeholder": "张三",
+        "email_placeholder": "zhangsan{'@'}example.com"
     },
     "settings": {
         "title": "设置",
@@ -103,6 +136,16 @@
         "language": "语言",
         "notifications": "通知",
         "order_updates": "订单更新",
-        "promos": "促销活动"
+        "promos": "促销",
+        "updates_desc": "接收订单更新",
+        "promos_desc": "接收优惠与折扣",
+        "app_version": "Echoo App v{version}",
+        "switch_to_light": "切换到浅色模式",
+        "switch_to_dark": "切换到深色模式",
+        "languages": {
+            "en": "English",
+            "es": "Español",
+            "zh": "中文"
+        }
     }
 }
