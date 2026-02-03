@@ -46,6 +46,13 @@ export default defineNuxtConfig({
           }
         },
         {
+          urlPattern: '/success',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'success-page-cache',
+          }
+        },
+        {
           urlPattern: '/offline',
           handler: 'NetworkFirst',
           options: {

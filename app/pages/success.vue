@@ -77,7 +77,10 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useOnline } from '@vueuse/core'
 import { useRoute } from 'vue-router'
+
+const online = useOnline()
 
 const route = useRoute()
 const localePath = useLocalePath()
@@ -92,33 +95,52 @@ const orderId = computed(() => {
 })
 
 // Validate order against server or local storage
-const { data: orderData, error: orderError, pending } = useAsyncData(
+const { data: orderData, error: orderError, pending, refresh } = useAsyncData(
     'order-details',
     async () => {
         if (!orderId.value) return null
         
-        // 1. Try Client-Side Storage first (Persistence Fix)
+        // 1. ONLINE: Strict Server Validation
+        if (online.value) {
+            try {
+                return await $fetch(`/api/orders/${orderId.value}`)
+            } catch (e) {
+                // If server rejects it, it is INVALID. Do not fallback.
+                throw e
+            }
+        }
+
+        // 2. OFFLINE: Local Storage Verification
+        // Only allow if the order exists in OUR local history (Authentication bypass)
         if (import.meta.client) {
             try {
                 const history = JSON.parse(localStorage.getItem('echoo_history') || '[]')
                 const localOrder = history.find((o: any) => o.id === orderId.value)
+                
                 if (localOrder) {
                     return localOrder
                 }
+                // If not in local history, return null (Invalid Access) to prevent spoofing
             } catch (e) {
                 console.error('Failed to read local history', e)
             }
         }
 
-        // 2. Fallback to API (for backward compatibility or fresh links)
-        return await $fetch(`/api/orders/${orderId.value}` as string)
+        return null
     },
     { 
-        server: false, // Run only on client to avoid hydration mismatch with localStorage
+        server: false,
         immediate: !!orderId.value,
         watch: [orderId]
     }
 )
+
+// Re-validate when connection is restored
+watch(online, (isOnline) => {
+    if (isOnline) {
+        refresh()
+    }
+})
 
 // Detect payment method anomaly: compare method in query vs server record
 const methodInQuery = computed(() => {
