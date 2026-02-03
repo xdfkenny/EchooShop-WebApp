@@ -19,36 +19,40 @@ export default defineNuxtConfig({
   ],
 
   pwa: {
-    manifest: {
-      name: 'Echoo | Premium Digital Platform',
-      short_name: 'Echoo',
-      description: 'Modern, high-performance digital platform for the next generation of businesses.',
-      lang: 'es',
-      categories: ['shopping', 'productivity'],
-      theme_color: '#0f172a',
-      background_color: '#ffffff',
-      display: 'standalone',
-      orientation: 'portrait',
-      start_url: '/',
-      scope: '/',
-      id: '/',
-      icons: [
-        {
-          src: '/icon.png',
-          sizes: '192x192',
-          type: 'image/png'
-        },
-        {
-          src: '/icon.png',
-          sizes: '512x512',
-          type: 'image/png',
-          purpose: 'any maskable'
-        }
-      ]
-    },
+    manifest: false, // Disable dynamic manifest generation
     workbox: {
       navigateFallback: null,
-      globPatterns: ['**/*.{js,css,html,png,svg,ico}']
+      globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+      runtimeCaching: [
+        {
+          urlPattern: '/api/orders',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'api-orders-cache',
+            expiration: {
+              maxEntries: 10,
+              maxAgeSeconds: 60 * 60 * 24 * 30 // 30 Days
+            },
+            cacheableResponse: {
+              statuses: [0, 200]
+            }
+          }
+        },
+        {
+          urlPattern: '/orders',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'orders-page-cache',
+          }
+        },
+        {
+          urlPattern: '/offline',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'offline-page-cache',
+          }
+        }
+      ]
     },
     devOptions: {
       enabled: true,
@@ -98,6 +102,7 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/manifest.json' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap' }

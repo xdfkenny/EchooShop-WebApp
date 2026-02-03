@@ -1,5 +1,5 @@
 <template>
-  <header class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 sticky top-0 z-50 shadow-sm">
+  <header class="flex items-center justify-between px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top,0px))] bg-white dark:bg-slate-900 sticky top-0 z-50 shadow-sm">
     <div class="flex items-center" v-if="!hideLogo">
       <img src="/icon.png" :alt="$t('common.app_logo_alt')" class="h-8 w-8 object-contain mr-3" />
     </div>

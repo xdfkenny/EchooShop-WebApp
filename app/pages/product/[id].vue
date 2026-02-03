@@ -13,7 +13,7 @@
       <!-- Back Button -->
       <button 
         @click="router.back()" 
-        class="absolute top-4 left-4 w-10 h-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white dark:hover:bg-slate-800 transition-colors z-10"
+        class="absolute top-[calc(1rem+env(safe-area-inset-top,0px))] left-4 w-10 h-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white dark:hover:bg-slate-800 transition-colors z-10"
       >
         <Icon name="lucide:arrow-left" class="w-6 h-6 text-gray-900 dark:text-white" />
       </button>
