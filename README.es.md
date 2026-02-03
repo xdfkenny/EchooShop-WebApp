@@ -27,6 +27,10 @@ EchooShop es una aplicación web de comercio electrónico premium, diseñada pen
 - **Perfil de Usuario**: Interfaz de gestión de cuenta de usuario.
 - **Búsqueda Inteligente**: Funcionalidad de búsqueda con autocompletado (disponible en la página de Inicio).
 - **Internacionalización**: Soporte multiidioma (Español, Inglés, Chino).
+- **Modo Offline PWA**: Experiencia sin conexión totalmente funcional con acceso al historial en caché.
+- **Validación Offline Segura**: Mecanismo anti-falsificación para verficación de pedidos sin internet.
+- **Generación Local de QR**: Generación de códigos QR instantánea y capaz de funcionar sin conexión para el retiro de pedidos.
+- **Áreas Seguras Reactivas**: Interfaz de usuario optimizada para dispositivos móviles modernos (soporte para notch/isla dinámica).
 
 ## 🛠️ Tecnologías Utilizadas
 
