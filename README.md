@@ -27,6 +27,10 @@ EchooShop is a premium, mobile-first e-commerce web application built with **Nux
 - **User Profile**: User account management interface.
 - **Smart Search**: Autocomplete search functionality (available on Home page).
 - **Internationalization**: Multi-language support (Spanish, English, Chinese).
+- **PWA Offline Mode**: Fully functional offline experience with cached history access.
+- **Secure Offline Validation**: Anti-spoofing mechanism for offline order verification.
+- **Local QR Generation**: Instant, offline-capable QR code generation for order pickup.
+- **Safe Area Reactive**: Optimized UI for modern mobile devices (notch/dynamic island support).
 
 ## 🛠️ Tech Stack
 
