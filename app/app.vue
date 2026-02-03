@@ -12,8 +12,8 @@ const localePath = useLocalePath()
 
 watch(online, (isOnline) => {
   if (!isOnline) {
-    // If offline and NOT on allowed pages (offline or orders), go to offline
-    if (route.path !== localePath('/offline') && !route.path.includes('/orders')) {
+    // If offline and NOT on allowed pages (offline, orders, success), go to offline
+    if (route.path !== localePath('/offline') && !route.path.includes('/orders') && !route.path.includes('/success')) {
       router.push(localePath('/offline'))
     }
   } else {
@@ -27,7 +27,7 @@ watch(online, (isOnline) => {
 // Also watch route changes to prevent leaving allowed pages while offline
 watch(() => route.path, (newPath) => {
   if (!online.value) {
-    if (newPath !== localePath('/offline') && !newPath.includes('/orders')) {
+    if (newPath !== localePath('/offline') && !newPath.includes('/orders') && !newPath.includes('/success')) {
       router.push(localePath('/offline'))
     }
   }
