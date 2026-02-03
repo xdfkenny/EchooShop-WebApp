@@ -60,5 +60,10 @@
         "cash_badge": "Pagar en Efectivo",
         "pago_movil_badge": "Pago Móvil Recibido"
     },
-    "search": "Buscar productos..."
+    "search": "Buscar productos...",
+    "common": {
+        "offline_title": "Sin Conexión a Internet",
+        "offline_desc": "Parece que estás desconectado. Por favor revisa tu conexión.",
+        "try_again": "Reintentar"
+    }
 }

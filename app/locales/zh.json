@@ -60,5 +60,10 @@
         "cash_badge": "现金支付",
         "pago_movil_badge": "已收到移动支付"
     },
-    "search": "搜索商品..."
+    "search": "搜索商品...",
+    "common": {
+        "offline_title": "无网络连接",
+        "offline_desc": "您似乎已离线。请检查您的网络连接。",
+        "try_again": "重试"
+    }
 }
