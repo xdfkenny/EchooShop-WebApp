@@ -27,7 +27,7 @@
             @click.stop.prevent="toggleFavorite"
             class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors active:scale-95 cursor-pointer"
             :class="isFav ? 'text-red-500' : 'text-gray-400 dark:text-slate-500'"
-            aria-label="Toggle favorite"
+            :aria-label="$t('product.toggle_favorite')"
           >
             <Icon 
               :name="isFav ? 'lucide:heart' : 'lucide:heart'" 
@@ -38,7 +38,7 @@
           <button 
             @click.stop.prevent="handleAddToCart"
             class="w-8 h-8 flex items-center justify-center bg-gray-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-full hover:bg-gray-800 dark:hover:bg-white transition-colors active:scale-95 cursor-pointer"
-            aria-label="Add to cart"
+            :aria-label="$t('product.add')"
           >
             <Icon name="lucide:plus" class="w-4 h-4" />
           </button>

@@ -8,8 +8,8 @@
         <Icon name="fluent:person-24-filled" class="w-12 h-12 text-gray-300 dark:text-slate-600" />
         </div>
         
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-1">John Doe</h2>
-        <p class="text-gray-500 dark:text-slate-400 text-sm mb-8">john.doe@example.com</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-1">{{ $t('user_profile.name_placeholder') }}</h2>
+        <p class="text-gray-500 dark:text-slate-400 text-sm mb-8">{{ $t('user_profile.email_placeholder') }}</p>
         
         <div class="space-y-3">
         <button 

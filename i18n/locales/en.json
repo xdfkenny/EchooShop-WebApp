@@ -1,7 +1,13 @@
 {
     "common": {
         "save": "Save",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "decrease_quantity": "Decrease quantity",
+        "increase_quantity": "Increase quantity",
+        "remove_item": "Remove item",
+        "app_logo_alt": "EchooShop logo",
+        "copyright": "© {year} Echoo Inc.",
+        "you": "You"
     },
     "welcome": {
         "title": "WELCOME",
@@ -18,7 +24,22 @@
     },
     "product": {
         "add": "Add to Cart",
-        "added": "Added"
+        "added": "Added",
+        "rating": "{rating} ({count} reviews)",
+        "comments": "Comments",
+        "add_comment": "Add a comment",
+        "your_rating": "Your rating:",
+        "comment_placeholder": "Share your thoughts...",
+        "post_comment": "Post Comment",
+        "added_title": "Added to cart",
+        "added_message": "\"{name}\" is now in your cart.",
+        "add_more": "Add more",
+        "qty": "Qty",
+        "add_more_button": "Add {count}",
+        "go_to_cart": "Go to Cart",
+        "continue_shopping": "Continue Shopping",
+        "toggle_favorite": "Toggle favorite",
+        "comment_posted": "Comment posted!"
     },
     "cart": {
         "title": "Cart",
@@ -33,7 +54,9 @@
     },
     "favorites": {
         "empty": "You have no favorite items yet.",
-        "browse": "Browse Products"
+        "browse": "Browse Products",
+        "empty_title": "Your favorites are empty",
+        "remove": "Remove favorite"
     },
     "checkout": {
         "title": "Checkout",
@@ -46,7 +69,7 @@
         "address": "Delivery Address",
         "method": "Payment Method",
         "pago_movil": "Pago Móvil",
-        "cash": "Cash (Efectivo)",
+        "cash": "Cash",
         "bank": "Bank",
         "phone": "Phone Number",
         "upload": "Upload Receipt Photo",
@@ -67,7 +90,14 @@
         "name_placeholder": "e.g. John Doe",
         "save_and_continue": "Start Profile",
         "continue_guest": "Continue as Guest",
-        "add_info_hint": "Please add your contact information to continue"
+        "add_info_hint": "Please add your contact information to continue",
+        "bank_value": "Mercantil (0105)",
+        "phone_value": "0414-123-4567",
+        "cedula_value": "V-12.345.678",
+        "email_placeholder": "e.g. john{'@'}example.com",
+        "whatsapp_placeholder": "e.g. +58 412 1234567",
+        "cedula_placeholder": "e.g. V-12345678",
+        "address_placeholder": "e.g. Main Ave, Building Blue, Floor 1, Apt 1A"
     },
     "success": {
         "confirmed": "Order Confirmed!",
@@ -79,7 +109,8 @@
         "pago_movil_badge": "Pago Móvil Received",
         "invalid": "Invalid access",
         "invalid_hint": "This page must be reached after completing checkout. Please go back to the home page and complete the purchase.",
-        "go_home": "Go Home"
+        "go_home": "Go Home",
+        "qr_alt": "Order QR code"
     },
     "orders": {
         "loading": "Loading orders...",
@@ -94,7 +125,9 @@
     "user_profile": {
         "settings": "Settings",
         "order_history": "Order History",
-        "sign_out": "Sign Out"
+        "sign_out": "Sign Out",
+        "name_placeholder": "John Doe",
+        "email_placeholder": "john.doe{'@'}example.com"
     },
     "settings": {
         "title": "Settings",
@@ -103,6 +136,16 @@
         "language": "Language",
         "notifications": "Notifications",
         "order_updates": "Order Updates",
-        "promos": "Promotions"
+        "promos": "Promotions",
+        "updates_desc": "Receive order updates",
+        "promos_desc": "Receive offers and discounts",
+        "app_version": "Echoo App v{version}",
+        "switch_to_light": "Switch to light mode",
+        "switch_to_dark": "Switch to dark mode",
+        "languages": {
+            "en": "English",
+            "es": "Español",
+            "zh": "中文"
+        }
     }
 }

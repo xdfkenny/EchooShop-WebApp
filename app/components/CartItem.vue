@@ -15,7 +15,7 @@
       <button 
         @click="$emit('updateQuantity', item.id, item.quantity - 1)"
         class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
-        aria-label="Decrease quantity"
+        :aria-label="$t('common.decrease_quantity')"
       >
         <Icon name="lucide:minus" class="w-4 h-4 text-gray-600 dark:text-slate-400" />
       </button>
@@ -25,7 +25,7 @@
       <button 
         @click="$emit('updateQuantity', item.id, item.quantity + 1)"
         class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
-        aria-label="Increase quantity"
+        :aria-label="$t('common.increase_quantity')"
       >
         <Icon name="lucide:plus" class="w-4 h-4 text-gray-600 dark:text-slate-400" />
       </button>
@@ -34,7 +34,7 @@
     <button 
       @click="$emit('remove', item.id)"
       class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50 transition-colors"
-      aria-label="Remove item"
+      :aria-label="$t('common.remove_item')"
     >
       <Icon name="lucide:trash-2" class="w-4 h-4 text-red-500" />
     </button>

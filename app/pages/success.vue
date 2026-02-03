@@ -39,7 +39,7 @@
                 <div v-if="orderId" class="bg-white dark:bg-white p-3 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
                     <img 
                         :src="`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${orderId}`" 
-                        alt="Order QR Code" 
+                        :alt="$t('success.qr_alt')" 
                         class="w-32 h-32 dark:invert-0"
                     />
                 </div>

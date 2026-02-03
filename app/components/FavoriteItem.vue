@@ -14,7 +14,7 @@
     <button 
       @click="$emit('remove', product.id)"
       class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-      aria-label="Remove favorite"
+      :aria-label="$t('favorites.remove')"
     >
       <Icon name="lucide:heart-off" class="w-4 h-4 text-red-500" />
     </button>

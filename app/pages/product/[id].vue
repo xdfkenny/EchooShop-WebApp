@@ -36,7 +36,7 @@
            <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-slate-800 text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">{{ product.category }}</span>
            <div class="flex items-center text-amber-400 text-sm">
                 <Icon name="lucide:star" class="w-3.5 h-3.5 fill-current" />
-                <span class="ml-1 text-gray-500 dark:text-gray-400 font-medium">4.8 (120 reviews)</span>
+                <span class="ml-1 text-gray-500 dark:text-gray-400 font-medium">{{ $t('product.rating', { rating: '4.8', count: 120 }) }}</span>
            </div>
       </div>
 
@@ -47,20 +47,20 @@
       <!-- Comments Section -->
       <div class="border-t border-gray-100 dark:border-slate-800 pt-8">
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-            Comments
+            {{ $t('product.comments') }}
             <span class="bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-400 text-xs py-0.5 px-2 rounded-full">{{ product.comments?.length || 0 }}</span>
         </h3>
 
         <!-- Add Comment Section -->
         <div class="bg-gray-50 dark:bg-slate-800/50 rounded-2xl p-4 mb-8">
-            <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-3">Add a comment</h4>
+            <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-3">{{ $t('product.add_comment') }}</h4>
             <div class="flex items-center gap-2 mb-3">
-                <span class="text-xs text-gray-500 dark:text-gray-400">Your rating:</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400">{{ $t('product.your_rating') }}</span>
                 <el-rate v-model="newComment.rating" />
             </div>
             <textarea 
                 v-model="newComment.text"
-                placeholder="Share your thoughts..."
+                :placeholder="$t('product.comment_placeholder')"
                 class="w-full bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl p-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
                 rows="3"
             ></textarea>
@@ -69,7 +69,7 @@
                 :disabled="!newComment.text.trim()"
                 class="mt-3 w-full bg-indigo-600 text-white text-sm font-bold py-2.5 rounded-xl hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
-                Post Comment
+                {{ $t('product.post_comment') }}
             </button>
         </div>
         
@@ -94,51 +94,105 @@
     <div class="fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 p-4 pb-8 z-50 flex items-center gap-3 shadow-lg">
       <button 
         @click="toggleFavorite"
+        :aria-label="$t('product.toggle_favorite')"
         class="w-12 h-12 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center transition-colors active:scale-95"
         :class="isFav ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-900/50 text-red-500' : 'bg-white dark:bg-slate-900 text-gray-400 dark:text-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800'"
       >
         <Icon :name="isFav ? 'lucide:heart' : 'lucide:heart'" class="w-6 h-6" :class="{'fill-current': isFav}" />
       </button>
 
-      <button 
-        @click="handleAddToCart"
-        class="flex-1 bg-gray-900 dark:bg-white text-white dark:text-slate-900 font-bold h-12 rounded-full shadow-xl shadow-gray-200 dark:shadow-none hover:bg-gray-800 dark:hover:bg-slate-100 transition-transform active:scale-95 flex items-center justify-center gap-2"
-      >
-        <Icon name="lucide:shopping-bag" class="w-5 h-5" />
-        Add to Cart
-      </button>
+      <el-badge :value="cartCount" :hidden="!showCartBadge" class="flex-1">
+        <button 
+          @click="handleAddToCart"
+          class="w-full bg-gray-900 dark:bg-white text-white dark:text-slate-900 font-bold h-12 rounded-full shadow-xl shadow-gray-200 dark:shadow-none hover:bg-gray-800 dark:hover:bg-slate-100 transition-transform active:scale-95 flex items-center justify-center gap-2"
+        >
+          <Icon name="lucide:shopping-bag" class="w-5 h-5" />
+          {{ $t('product.add') }}
+        </button>
+      </el-badge>
     </div>
     
     <!-- Cart Confirmation Dialog -->
     <el-dialog
       v-model="showCartDialog"
-      title="Success"
-      width="90%"
-      style="max-width: 400px; border-radius: 20px"
+      :title="$t('product.added_title')"
+      width="92%"
+      style="max-width: 420px; border-radius: 22px"
       :show-close="false"
       center
       class="dark:!bg-slate-900"
     >
-      <div class="flex flex-col items-center py-4 text-center">
-        <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-4">
-          <Icon name="lucide:check" class="w-8 h-8 text-green-600 dark:text-green-400" />
+      <div class="py-2 text-left">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center shrink-0">
+            <Icon name="lucide:check" class="w-6 h-6 text-green-600 dark:text-green-400" />
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $t('product.added_title') }}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">{{ $t('product.added_message', { name: product?.name }) }}</p>
+          </div>
         </div>
-        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">Added to Cart!</h3>
-        <p class="text-gray-500 dark:text-gray-400 text-sm">"{{ product?.name }}" has been added to your shopping bag.</p>
+
+        <div class="mt-4 flex items-center gap-3 rounded-2xl border border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/60 p-3">
+          <img
+            :src="product?.image || '/placeholder.png'"
+            :alt="product?.name || ''"
+            class="w-14 h-14 rounded-xl object-cover bg-white"
+          />
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold text-gray-900 dark:text-white line-clamp-1">{{ product?.name }}</p>
+            <PriceDisplay :price="product?.price || 0" currency="USD" class="text-xs text-gray-500 dark:text-gray-400" />
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase">{{ $t('product.qty') }}</span>
+            <p class="text-lg font-bold text-gray-900 dark:text-white">{{ dialogQuantity }}</p>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">{{ $t('product.add_more') }}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2">
+              <button
+                @click="dialogQuantity = Math.max(1, dialogQuantity - 1)"
+                class="w-9 h-9 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center active:scale-95"
+              >
+                <Icon name="lucide:minus" class="w-4 h-4" />
+              </button>
+              <div class="min-w-8 text-center text-base font-bold text-gray-900 dark:text-white">
+                {{ dialogQuantity }}
+              </div>
+              <button
+                @click="dialogQuantity++"
+                class="w-9 h-9 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center active:scale-95"
+              >
+                <Icon name="lucide:plus" class="w-4 h-4" />
+              </button>
+            </div>
+            <button
+              @click="addMoreToCart"
+              class="flex-1 bg-indigo-600 text-white font-bold h-10 rounded-xl hover:bg-indigo-700"
+            >
+              {{ $t('product.add_more_button', { count: dialogQuantity }) }}
+            </button>
+          </div>
+        </div>
       </div>
       <template #footer>
-        <div class="flex flex-col gap-2 pb-2">
+        <div class="flex flex-col gap-2 pb-1">
           <button 
             @click="router.push(localePath('/cart'))"
             class="w-full bg-gray-900 dark:bg-white text-white dark:text-slate-900 font-bold h-12 rounded-xl"
           >
-            Go to Cart
+            {{ $t('product.go_to_cart') }}
           </button>
           <button 
             @click="showCartDialog = false"
-            class="w-full bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 font-bold h-12 rounded-xl"
+            class="w-full bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 font-semibold h-11 rounded-xl"
           >
-            Continue Shopping
+            {{ $t('product.continue_shopping') }}
           </button>
         </div>
       </template>
@@ -151,9 +205,11 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useProducts } from '~/composables/useProducts'
+import { useI18n } from 'vue-i18n'
 
 const showCartDialog = ref(false)
 const localePath = useLocalePath()
+const { t } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -164,8 +220,10 @@ const { currentProduct: product, loading: pending, fetchProductById } = useProdu
 // Ensure data is fetched during SSR and hydrated on client
 await useAsyncData(`product-${id}`, () => fetchProductById(id))
 
-const { addToCart } = useCart()
+const { addToCart, cartCount } = useCart()
 const { isFavorite, addToFavorites, removeFromFavorites } = useFavorites()
+
+const dialogQuantity = ref(1)
 
 const newComment = ref({
     rating: 5,
@@ -185,7 +243,7 @@ const submitComment = () => {
     if (!newComment.value.text.trim()) return
     
     localComments.value.unshift({
-        user: 'You',
+        user: t('common.you'),
         rating: newComment.value.rating,
         text: newComment.value.text,
         date: new Date().toISOString()
@@ -195,16 +253,23 @@ const submitComment = () => {
     newComment.value.text = ''
     newComment.value.rating = 5
     
-    alert('Comment posted (faked)!')
+    alert(t('product.comment_posted'))
 }
 
 const isFav = computed(() => product.value ? isFavorite(product.value.id) : false)
+const showCartBadge = computed(() => cartCount.value > 0)
 
 const handleAddToCart = () => {
     if (product.value) {
         addToCart(product.value)
+        dialogQuantity.value = 1
         showCartDialog.value = true
     }
+}
+
+const addMoreToCart = () => {
+    if (!product.value) return
+    addToCart(product.value, dialogQuantity.value)
 }
 
 const toggleFavorite = () => {

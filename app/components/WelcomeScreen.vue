@@ -65,7 +65,7 @@
                 <!-- Logo Image -->
                 <img 
                     src="/logonogb.png" 
-                    alt="Echoo Shop Logo" 
+                    :alt="$t('common.app_logo_alt')" 
                     class="relative z-10 w-2/3 h-2/3 object-contain drop-shadow-lg"
                 />
             </div>
@@ -96,7 +96,7 @@
 
       <!-- Footer -->
        <div class="relative z-10 pb-8 text-xs text-slate-400 font-medium">
-            © 2026 Echoo Inc.
+            {{ $t('common.copyright', { year: currentYear }) }}
        </div>
 
     </div>
@@ -108,6 +108,7 @@ import { ref, onMounted } from 'vue'
 
 const show = ref(false)
 const echooVisited = useCookie('echoo_visited', { maxAge: 60 * 60 * 24 * 365 }) // 1 year cookie
+const currentYear = new Date().getFullYear()
 
 onMounted(() => {
     if (!echooVisited.value) {

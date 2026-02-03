@@ -52,7 +52,7 @@
 
         <!-- Hidden input form for validation but bound to the current form state -->
         <div v-if="!selectedProfileId && !customerProfiles.length" class="text-center py-4 text-gray-500 text-sm italic">
-          {{ $t('checkout.add_info_hint') || 'Please add your contact information to continue' }}
+          {{ $t('checkout.add_info_hint') }}
         </div>
       </section>
 
@@ -93,9 +93,9 @@
             <div v-if="paymentMethod === 'pago_movil'" class="mt-4 space-y-4 pl-8 border-l-2 border-indigo-100 dark:border-indigo-900/50 ml-2 animate-fade-in">
                  <div class="bg-gray-50 dark:bg-slate-800/50 rounded-xl p-3 text-sm space-y-1 text-gray-700 dark:text-gray-300">
                     <p class="font-bold text-gray-900 dark:text-white mb-2">{{ $t('checkout.payment_details') }}</p>
-                    <p><span class="font-medium">{{ $t('checkout.bank') }}:</span> Mercantil (0105)</p>
-                    <p><span class="font-medium">{{ $t('checkout.phone') }}:</span> 0414-123-4567</p>
-                    <p><span class="font-medium">{{ $t('checkout.cedula') }}:</span> V-12.345.678</p>
+                    <p><span class="font-medium">{{ $t('checkout.bank') }}:</span> {{ $t('checkout.bank_value') }}</p>
+                    <p><span class="font-medium">{{ $t('checkout.phone') }}:</span> {{ $t('checkout.phone_value') }}</p>
+                    <p><span class="font-medium">{{ $t('checkout.cedula') }}:</span> {{ $t('checkout.cedula_value') }}</p>
                     <p><span class="font-medium">{{ $t('checkout.ref') }}</span> {{ $t('checkout.payment_receipt') }}</p>
                  </div>
 

@@ -1,7 +1,7 @@
 <template>
   <header class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 sticky top-0 z-50 shadow-sm">
     <div class="flex items-center" v-if="!hideLogo">
-      <img src="/icon.png" alt="EchooShop" class="h-8 w-8 object-contain mr-3" />
+      <img src="/icon.png" :alt="$t('common.app_logo_alt')" class="h-8 w-8 object-contain mr-3" />
     </div>
 
     <div class="flex-1 mx-2" v-if="showSearch">
