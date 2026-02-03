@@ -38,7 +38,8 @@
                 <!-- QR Code -->
                 <div v-if="orderId" class="bg-white dark:bg-white p-3 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
                     <img 
-                        :src="`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${orderId}`" 
+                        v-if="qrCodeUrl"
+                        :src="qrCodeUrl" 
                         :alt="$t('success.qr_alt')" 
                         class="w-32 h-32 dark:invert-0"
                     />
@@ -76,11 +77,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useOnline } from '@vueuse/core'
 import { useRoute } from 'vue-router'
+import QRCode from 'qrcode'
 
 const online = useOnline()
+const qrCodeUrl = ref('')
 
 const route = useRoute()
 const localePath = useLocalePath()
@@ -141,6 +144,24 @@ watch(online, (isOnline) => {
         refresh()
     }
 })
+
+// Generate QR Code locally
+watch(orderId, async (newId) => {
+    if (newId) {
+        try {
+            qrCodeUrl.value = await QRCode.toDataURL(newId, {
+                margin: 2,
+                scale: 10,
+                color: {
+                    dark: '#000000',
+                    light: '#ffffff'
+                }
+            })
+        } catch (err) {
+            console.error('QR Generation failed', err)
+        }
+    }
+}, { immediate: true })
 
 // Detect payment method anomaly: compare method in query vs server record
 const methodInQuery = computed(() => {
