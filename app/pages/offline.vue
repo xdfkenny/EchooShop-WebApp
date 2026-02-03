@@ -2,15 +2,8 @@
   <div class="min-h-screen bg-gray-50 dark:bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
     
     <div class="w-24 h-24 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6 ring-8 ring-gray-100 dark:ring-slate-900/50">
-      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 text-gray-400 dark:text-gray-500">
-        <path d="M2 2l20 20"/>
-        <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
-        <path d="M2 8.82a15 15 0 0 1 4.17-2.66"/>
-        <path d="M10.66 5c1.34-.36 2.75-.5 4.19-.5a18.94 18.94 0 0 1 7.15 1.5"/>
-        <path d="M16.85 11.25a10 10 0 0 1 2.23 1.37"/>
-        <path d="M1 1l22 22"/>
-        <line x1="2" y1="2" x2="22" y2="22" opacity="0"/>
-        <path d="M12 20h.01"/>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" class="w-12 h-12 text-gray-400 dark:text-gray-500">
+        <path d="M229.66 98.34a8 8 0 0 1-11.32 11.32L200 91.31l-18.34 18.35a8 8 0 0 1-11.32-11.32L188.69 80l-18.35-18.34a8 8 0 0 1 11.32-11.32L200 68.69l18.34-18.35a8 8 0 0 1 11.32 11.32L211.31 80ZM128 192a12 12 0 1 0 12 12a12 12 0 0 0-12-12m44.71-33.47a76.05 76.05 0 0 0-89.42 0a8 8 0 0 0 9.42 12.94a60 60 0 0 1 70.58 0a8 8 0 1 0 9.42-12.94m-37.09-94.35a8 8 0 1 0 .76-16c-2.78-.13-5.6-.2-8.38-.2A172.35 172.35 0 0 0 18.92 87a8 8 0 1 0 10.16 12.37A156.25 156.25 0 0 1 128 64c2.53 0 5.09.06 7.62.18m-.16 48.07a8 8 0 1 0 1.08-16c-2.83-.19-5.7-.29-8.54-.29a122.74 122.74 0 0 0-77 26.77A8 8 0 0 0 56 137a7.93 7.93 0 0 0 5-1.73A106.87 106.87 0 0 1 128 112c2.48 0 5 .08 7.46.25"/>
       </svg>
     </div>
 

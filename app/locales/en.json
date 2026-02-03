@@ -60,5 +60,10 @@
         "cash_badge": "Pay in Cash",
         "pago_movil_badge": "Pago Móvil Received"
     },
-    "search": "Search products..."
+    "search": "Search products...",
+    "common": {
+        "offline_title": "No Internet Connection",
+        "offline_desc": "You seem to be offline. Please check your connection.",
+        "try_again": "Try Again"
+    }
 }
