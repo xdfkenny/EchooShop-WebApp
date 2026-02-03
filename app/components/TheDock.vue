@@ -173,7 +173,7 @@ const handleMouseLeave = () => {
 </script>
 
 <template>
-  <div :style="{ height: currentHeight + 'px', scrollbarWidth: 'none' }" class="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex items-center justify-center">
+  <div :style="{ height: currentHeight + 'px', scrollbarWidth: 'none' }" class="fixed bottom-[max(0px,calc(env(safe-area-inset-bottom,0px)-10px))] left-1/2 -translate-x-1/2 z-50 pointer-events-none flex items-center justify-center">
     <div
       @mousemove="handleMouseMove"
       @mouseleave="handleMouseLeave"
