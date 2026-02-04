@@ -3,7 +3,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  devtools: { enabled: process.env.NODE_ENV === 'development' },
 
   srcDir: 'app',
   modules: [
@@ -62,7 +62,7 @@ export default defineNuxtConfig({
       ]
     },
     devOptions: {
-      enabled: true,
+      enabled: process.env.NODE_ENV === 'development',
       type: 'module',
       suppressWarnings: true
     }
@@ -85,6 +85,7 @@ export default defineNuxtConfig({
     ],
     defaultLocale: 'es',
     langDir: 'locales',
+    lazy: true,
     strategy: 'no_prefix',
     detectBrowserLanguage: false, // Disabled to prevent PWA startup redirects on iOS
     debug: false,
@@ -115,6 +116,10 @@ export default defineNuxtConfig({
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap' }
       ]
     }
+  },
+
+  image: {
+    domains: ['images.unsplash.com']
   },
 
   nitro: {

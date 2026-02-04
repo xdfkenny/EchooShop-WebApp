@@ -1,9 +1,16 @@
 <template>
   <div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-gray-100 dark:border-slate-800">
-    <img 
+    <NuxtImg 
       :src="item.image || '/placeholder.png'" 
       :alt="item.name"
       class="w-16 h-16 object-cover rounded-md"
+      loading="lazy"
+      decoding="async"
+      width="64"
+      height="64"
+      sizes="64px"
+      format="webp"
+      quality="70"
     />
     
     <div class="flex-1 min-w-0">

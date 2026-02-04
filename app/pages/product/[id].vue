@@ -1,14 +1,26 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-24 relative" v-loading="pending">
+  <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-24 relative">
     
     <!-- Hero Image Section -->
     <div class="relative w-full aspect-square bg-gray-100">
-      <img 
+      <NuxtImg 
         v-if="product"
         :src="product.image || '/placeholder.png'" 
         :alt="product.name" 
         class="w-full h-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        width="800"
+        height="800"
+        sizes="100vw"
+        format="webp"
+        quality="75"
       />
+      <div v-else-if="pending" class="w-full h-full bg-gray-200 dark:bg-slate-800 animate-pulse"></div>
+      <div v-else class="w-full h-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+        <Icon name="lucide:image-off" class="w-10 h-10 text-gray-400 dark:text-slate-600" />
+      </div>
       
       <!-- Back Button -->
       <button 
@@ -89,12 +101,48 @@
         </div>
       </div>
     </div>
+    <div v-else-if="pending" class="px-5 py-6 -mt-6 relative z-10 bg-white dark:bg-slate-900 rounded-t-3xl shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+      <div class="w-12 h-1.5 bg-gray-200 dark:bg-slate-800 rounded-full mx-auto mb-6 animate-pulse"></div>
+      <div class="animate-pulse space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="h-6 bg-gray-200 dark:bg-slate-800 rounded w-2/3"></div>
+          <div class="h-5 bg-gray-200 dark:bg-slate-800 rounded w-20"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="h-5 bg-gray-200 dark:bg-slate-800 rounded w-24"></div>
+          <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-32"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-full"></div>
+          <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-5/6"></div>
+          <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-4/6"></div>
+        </div>
+        <div class="pt-6">
+          <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-32 mb-4"></div>
+          <div class="h-24 bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+        </div>
+      </div>
+    </div>
+    <div v-else class="px-5 py-10 -mt-6 relative z-10 bg-white dark:bg-slate-900 rounded-t-3xl shadow-[0_-5px_20px_rgba(0,0,0,0.05)] text-center">
+      <div class="w-16 h-16 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4">
+        <Icon name="lucide:package-x" class="w-7 h-7 text-gray-400 dark:text-slate-600" />
+      </div>
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ $t('product.not_found_title') }}</h2>
+      <p class="text-sm text-gray-500 dark:text-slate-400 mb-6">{{ $t('product.not_found_hint') }}</p>
+      <NuxtLink 
+        :to="localePath('/')" 
+        class="inline-flex items-center justify-center px-6 py-3 bg-gray-900 text-white rounded-xl font-semibold hover:bg-gray-800 transition-colors"
+      >
+        {{ $t('product.back_to_home') }}
+      </NuxtLink>
+    </div>
 
     <!-- Sticky Action Bar -->
     <div class="fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 p-4 pb-8 z-50 flex items-center gap-3 shadow-lg">
       <button 
         @click="toggleFavorite"
         :aria-label="$t('product.toggle_favorite')"
+        :aria-pressed="isFav"
         class="w-12 h-12 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center transition-colors active:scale-95"
         :class="isFav ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-900/50 text-red-500' : 'bg-white dark:bg-slate-900 text-gray-400 dark:text-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800'"
       >
@@ -134,10 +182,17 @@
         </div>
 
         <div class="mt-4 flex items-center gap-3 rounded-2xl border border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/60 p-3">
-          <img
+          <NuxtImg
             :src="product?.image || '/placeholder.png'"
             :alt="product?.name || ''"
             class="w-14 h-14 rounded-xl object-cover bg-white"
+            loading="lazy"
+            decoding="async"
+            width="56"
+            height="56"
+            sizes="56px"
+            format="webp"
+            quality="70"
           />
           <div class="min-w-0 flex-1">
             <p class="text-sm font-semibold text-gray-900 dark:text-white line-clamp-1">{{ product?.name }}</p>

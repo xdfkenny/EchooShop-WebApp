@@ -15,7 +15,17 @@
         <h2 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">{{ $t('checkout.summary') }}</h2>
         <div class="space-y-4">
           <div v-for="item in cartItems" :key="item.id" class="flex gap-4">
-            <img :src="item.image || '/placeholder.png'" class="w-16 h-16 rounded-lg object-cover bg-gray-50 dark:bg-slate-800" />
+            <NuxtImg
+              :src="item.image || '/placeholder.png'"
+              class="w-16 h-16 rounded-lg object-cover bg-gray-50 dark:bg-slate-800"
+              loading="lazy"
+              decoding="async"
+              width="64"
+              height="64"
+              sizes="64px"
+              format="webp"
+              quality="70"
+            />
             <div class="flex-1">
               <h3 class="text-sm font-medium text-gray-900 dark:text-white line-clamp-1">{{ item.name }}</h3>
               <p class="text-xs text-gray-500 mt-1">{{ $t('checkout.qty') }} {{ item.quantity }}</p>
@@ -307,6 +317,8 @@ const confirmOrder = async () => {
         })
         const newOrder = res as any
         const orderId = newOrder.id
+        const createdAt = newOrder?.createdAt ?? Date.now()
+        const method = newOrder?.method ?? paymentMethod.value
 
         // SAVE TO LOCAL STORAGE (Client-Side Persistence)
         if (import.meta.client) {
@@ -316,10 +328,10 @@ const confirmOrder = async () => {
                 
                 // Create a trimmed summary to save space
                 const orderSummary = {
-                    id: newOrder.id,
-                    createdAt: newOrder.createdAt,
-                    method: newOrder.method,
-                    total: cartTotal.value * (1 + TAX_RATE), // Calculate total here as it might not be in the sanitized response
+                    id: orderId,
+                    createdAt,
+                    method,
+                    total: totalWithTax.value, // Calculate total here as it might not be in the sanitized response
                     itemsCount: cartItems.value.length,
                     // We can keep the cart names for display, but maybe not full details if we want to save space
                     // For now, keeping a simplified version of items might be good, or just rely on itemsCount/total for the list

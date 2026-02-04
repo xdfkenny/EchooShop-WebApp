@@ -31,13 +31,11 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useNuxtApp } from '#app'
 import { useRouter } from 'vue-router'
+import { useDebounceFn } from '@vueuse/core'
 
-
-const { locale } = useI18n()
 const router = useRouter()
+const localePath = useLocalePath()
 
 const props = defineProps({
   showSearch: {
@@ -60,26 +58,36 @@ type AutocompleteData = { link: string; value: string }[]
 type FetchSuggestions = (queryString: string, cb: (data: AutocompleteData) => void) => void | Promise<AutocompleteData | void>
 
 const state = ref('')
+let lastQuery = ''
 
-// Use global $fetch instead of destructuring from useNuxtApp
-const querySearch = (queryString: string, cb: any) => {
-  if (!queryString || queryString.trim().length === 0) {
-    cb([])
-    return
-  }
+const runSearch = useDebounceFn((queryString: string, cb: (data: AutocompleteData) => void) => {
   $fetch('/api/products', { params: { q: queryString } })
     .then((res: any) => {
-      const mapped = (res || []).map((p: any) => ({ value: p.name, link: `/product/${p.id}` }))
+      if (queryString !== lastQuery) return
+      const mapped = (res || []).map((p: any) => ({ value: p.name, link: localePath(`/product/${p.id}`) }))
       cb(mapped)
     })
     .catch(() => {
       cb([])
     })
+}, 200)
+
+// Use global $fetch instead of destructuring from useNuxtApp
+const querySearch: FetchSuggestions = (queryString, cb) => {
+  const trimmed = queryString.trim()
+  if (!trimmed || trimmed.length < 2) {
+    cb([])
+    return
+  }
+  lastQuery = trimmed
+  runSearch(trimmed, cb)
 }
 
 const handleSelect = (item: any) => {
-  // navegacion futura: router.push(item.link)
-  console.log('selected', item)
+  if (item?.link) {
+    router.push(item.link)
+    state.value = ''
+  }
 }
 </script>
 

@@ -6,10 +6,17 @@
       class="block"
     >
       <div class="relative w-full aspect-[4/5]">
-        <img
+        <NuxtImg
           :src="product.image || '/placeholder.png'"
           :alt="product.name"
           class="w-full h-full object-cover"
+          loading="lazy"
+          decoding="async"
+          width="400"
+          height="500"
+          sizes="(max-width: 640px) 45vw, 200px"
+          format="webp"
+          quality="70"
         />
       </div>
       <div class="px-3 pt-3 pb-1">
@@ -28,6 +35,7 @@
             class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors active:scale-95 cursor-pointer"
             :class="isFav ? 'text-red-500' : 'text-gray-400 dark:text-slate-500'"
             :aria-label="$t('product.toggle_favorite')"
+            :aria-pressed="isFav"
           >
             <Icon 
               :name="isFav ? 'lucide:heart' : 'lucide:heart'" 

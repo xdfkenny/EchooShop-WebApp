@@ -83,6 +83,12 @@ const DockItem = defineComponent({
 
     const handleHoverStart = () => isHovered.set(1);
     const handleHoverEnd = () => isHovered.set(0);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        props.onClick();
+      }
+    };
 
     return () => {
         const icon = typeof props.item.icon === 'function' ? (props.item.icon as any)() : props.item.icon;
@@ -98,6 +104,7 @@ const DockItem = defineComponent({
             onMouseenter: handleHoverStart,
             onMouseleave: handleHoverEnd,
             onClick: props.onClick,
+            onKeydown: handleKeyDown,
             class: `relative cursor-pointer inline-flex items-center justify-center rounded-full bg-gray-50 border-gray-200 border shadow-sm hover:shadow-md transition-shadow dark:bg-gray-800 dark:border-gray-700 ${props.className}`,
             role: 'button',
             tabindex: 0
