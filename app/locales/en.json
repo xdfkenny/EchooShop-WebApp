@@ -14,7 +14,29 @@
     },
     "product": {
         "add": "Add to Cart",
-        "added": "Added"
+        "added": "Added",
+        "rating": "{rating} • {count} reviews",
+        "comments": "Comments",
+        "add_comment": "Add a comment",
+        "your_rating": "Your rating",
+        "comment_placeholder": "Share your thoughts about this product...",
+        "post_comment": "Post Comment",
+        "toggle_favorite": "Toggle favorite",
+        "added_title": "Added to cart",
+        "added_message": "{name} was added to your cart.",
+        "qty": "Qty",
+        "add_more": "Add more",
+        "add_more_button": "Add {count}",
+        "go_to_cart": "Go to cart",
+        "continue_shopping": "Continue shopping",
+        "comment_posted": "Comment posted",
+        "not_found_title": "Product not found",
+        "not_found_hint": "This item might be unavailable or removed.",
+        "back_to_home": "Back to home"
+    },
+    "products": {
+        "empty_title": "No products found",
+        "empty_hint": "Try a different search or check back soon."
     },
     "cart": {
         "title": "Cart",
@@ -28,8 +50,10 @@
         "start_shopping": "Start Shopping"
     },
     "favorites": {
+        "empty_title": "No favorites yet",
         "empty": "You have no favorite items yet.",
-        "browse": "Browse Products"
+        "browse": "Browse Products",
+        "remove": "Remove favorite"
     },
     "checkout": {
         "title": "Checkout",
@@ -49,7 +73,63 @@
         "uploaded": "Proof Uploaded",
         "cash_note": "Please have the exact amount ready upon delivery.",
         "confirm": "Confirm Order",
-        "processing": "Processing..."
+        "processing": "Processing...",
+        "qty": "Qty",
+        "add_info_hint": "Add your contact info to continue.",
+        "payment_details": "Payment details",
+        "bank_value": "Bank Name",
+        "phone_value": "Phone Number",
+        "cedula_value": "ID Number",
+        "ref": "Reference:",
+        "payment_receipt": "Include your transfer reference.",
+        "error": "Something went wrong. Please try again.",
+        "add_new": "Add new",
+        "welcome_title": "Welcome to Echoo",
+        "welcome_subtitle": "Create a quick profile to speed up checkout.",
+        "name_placeholder": "Full name",
+        "email_placeholder": "name@example.com",
+        "cedula_placeholder": "V-00.000.000",
+        "whatsapp_placeholder": "+58 412 000 0000",
+        "address_placeholder": "Street, city, building, apartment...",
+        "edit_info": "Edit information",
+        "add_info": "Add information",
+        "save_and_continue": "Save and continue",
+        "continue_guest": "Continue as guest"
+    },
+    "orders": {
+        "loading": "Loading orders...",
+        "empty": "No orders yet",
+        "empty_hint": "Place an order and it will show up here.",
+        "start_shopping": "Start shopping",
+        "order_id": "Order ID",
+        "completed": "Completed",
+        "total_amount": "Total amount"
+    },
+    "settings": {
+        "title": "Settings",
+        "appearance": "Appearance",
+        "dark_mode": "Dark mode",
+        "language": "Language",
+        "notifications": "Notifications",
+        "order_updates": "Order updates",
+        "updates_desc": "Get status changes and delivery alerts.",
+        "promos": "Promotions",
+        "promos_desc": "Get offers and new arrivals.",
+        "app_version": "App version {version}",
+        "languages": {
+            "en": "English",
+            "es": "Español",
+            "zh": "中文"
+        },
+        "switch_to_light": "Switch to light mode",
+        "switch_to_dark": "Switch to dark mode"
+    },
+    "user_profile": {
+        "name_placeholder": "Guest user",
+        "email_placeholder": "guest@example.com",
+        "settings": "Settings",
+        "order_history": "Order history",
+        "sign_out": "Sign out"
     },
     "success": {
         "confirmed": "Order Confirmed!",
@@ -58,12 +138,24 @@
         "info": "Please take a screenshot of this QR code. You will need to present it to the cashier to pick up your products.",
         "back": "Back to Home",
         "cash_badge": "Pay in Cash",
-        "pago_movil_badge": "Pago Móvil Received"
+        "pago_movil_badge": "Pago Móvil Received",
+        "qr_alt": "Order QR code",
+        "invalid": "Invalid order",
+        "invalid_hint": "We could not verify this order.",
+        "go_home": "Go home"
     },
     "search": "Search products...",
     "common": {
         "offline_title": "No Internet Connection",
         "offline_desc": "You seem to be offline. Please check your connection.",
-        "try_again": "Try Again"
+        "try_again": "Try Again",
+        "app_logo_alt": "Echoo logo",
+        "copyright": "© {year} Echoo",
+        "cancel": "Cancel",
+        "save": "Save",
+        "increase_quantity": "Increase quantity",
+        "decrease_quantity": "Decrease quantity",
+        "remove_item": "Remove item",
+        "you": "You"
     }
 }
