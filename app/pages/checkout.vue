@@ -70,16 +70,11 @@
       <CustomerInfoModal 
         :is-open="isModalOpen"
         :initial-data="editingProfile"
+        :prevent-close="customerProfiles.length === 0"
         @close="isModalOpen = false"
         @save="saveProfile"
       />
 
-      <!-- Welcome/Registration Modal -->
-      <CheckoutWelcomeModal
-        :is-open="isWelcomeModalOpen"
-        @close="isWelcomeModalOpen = false"
-        @save="handleQuickRegistration"
-      />
 
       <!-- Payment Method -->
       <section class="space-y-4">
@@ -232,24 +227,18 @@ function selectProfile(profile: any) {
     form.value.address = profile.address
 }
 
-const isWelcomeModalOpen = ref(false)
 
 onMounted(() => {
-    // Show welcome modal if no profiles exist
+    // Show info modal if no profiles exist
     if (customerProfiles.value.length === 0) {
         // Small delay for better UX
         setTimeout(() => {
-            isWelcomeModalOpen.value = true
+            isModalOpen.value = true
         }, 500)
     }
 })
 
-function handleQuickRegistration(data: { name: string }) {
-    isWelcomeModalOpen.value = false
-    // Open the full add modal with the name pre-filled
-    openAddModal()
-    form.value.name = data.name
-}
+
 
 function openAddModal() {
     editingProfile.value = null

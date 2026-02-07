@@ -1,11 +1,11 @@
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-50 flex items-center justify-center px-4">
-    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="close"></div>
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="!preventClose && close()"></div>
     
     <div class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
       <div class="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
         <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ isEditing ? $t('checkout.edit_info') : $t('checkout.add_info') }}</h3>
-        <button @click="close" class="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+        <button v-if="!preventClose" @click="close" class="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
           <Icon name="lucide:x" class="w-5 h-5 text-gray-500" />
         </button>
       </div>
@@ -36,7 +36,7 @@
       </div>
 
       <div class="px-6 py-4 bg-gray-50 dark:bg-slate-800/50 flex gap-3">
-        <button @click="close" class="flex-1 py-3 px-4 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-slate-700 rounded-xl font-bold text-sm hover:bg-gray-50 transition-colors">
+        <button v-if="!preventClose" @click="close" class="flex-1 py-3 px-4 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-slate-700 rounded-xl font-bold text-sm hover:bg-gray-50 transition-colors">
           {{ $t('common.cancel') }}
         </button>
         <button @click="save" :disabled="!isValid" class="flex-1 py-3 px-4 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
@@ -53,6 +53,7 @@ import { ref, computed, watch } from 'vue'
 const props = defineProps<{
   isOpen: boolean
   initialData?: any
+  preventClose?: boolean
 }>()
 
 const emit = defineEmits(['close', 'save'])
