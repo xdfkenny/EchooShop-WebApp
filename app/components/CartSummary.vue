@@ -3,18 +3,18 @@
     <div class="space-y-3">
       <div class="flex justify-between text-sm">
         <span class="text-gray-500 dark:text-gray-400">{{ $t('cart.subtotal') }}</span>
-        <PriceDisplay :price="subtotal" currency="USD" class="dark:text-white" />
+        <PriceDisplay :price="subtotal" currency="USD" />
       </div>
       
       <div class="flex justify-between text-sm">
         <span class="text-gray-500 dark:text-gray-400">{{ $t('cart.tax') }}</span>
-        <PriceDisplay :price="tax" currency="USD" class="dark:text-white" />
+        <PriceDisplay :price="tax" currency="USD" />
       </div>
       
       <div class="border-t border-gray-100 dark:border-slate-800 pt-3">
         <div class="flex justify-between font-semibold">
           <span class="text-gray-900 dark:text-white">{{ $t('cart.total') }}</span>
-          <PriceDisplay :price="total" currency="USD" class="text-lg dark:text-white" />
+          <PriceDisplay :price="total" currency="USD" class="text-lg" />
         </div>
       </div>
     </div>

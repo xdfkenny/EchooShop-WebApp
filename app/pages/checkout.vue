@@ -36,11 +36,11 @@
           <div class="border-t border-gray-100 dark:border-slate-800 pt-4 mt-4 space-y-2">
             <div class="flex justify-between text-sm">
                 <span class="text-gray-500 dark:text-gray-400">{{ $t('cart.subtotal') }}</span>
-                <PriceDisplay :price="cartTotal" currency="USD" class="dark:text-white" />
+                <PriceDisplay :price="cartTotal" currency="USD" />
             </div>
             <div class="flex justify-between text-base font-bold">
                 <span class="text-gray-900 dark:text-white">{{ $t('cart.total') }}</span>
-                <PriceDisplay :price="totalWithTax" currency="USD" class="dark:text-white" />
+                <PriceDisplay :price="totalWithTax" currency="USD" />
             </div>
           </div>
         </div>
