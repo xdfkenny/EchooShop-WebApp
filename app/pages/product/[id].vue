@@ -138,121 +138,66 @@
     </div>
 
     <!-- Sticky Action Bar -->
-    <div class="fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 p-4 pb-8 z-50 flex items-center gap-3 shadow-lg">
+    <div class="fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 p-4 pb-10 z-50 flex items-center gap-4 shadow-lg transition-all duration-300">
       <button 
         @click="toggleFavorite"
         :aria-label="$t('product.toggle_favorite')"
         :aria-pressed="isFav"
-        class="w-12 h-12 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center transition-colors active:scale-95"
-        :class="isFav ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-900/50 text-red-500' : 'bg-white dark:bg-slate-900 text-gray-400 dark:text-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800'"
+        class="rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center transition-all duration-300 active:scale-95 shrink-0"
+        :class="[
+          isFav ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-900/50 text-red-500' : 'bg-white dark:bg-slate-900 text-gray-400 dark:text-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800',
+          inCartQty > 0 ? 'w-10 h-10' : 'w-12 h-12'
+        ]"
       >
-        <Icon :name="isFav ? 'lucide:heart' : 'lucide:heart'" class="w-6 h-6" :class="{'fill-current': isFav}" />
+        <Icon :name="isFav ? 'lucide:heart' : 'lucide:heart'" :class="[inCartQty > 0 ? 'w-5 h-5' : 'w-6 h-6', {'fill-current': isFav}]" />
       </button>
 
-      <el-badge :value="cartCount" :hidden="!showCartBadge" class="flex-1">
-        <button 
-          @click="handleAddToCart"
-          class="w-full bg-gray-900 dark:bg-white text-white dark:text-slate-900 font-bold h-12 rounded-full shadow-xl shadow-gray-200 dark:shadow-none hover:bg-gray-800 dark:hover:bg-slate-100 transition-transform active:scale-95 flex items-center justify-center gap-2"
-        >
-          <Icon name="lucide:shopping-bag" class="w-5 h-5" />
-          {{ $t('product.add') }}
-        </button>
-      </el-badge>
-    </div>
-    
-    <!-- Cart Confirmation Dialog -->
-    <el-dialog
-      v-model="showCartDialog"
-      :title="$t('product.added_title')"
-      width="92%"
-      style="max-width: 420px; border-radius: 22px"
-      :show-close="false"
-      center
-      class="dark:!bg-slate-900"
-    >
-      <div class="py-2 text-left">
-        <div class="flex items-start gap-3">
-          <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center shrink-0">
-            <Icon name="lucide:check" class="w-6 h-6 text-green-600 dark:text-green-400" />
-          </div>
-          <div class="flex-1">
-            <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $t('product.added_title') }}</p>
-            <p class="text-xs text-gray-500 dark:text-gray-400">{{ $t('product.added_message', { name: product?.name }) }}</p>
-          </div>
-        </div>
-
-        <div class="mt-4 flex items-center gap-3 rounded-2xl border border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/60 p-3">
-          <NuxtImg
-            :src="product?.image || '/placeholder.png'"
-            :alt="product?.name || ''"
-            class="w-14 h-14 rounded-xl object-cover bg-white"
-            loading="lazy"
-            decoding="async"
-            width="56"
-            height="56"
-            sizes="56px"
-            format="webp"
-            quality="70"
-          />
-          <div class="min-w-0 flex-1">
-            <p class="text-sm font-semibold text-gray-900 dark:text-white line-clamp-1">{{ product?.name }}</p>
-            <PriceDisplay :price="product?.price || 0" currency="USD" class="text-xs text-gray-500 dark:text-gray-400" />
-          </div>
-          <div class="text-right">
-            <span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase">{{ $t('product.qty') }}</span>
-            <p class="text-lg font-bold text-gray-900 dark:text-white">{{ dialogQuantity }}</p>
-          </div>
-        </div>
-
-        <div class="mt-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-3">
-          <div class="flex items-center justify-between mb-2">
-            <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">{{ $t('product.add_more') }}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <div class="flex items-center gap-2">
-              <button
-                @click="dialogQuantity = Math.max(1, dialogQuantity - 1)"
-                class="w-9 h-9 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center active:scale-95"
-              >
-                <Icon name="lucide:minus" class="w-4 h-4" />
-              </button>
-              <div class="min-w-8 text-center text-base font-bold text-gray-900 dark:text-white">
-                {{ dialogQuantity }}
-              </div>
-              <button
-                @click="dialogQuantity++"
-                class="w-9 h-9 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center active:scale-95"
-              >
-                <Icon name="lucide:plus" class="w-4 h-4" />
-              </button>
-            </div>
-            <button
-              @click="addMoreToCart"
-              class="flex-1 bg-indigo-600 text-white font-bold h-10 rounded-xl hover:bg-indigo-700"
+      <!-- Morphing Cart Control -->
+      <div 
+        class="flex-1 relative h-12 flex items-center overflow-hidden transition-all duration-500 ease-in-out"
+        :class="inCartQty > 0 ? 'bg-gray-100 dark:bg-slate-800 rounded-full px-2' : ''"
+      >
+        <transition name="morph" mode="out-in">
+          <div v-if="inCartQty > 0" class="flex items-center justify-between w-full px-2">
+            <button 
+              @click="handleDecrement"
+              class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-slate-600 transition-colors active:scale-90"
             >
-              {{ $t('product.add_more_button', { count: dialogQuantity }) }}
+              <Icon name="lucide:minus" class="w-6 h-6" />
+            </button>
+            
+            <div class="flex flex-col items-center">
+              <span class="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest leading-none mb-1.5">{{ $t('product.qty') }}</span>
+              <span class="text-xl font-black text-gray-900 dark:text-white leading-none">
+                {{ inCartQty }}
+              </span>
+            </div>
+
+            <button 
+              @click="handleIncrement"
+              @mousedown="startLongPress"
+              @touchstart="startLongPress"
+              @mouseup="stopLongPress"
+              @mouseleave="stopLongPress"
+              @touchend="stopLongPress"
+              class="w-10 h-10 flex items-center justify-center bg-gray-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-full shadow-md hover:bg-gray-800 dark:hover:bg-white transition-colors active:scale-90"
+            >
+              <Icon name="lucide:plus" class="w-6 h-6" />
             </button>
           </div>
-        </div>
-      </div>
-      <template #footer>
-        <div class="flex flex-col gap-2 pb-1">
-          <button 
-            @click="router.push(localePath('/cart'))"
-            class="w-full bg-gray-900 dark:bg-white text-white dark:text-slate-900 font-bold h-12 rounded-xl"
-          >
-            {{ $t('product.go_to_cart') }}
-          </button>
-          <button 
-            @click="showCartDialog = false"
-            class="w-full bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 font-semibold h-11 rounded-xl"
-          >
-            {{ $t('product.continue_shopping') }}
-          </button>
-        </div>
-      </template>
-    </el-dialog>
 
+          <button 
+            v-else
+            @click="handleAddToCart"
+            class="w-full bg-gray-900 dark:bg-white text-white dark:text-slate-900 font-bold h-12 rounded-full shadow-xl shadow-gray-200 dark:shadow-none hover:bg-gray-800 dark:hover:bg-slate-100 transition-all active:scale-95 flex items-center justify-center gap-3"
+          >
+            <Icon name="lucide:shopping-bag" class="w-5 h-5" />
+            <span class="text-base tracking-wide">{{ $t('product.add') }}</span>
+          </button>
+        </transition>
+      </div>
+    </div>
+    
   </div>
 </template>
 
@@ -262,7 +207,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { useProducts } from '~/composables/useProducts'
 import { useI18n } from 'vue-i18n'
 
-const showCartDialog = ref(false)
 const localePath = useLocalePath()
 const { t } = useI18n()
 
@@ -275,10 +219,14 @@ const { currentProduct: product, loading: pending, fetchProductById } = useProdu
 // Ensure data is fetched during SSR and hydrated on client
 await useAsyncData(`product-${id}`, () => fetchProductById(id))
 
-const { addToCart, cartCount } = useCart()
+const { addToCart, updateQuantity, cartCount, cartItems } = useCart()
 const { isFavorite, addToFavorites, removeFromFavorites } = useFavorites()
 
-const dialogQuantity = ref(1)
+const inCartQty = computed(() => {
+    if (!product.value) return 0
+    const item = cartItems.value.find(i => i.id === product.value?.id)
+    return item ? item.quantity : 0
+})
 
 const newComment = ref({
     rating: 5,
@@ -312,19 +260,33 @@ const submitComment = () => {
 }
 
 const isFav = computed(() => product.value ? isFavorite(product.value.id) : false)
-const showCartBadge = computed(() => cartCount.value > 0)
 
 const handleAddToCart = () => {
     if (product.value) {
         addToCart(product.value)
-        dialogQuantity.value = 1
-        showCartDialog.value = true
+        // Add a subtle toast
+        if (process.client) {
+            // @ts-ignore - Element Plus ElMessage
+            ElMessage({
+                message: t('product.added'),
+                type: 'success',
+                plain: true,
+                duration: 2000
+            })
+        }
     }
 }
 
-const addMoreToCart = () => {
-    if (!product.value) return
-    addToCart(product.value, dialogQuantity.value)
+const handleIncrement = () => {
+    if (product.value) {
+        updateQuantity(product.value.id, inCartQty.value + 1)
+    }
+}
+
+const handleDecrement = () => {
+    if (product.value) {
+        updateQuantity(product.value.id, inCartQty.value - 1)
+    }
 }
 
 const toggleFavorite = () => {
@@ -336,8 +298,36 @@ const toggleFavorite = () => {
         addToFavorites(product.value)
     }
 }
+
+// Long-press logic
+let holdTimer: any = null
+const startLongPress = () => {
+    holdTimer = setInterval(() => {
+        handleIncrement()
+    }, 150)
+}
+
+const stopLongPress = () => {
+    if (holdTimer) {
+        clearInterval(holdTimer)
+        holdTimer = null
+    }
+}
 </script>
 
 <style scoped>
-/* Hide scrollbar for clean look if needed, though standard scroll is fine */
+.morph-enter-active,
+.morph-leave-active {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.morph-enter-from {
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+}
+
+.morph-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.9);
+}
 </style>
