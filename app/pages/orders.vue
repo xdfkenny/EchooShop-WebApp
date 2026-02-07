@@ -70,13 +70,13 @@
                     {{ item.quantity }}
                 </div>
                 <p class="text-sm font-medium text-gray-700 dark:text-gray-200 line-clamp-1 flex-1">{{ item.name }}</p>
-                <PriceDisplay :price="item.price * item.quantity" currency="USD" class="text-sm font-bold text-gray-900" />
+                <PriceDisplay :price="item.price * item.quantity" currency="USD" class="text-sm font-bold" />
              </div>
           </div>
 
           <div class="flex items-center justify-between pt-4 border-t border-gray-50">
              <span class="text-sm font-medium text-gray-500">{{ $t('orders.total_amount') }}</span>
-             <PriceDisplay :price="order.total ?? calculateTotal(order.items || order.cart || [])" currency="USD" class="text-xl font-black text-gray-900" />
+             <PriceDisplay :price="order.total ?? calculateTotal(order.items || order.cart || [])" currency="USD" class="text-xl font-black" />
           </div>
         </NuxtLink>
       </div>

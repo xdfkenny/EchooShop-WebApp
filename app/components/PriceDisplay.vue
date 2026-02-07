@@ -1,5 +1,5 @@
 <template>
-  <div class="font-bold text-gray-900">
+  <div class="font-bold text-gray-900 dark:text-white">
     {{ formattedPrice }}
   </div>
 </template>
