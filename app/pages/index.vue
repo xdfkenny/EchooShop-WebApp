@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-slate-950 pb-32"> <!-- Padding bottom for Dock -->
+  <div class="min-h-screen bg-gray-50 dark:bg-gray-900 pb-32"> <!-- Padding bottom for Dock -->
     <TheHeader :hide-logo="true" :hide-user-icon="true" />
     
     <div class="container mx-auto max-w-lg"> <!-- Mobile width constraint if on desktop, otherwise full width -->

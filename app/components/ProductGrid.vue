@@ -15,16 +15,11 @@
       </div>
     </div>
 
-    <MasonryWall
-      v-else-if="products.length"
-      :items="products"
-      :column-width="150"
-      :gap="16"
-    >
-      <template #default="{ item }">
+    <div v-else-if="products.length" class="columns-2 md:columns-3 gap-4 space-y-4">
+      <div v-for="item in products" :key="item.id" class="break-inside-avoid">
         <ProductCard :product="item" />
-      </template>
-    </MasonryWall>
+      </div>
+    </div>
 
     <div v-else class="flex flex-col items-center justify-center py-16 text-center">
       <div class="w-16 h-16 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
