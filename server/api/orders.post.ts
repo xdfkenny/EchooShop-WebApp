@@ -8,7 +8,6 @@ export default defineEventHandler(async (event) => {
 
   const payload: any = {}
 
-  // Parse fields
   body.forEach((part) => {
     if (part.name === 'cart') payload.cart = JSON.parse(part.data.toString())
     if (part.name === 'customer') payload.customer = JSON.parse(part.data.toString())
@@ -18,21 +17,17 @@ export default defineEventHandler(async (event) => {
         filename: part.filename,
         type: part.type,
         size: part.data.length,
-        // In a real app, you would save part.data (Buffer) to storage here
       }
     }
   })
 
   const record = await createOrder(payload)
 
-  // Sanitize response to prevent PII exposure
-  // We explicitly select only the fields safe for the client/storage
   const sanitizedRecord = {
     id: record.id,
     createdAt: record.createdAt,
     method: record.method,
     cart: record.cart,
-    // paymentProof metadata is safe, but typically we just need the status
     paymentProof: record.paymentProof ? { type: record.paymentProof.type } : null
   }
 
